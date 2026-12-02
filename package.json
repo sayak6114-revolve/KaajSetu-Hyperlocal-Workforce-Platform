@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "KaajSetu: Hyperlocal Workforce Platform Connecting MSMEs with Verified Skilled Workers",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
