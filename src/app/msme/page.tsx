@@ -20,7 +20,15 @@ import {
 } from "lucide-react";
 import { AgreementModal } from "@/components/AgreementModal";
 import { ClusterMap } from "@/components/ClusterMap";
-import { ExperienceTier, Job, MSME, MatchedWorker, WorkAgreement } from "@/lib/types";
+import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
+import {
+  ExperienceTier,
+  Job,
+  LanguageCode,
+  MSME,
+  MatchedWorker,
+  WorkAgreement,
+} from "@/lib/types";
 
 function addDays(offset: number): string {
   const d = new Date();
@@ -31,6 +39,7 @@ function addDays(offset: number): string {
 export default function MsmePortalPage() {
   const [msmes, setMsmes] = useState<MSME[]>([]);
   const [selectedMsmeId, setSelectedMsmeId] = useState<string>("");
+  const [lang, setLang] = useState<LanguageCode>("bn");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<string>("");
   const [matches, setMatches] = useState<MatchedWorker[]>([]);
@@ -60,6 +69,14 @@ export default function MsmePortalPage() {
     () => msmes.find((m) => m.id === selectedMsmeId) ?? msmes[0],
     [msmes, selectedMsmeId]
   );
+
+  const allowedLangs = useMemo(
+    () => getAllowedLanguagesForCluster(selectedMsme?.clusterId),
+    [selectedMsme?.clusterId]
+  );
+
+  const activeLang: LanguageCode = allowedLangs.includes(lang) ? lang : allowedLangs[0];
+  const pack = REGIONAL_PACKS[activeLang];
 
   const msmeJobs = useMemo(
     () => (selectedMsme ? jobs.filter((j) => j.msmeId === selectedMsme.id) : []),
@@ -96,6 +113,8 @@ export default function MsmePortalPage() {
 
   useEffect(() => {
     if (selectedMsme) {
+      const allowed = getAllowedLanguagesForCluster(selectedMsme.clusterId);
+      setLang((prev) => (allowed.includes(prev) ? prev : allowed[0]));
       const firstJob = jobs.find((j) => j.msmeId === selectedMsme.id);
       if (firstJob && !msmeJobs.some((j) => j.id === selectedJobId)) {
         setSelectedJobId(firstJob.id);
@@ -162,13 +181,18 @@ export default function MsmePortalPage() {
 
   async function handleIssueAgreement(worker: MatchedWorker) {
     if (!selectedJob) return;
+    const workerClusterAllowed = getAllowedLanguagesForCluster(selectedJob.clusterId);
+    const agreementLang = workerClusterAllowed.includes(activeLang)
+      ? activeLang
+      : workerClusterAllowed[0];
+
     const res = await fetch("/api/agreements", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         jobId: selectedJob.id,
         workerId: worker.workerId,
-        language: worker.preferredLanguage,
+        language: agreementLang,
         autoSignWorker: false,
       }),
     });
@@ -190,15 +214,15 @@ export default function MsmePortalPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       {toast && (
-        <div className="flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900">
+        <div className="flex items-center justify-between rounded-xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-950">
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-teal-700" />
+            <MessageSquare className="h-4 w-4 text-orange-700" />
             {toast}
           </div>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="text-xs font-bold text-teal-700 hover:underline"
+            className="text-xs font-bold text-orange-700 hover:underline"
           >
             Dismiss
           </button>
@@ -206,13 +230,13 @@ export default function MsmePortalPage() {
       )}
 
       {/* Top MSME Header & Switcher */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800">
               <Building2 className="h-5 w-5" />
             </span>
-            <h1 className="text-xl font-bold text-slate-900">MSME Employer Dashboard</h1>
+            <h1 className="text-xl font-bold text-stone-900">{pack.msmePortalTitle}</h1>
             {selectedMsme?.verified ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
                 <BadgeCheck className="h-3.5 w-3.5" />
@@ -225,22 +249,41 @@ export default function MsmePortalPage() {
               </span>
             )}
           </div>
+          <p className="text-xs text-stone-600">{pack.msmePortalSubtitle}</p>
           {selectedMsme && (
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-stone-500">
               {selectedMsme.address} &bull; GST: {selectedMsme.gstNumber} &bull; Rating:{" "}
               <strong>{selectedMsme.trustRating}/5</strong> ({selectedMsme.totalHires} verified hires)
             </p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* State-restricted bilingual toggle for MSME owner */}
+          <div className="flex rounded-xl border border-orange-200 bg-orange-50/70 p-1">
+            {allowedLangs.map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  activeLang === code
+                    ? "bg-orange-600 text-white shadow-2xs"
+                    : "text-stone-700 hover:bg-orange-100"
+                }`}
+              >
+                {REGIONAL_PACKS[code].nativeLabel}
+              </button>
+            ))}
+          </div>
+
           <select
             value={selectedMsmeId}
             onChange={(e) => {
               setSelectedMsmeId(e.target.value);
               setSelectedJobId("");
             }}
-            className="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800"
+            className="rounded-xl border border-orange-200 bg-orange-50/50 px-3 py-2 text-sm font-medium text-stone-800"
           >
             {msmes.map((m) => (
               <option key={m.id} value={m.id}>
@@ -252,10 +295,10 @@ export default function MsmePortalPage() {
           <button
             type="button"
             onClick={() => setShowPostForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-700"
           >
             <Plus className="h-4 w-4" />
-            Post Requirement (Free)
+            {pack.postRequirementBtn}
           </button>
         </div>
       </div>
@@ -264,41 +307,41 @@ export default function MsmePortalPage() {
       {showPostForm && (
         <form
           onSubmit={handlePostJob}
-          className="grid gap-4 rounded-2xl border border-teal-200 bg-white p-6 shadow-sm md:grid-cols-3"
+          className="grid gap-4 rounded-2xl border border-orange-300 bg-[#FFFDF9] p-6 shadow-sm md:grid-cols-3"
         >
           <div className="md:col-span-3 flex items-center justify-between">
             <div>
-              <h2 className="font-bold text-slate-900">Post Short-Term Project / Shift Requirement</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="font-bold text-stone-900">Post Short-Term Project / Shift Requirement</h2>
+              <p className="text-xs text-stone-500">
                 Free posting &bull; ₹99–₹199 facilitation fee only per confirmed hire
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowPostForm(false)}
-              className="text-xs font-semibold text-slate-500 hover:text-slate-800"
+              className="text-xs font-semibold text-stone-500 hover:text-stone-800"
             >
               Cancel
             </button>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700">Job Title</label>
+            <label className="block text-xs font-semibold text-stone-700">Job Title</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Trade Category</label>
+            <label className="block text-xs font-semibold text-stone-700">Trade Category</label>
             <select
               value={requiredTrade}
               onChange={(e) => setRequiredTrade(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               <option>Machine Operator</option>
               <option>Lathe &amp; CNC Operator</option>
@@ -311,23 +354,23 @@ export default function MsmePortalPage() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Required Skills (comma-separated)
             </label>
             <input
               type="text"
               value={requiredSkills}
               onChange={(e) => setRequiredSkills(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Experience Tier</label>
+            <label className="block text-xs font-semibold text-stone-700">Experience Tier</label>
             <select
               value={experienceTier}
               onChange={(e) => setExperienceTier(e.target.value as ExperienceTier)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               <option value="Helper">Helper</option>
               <option value="Skilled">Skilled</option>
@@ -337,79 +380,79 @@ export default function MsmePortalPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Start Date</label>
+            <label className="block text-xs font-semibold text-stone-700">Start Date</label>
             <input
               type="date"
               required
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">End Date</label>
+            <label className="block text-xs font-semibold text-stone-700">End Date</label>
             <input
               type="date"
               required
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Workers</label>
+              <label className="block text-xs font-semibold text-stone-700">Workers</label>
               <input
                 type="number"
                 min={1}
                 max={20}
                 value={workersNeeded}
                 onChange={(e) => setWorkersNeeded(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Wage ₹/day</label>
+              <label className="block text-xs font-semibold text-stone-700">Wage ₹/day</label>
               <input
                 type="number"
                 min={300}
                 step={10}
                 value={dailyWageInr}
                 onChange={(e) => setDailyWageInr(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Radius km</label>
+              <label className="block text-xs font-semibold text-stone-700">Radius km</label>
               <input
                 type="number"
                 min={2}
                 max={15}
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Work Scope &amp; Safety Terms
             </label>
             <textarea
               rows={2}
               value={scopeEn}
               onChange={(e) => setScopeEn(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div className="md:col-span-3 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
               Publish Job &amp; Run Hyperlocal Match
             </button>
@@ -421,14 +464,14 @@ export default function MsmePortalPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: MSME Posted Jobs */}
         <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <h2 className="flex items-center gap-2 font-bold text-slate-900">
-              <Users className="h-4 w-4 text-teal-700" />
+          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900">
+              <Users className="h-4 w-4 text-orange-700" />
               Posted Requirements ({msmeJobs.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeJobs.length === 0 && (
-                <p className="rounded-xl bg-slate-50 p-4 text-xs text-slate-500">
+                <p className="rounded-xl bg-orange-50/70 p-4 text-xs text-stone-600">
                   No requirements posted yet for this MSME. Click &ldquo;Post Requirement&rdquo; to
                   create one.
                 </p>
@@ -445,33 +488,34 @@ export default function MsmePortalPage() {
                     }}
                     className={`w-full rounded-xl border p-3.5 text-left transition ${
                       active
-                        ? "border-teal-600 bg-teal-50/60 ring-1 ring-teal-600"
-                        : "border-slate-200 bg-white hover:border-slate-300"
+                        ? "border-orange-600 bg-orange-50 ring-1 ring-orange-600"
+                        : "border-orange-200/80 bg-white hover:border-orange-400"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-bold text-slate-900">{job.title}</p>
+                      <p className="text-sm font-bold text-stone-900">{job.title}</p>
                       <span
                         className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                           job.status === "completed"
                             ? "bg-emerald-100 text-emerald-800"
                             : job.status === "in_progress"
-                            ? "bg-sky-100 text-sky-800"
-                            : "bg-amber-100 text-amber-800"
+                            ? "bg-amber-100 text-amber-900"
+                            : "bg-orange-100 text-orange-800"
                         }`}
                       >
                         {job.status.replace("_", " ")}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-600">
-                      {job.requiredTrade} &bull; {job.durationDays} days &bull; ₹{job.dailyWageInr}/day
+                    <p className="mt-1 text-xs text-stone-600">
+                      {job.requiredTrade} &bull; {job.durationDays} {pack.daysLabel} &bull; ₹
+                      {job.dailyWageInr}/day
                     </p>
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500">
                       <span>
                         <Calendar className="mr-1 inline h-3 w-3" />
                         {job.startDate} &rarr; {job.endDate}
                       </span>
-                      <span className="font-semibold text-teal-700">
+                      <span className="font-semibold text-orange-700">
                         Hired {job.workersHired}/{job.workersNeeded}
                       </span>
                     </div>
@@ -482,39 +526,40 @@ export default function MsmePortalPage() {
           </div>
 
           {/* Digital Work Agreements List */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <h2 className="flex items-center gap-2 font-bold text-slate-900">
-              <FileSignature className="h-4 w-4 text-teal-700" />
-              Digital Work Agreements ({msmeAgreements.length})
+          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900">
+              <FileSignature className="h-4 w-4 text-orange-700" />
+              {pack.agreementsHeading} ({msmeAgreements.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeAgreements.map((agr) => (
                 <div
                   key={agr.id}
-                  className="rounded-xl border border-slate-200 p-3 text-xs"
+                  className="rounded-xl border border-orange-200 bg-white p-3 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-slate-800">{agr.agreementCode}</span>
+                    <span className="font-mono font-bold text-stone-800">{agr.agreementCode}</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                         agr.status === "completed"
                           ? "bg-emerald-100 text-emerald-800"
                           : agr.status === "active"
-                          ? "bg-teal-100 text-teal-800"
+                          ? "bg-orange-100 text-orange-800"
                           : "bg-amber-100 text-amber-800"
                       }`}
                     >
                       {agr.status.replaceAll("_", " ")}
                     </span>
                   </div>
-                  <p className="mt-1 font-semibold text-slate-900">{agr.workerName}</p>
-                  <p className="text-slate-500">
-                    {agr.durationDays} days &bull; ₹{agr.totalWageInr.toLocaleString("en-IN")} total
+                  <p className="mt-1 font-semibold text-stone-900">{agr.workerName}</p>
+                  <p className="text-stone-500">
+                    {agr.durationDays} {pack.daysLabel} &bull; ₹
+                    {agr.totalWageInr.toLocaleString("en-IN")} total
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveAgreement(agr)}
-                    className="mt-2 w-full rounded-lg bg-slate-100 px-3 py-1.5 font-semibold text-slate-800 hover:bg-slate-200"
+                    className="mt-2 w-full rounded-lg bg-orange-50 px-3 py-1.5 font-semibold text-orange-900 ring-1 ring-orange-200 hover:bg-orange-100"
                   >
                     {agr.status === "active"
                       ? "Sign Off Completion & Endorse"
@@ -530,26 +575,26 @@ export default function MsmePortalPage() {
         <div className="space-y-4 lg:col-span-8">
           {selectedJob && selectedMsme ? (
             <>
-              <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Search className="h-4 w-4 text-teal-700" />
-                    <h2 className="font-bold text-slate-900">
-                      Matched Verified Workers ({matches.length})
+                    <Search className="h-4 w-4 text-orange-700" />
+                    <h2 className="font-bold text-stone-900">
+                      {pack.matchedWorkersHeading} ({matches.length})
                     </h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-mono text-slate-600">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-mono text-orange-800 ring-1 ring-orange-200">
                       <Cpu className="h-3 w-3" />
                       {matchEngineName}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-stone-500">
                     Filtered by trade competency ({selectedJob.requiredTrade}), calendar slots (
                     {selectedJob.startDate} to {selectedJob.endDate}), and {radiusFilter} km radius
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-semibold text-slate-700">
+                  <label className="text-xs font-semibold text-stone-700">
                     Radius: {radiusFilter} km
                   </label>
                   <input
@@ -558,7 +603,7 @@ export default function MsmePortalPage() {
                     max={15}
                     value={radiusFilter}
                     onChange={(e) => setRadiusFilter(Number(e.target.value))}
-                    className="accent-teal-700"
+                    className="accent-orange-600"
                   />
                 </div>
               </div>
@@ -572,11 +617,11 @@ export default function MsmePortalPage() {
               />
 
               {loadingMatches ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
                   Running hyperlocal multi-factor matching...
                 </div>
               ) : matches.length === 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
                   No verified workers matched within {radiusFilter} km. Try expanding the commute
                   radius up to 15 km.
                 </div>
@@ -585,26 +630,26 @@ export default function MsmePortalPage() {
                   {matches.map((m) => (
                     <div
                       key={m.workerId}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+                      className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-base font-bold text-slate-900">{m.name}</h3>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
+                            <h3 className="text-base font-bold text-stone-900">{m.name}</h3>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 ring-1 ring-orange-200">
                               <CheckCircle2 className="h-3 w-3" />
                               {m.experienceTier} ({m.experienceYears} yrs)
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200">
                               <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
                               {m.trustRating} ({m.completedJobsCount} jobs)
                             </span>
                           </div>
 
-                          <p className="text-xs text-slate-600">
-                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-teal-700" />
+                          <p className="text-xs text-stone-600">
+                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-orange-700" />
                             <strong>{m.distanceKm} km</strong> away &bull; {m.locality} &bull;{" "}
-                            <span className="text-slate-500">{m.verificationSource}</span>
+                            <span className="text-stone-500">{m.verificationSource}</span>
                           </p>
 
                           <div className="flex flex-wrap gap-1.5 pt-1">
@@ -619,7 +664,7 @@ export default function MsmePortalPage() {
                             <span
                               className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                                 m.availability.fullyAvailable
-                                  ? "bg-teal-50 text-teal-800"
+                                  ? "bg-orange-50 text-orange-800 ring-1 ring-orange-200"
                                   : "bg-amber-100 text-amber-900"
                               }`}
                             >
@@ -632,10 +677,10 @@ export default function MsmePortalPage() {
 
                         <div className="flex shrink-0 flex-col items-end gap-2">
                           <div className="text-right">
-                            <span className="text-2xl font-extrabold text-teal-700">
+                            <span className="text-2xl font-extrabold text-orange-700">
                               {m.matchScore}%
                             </span>
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-stone-500">
                               Match Score &bull; ₹{m.dailyRateInr}/day
                             </p>
                           </div>
@@ -643,7 +688,7 @@ export default function MsmePortalPage() {
                           <div className="flex flex-wrap gap-2">
                             <Link
                               href={`/passport/${m.passportCode}`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-orange-50"
                             >
                               <Award className="h-3.5 w-3.5 text-amber-600" />
                               Skill Passport
@@ -651,16 +696,16 @@ export default function MsmePortalPage() {
                             <button
                               type="button"
                               onClick={() => handleIssueAgreement(m)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                              className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
                             >
                               <FileSignature className="h-3.5 w-3.5" />
-                              Issue Work Order
+                              {pack.issueWorkOrderBtn}
                             </button>
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-slate-100 pt-2.5 text-center text-[11px] text-slate-600">
+                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-orange-100 pt-2.5 text-center text-[11px] text-stone-600">
                         <div>Skill: {m.breakdown.skillScore}/40</div>
                         <div>Proximity: {m.breakdown.proximityScore}/25</div>
                         <div>Calendar: {m.breakdown.availabilityScore}/25</div>
@@ -672,7 +717,7 @@ export default function MsmePortalPage() {
               )}
             </>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-10 text-center text-sm text-stone-500">
               Select or post a job requirement on the left to run the hyperlocal matching engine.
             </div>
           )}

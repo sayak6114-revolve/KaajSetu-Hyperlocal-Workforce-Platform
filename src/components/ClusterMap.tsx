@@ -50,10 +50,10 @@ export function ClusterMap({
       // Radius ring (2-15 km hyperlocal boundary)
       L.circle([centerLat, centerLng], {
         radius: radiusKm * 1000,
-        color: "#0f766e",
+        color: "#c2410c",
         weight: 2,
-        fillColor: "#14b8a6",
-        fillOpacity: 0.08,
+        fillColor: "#f97316",
+        fillOpacity: 0.1,
       }).addTo(mapInstance);
 
       // MSME Workshop Marker
@@ -61,7 +61,7 @@ export function ClusterMap({
         radius: 9,
         color: "#ffffff",
         weight: 2.5,
-        fillColor: "#b45309",
+        fillColor: "#9a3412",
         fillOpacity: 1,
       })
         .bindPopup(`<strong>${msmeName}</strong><br/>MSME Job Hub (${radiusKm} km radius)`)
@@ -69,7 +69,7 @@ export function ClusterMap({
 
       // Matched Worker Pins
       matches.forEach((m) => {
-        const fill = m.availability.fullyAvailable ? "#0f766e" : "#d97706";
+        const fill = m.availability.fullyAvailable ? "#ea580c" : "#f59e0b";
         L.circleMarker([m.lat, m.lng], {
           radius: 7,
           color: "#ffffff",
@@ -97,18 +97,18 @@ export function ClusterMap({
   }, [centerLat, centerLng, msmeName, radiusKm, matches]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-3.5 py-2.5 text-xs">
-        <div className="flex items-center gap-1.5 font-semibold text-slate-700">
-          <MapPin className="h-4 w-4 text-teal-700" />
+    <div className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFFDF9]">
+      <div className="flex items-center justify-between border-b border-orange-100 bg-orange-50/80 px-3.5 py-2.5 text-xs">
+        <div className="flex items-center gap-1.5 font-semibold text-stone-800">
+          <MapPin className="h-4 w-4 text-orange-700" />
           OpenStreetMap Hyperlocal Cluster View ({radiusKm} km radius)
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-slate-600">
+        <div className="flex items-center gap-3 text-[11px] text-stone-700">
           <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-700" /> MSME
+            <span className="h-2.5 w-2.5 rounded-full bg-[#9a3412]" /> MSME
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> Free
+            <span className="h-2.5 w-2.5 rounded-full bg-orange-600" /> Free
           </span>
           <span className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Conflict
@@ -116,11 +116,11 @@ export function ClusterMap({
         </div>
       </div>
 
-      <div className="relative h-64 w-full bg-slate-100">
+      <div className="relative h-64 w-full bg-orange-50/40">
         <div ref={containerRef} className="h-full w-full z-0" />
         {tileError && (
-          <div className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow ring-1 ring-slate-200">
-            <Radar className="h-3.5 w-3.5 text-teal-700" />
+          <div className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center gap-1.5 rounded-md bg-[#FFFDF9]/95 px-2.5 py-1 text-[11px] font-medium text-stone-700 shadow ring-1 ring-orange-200">
+            <Radar className="h-3.5 w-3.5 text-orange-700" />
             Offline cluster overlay active (Haversine coords verified)
           </div>
         )}

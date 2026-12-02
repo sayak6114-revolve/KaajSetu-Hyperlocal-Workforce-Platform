@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Award, Building2, CheckCircle2, UserPlus } from "lucide-react";
+import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
 import { Cluster, ExperienceTier, LanguageCode, MSME, Worker } from "@/lib/types";
 
 export default function OnboardingPage() {
@@ -41,9 +42,21 @@ export default function OnboardingPage() {
       .then((d) => setClusters(d.clusters || []));
   }, []);
 
+  const allowedWorkerLangs = useMemo(
+    () => getAllowedLanguagesForCluster(wCluster),
+    [wCluster]
+  );
+
+  function handleWorkerClusterChange(nextClusterId: string) {
+    setWCluster(nextClusterId);
+    const allowed = getAllowedLanguagesForCluster(nextClusterId);
+    setWLang((prev) => (allowed.includes(prev) ? prev : allowed[0]));
+  }
+
   async function submitWorker(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    const safeLang = allowedWorkerLangs.includes(wLang) ? wLang : allowedWorkerLangs[0];
     const res = await fetch("/api/workers", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -51,7 +64,7 @@ export default function OnboardingPage() {
         name: wName,
         phone: wPhone,
         clusterId: wCluster,
-        preferredLanguage: wLang,
+        preferredLanguage: safeLang,
         primaryTrade: wTrade,
         skills: wSkills,
         experienceYears: wYears,
@@ -96,16 +109,16 @@ export default function OnboardingPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h1 className="text-2xl font-bold text-slate-900">
+      <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6">
+        <h1 className="text-2xl font-bold text-stone-900">
           Assisted &amp; Self-Serve Onboarding Desk
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Register skilled tradespeople (via mobile or ITI/DIC helpdesk camps) and verify MSMEs
-          with Udyam Registration IDs.
+        <p className="mt-1 text-sm text-stone-600">
+          Register skilled tradespeople (Bengali/English for West Bengal; Hindi/English for Bihar
+          &amp; Jharkhand) and verify MSMEs with Udyam Registration IDs.
         </p>
 
-        <div className="mt-4 flex gap-2">
+        <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => {
@@ -114,8 +127,8 @@ export default function OnboardingPage() {
             }}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
               tab === "worker"
-                ? "bg-teal-700 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                ? "bg-orange-600 text-white"
+                : "bg-orange-50 text-stone-700 ring-1 ring-orange-200 hover:bg-orange-100"
             }`}
           >
             <UserPlus className="h-4 w-4" />
@@ -129,8 +142,8 @@ export default function OnboardingPage() {
             }}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
               tab === "msme"
-                ? "bg-teal-700 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                ? "bg-orange-600 text-white"
+                : "bg-orange-50 text-stone-700 ring-1 ring-orange-200 hover:bg-orange-100"
             }`}
           >
             <Building2 className="h-4 w-4" />
@@ -148,35 +161,35 @@ export default function OnboardingPage() {
       {tab === "worker" ? (
         <form
           onSubmit={submitWorker}
-          className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2"
+          className="grid gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 sm:grid-cols-2"
         >
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Full Name</label>
+            <label className="block text-xs font-semibold text-stone-700">Full Name</label>
             <input
               type="text"
               required
               placeholder="e.g., Suman Halder"
               value={wName}
               onChange={(e) => setWName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Mobile Number</label>
+            <label className="block text-xs font-semibold text-stone-700">Mobile Number</label>
             <input
               type="text"
               required
               value={wPhone}
               onChange={(e) => setWPhone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Industrial Cluster</label>
+            <label className="block text-xs font-semibold text-stone-700">Industrial Cluster</label>
             <select
               value={wCluster}
-              onChange={(e) => setWCluster(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              onChange={(e) => handleWorkerClusterChange(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               {clusters.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -186,31 +199,33 @@ export default function OnboardingPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Preferred Regional Language
             </label>
             <select
-              value={wLang}
+              value={allowedWorkerLangs.includes(wLang) ? wLang : allowedWorkerLangs[0]}
               onChange={(e) => setWLang(e.target.value as LanguageCode)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
-              <option value="bn">Bengali (বাংলা)</option>
-              <option value="hi">Hindi (हिन्दी)</option>
-              <option value="en">English</option>
+              {allowedWorkerLangs.map((code) => (
+                <option key={code} value={code}>
+                  {REGIONAL_PACKS[code].label} ({REGIONAL_PACKS[code].nativeLabel})
+                </option>
+              ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Primary Trade</label>
+            <label className="block text-xs font-semibold text-stone-700">Primary Trade</label>
             <input
               type="text"
               required
               value={wTrade}
               onChange={(e) => setWTrade(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Locality / Commute Hub
             </label>
             <input
@@ -218,37 +233,37 @@ export default function OnboardingPage() {
               required
               value={wLocality}
               onChange={(e) => setWLocality(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Documented Skills (comma-separated)
             </label>
             <input
               type="text"
               value={wSkills}
               onChange={(e) => setWSkills(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Experience Yrs</label>
+              <label className="block text-xs font-semibold text-stone-700">Experience Yrs</label>
               <input
                 type="number"
                 min={0}
                 value={wYears}
                 onChange={(e) => setWYears(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Tier</label>
+              <label className="block text-xs font-semibold text-stone-700">Tier</label>
               <select
                 value={wTier}
                 onChange={(e) => setWTier(e.target.value as ExperienceTier)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2 py-2 text-sm"
               >
                 <option value="Helper">Helper</option>
                 <option value="Skilled">Skilled</option>
@@ -257,29 +272,29 @@ export default function OnboardingPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Daily ₹</label>
+              <label className="block text-xs font-semibold text-stone-700">Daily ₹</label>
               <input
                 type="number"
                 min={300}
                 value={wRate}
                 onChange={(e) => setWRate(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               ITI / NSDC Certificate ID
             </label>
             <input
               type="text"
               value={wIti}
               onChange={(e) => setWIti(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Assisted Verification Channel (leave blank for Self-Serve Mobile Queue)
             </label>
             <input
@@ -287,13 +302,13 @@ export default function OnboardingPage() {
               value={wAssistedBy}
               onChange={(e) => setWAssistedBy(e.target.value)}
               placeholder="e.g., Belur ITI Camp Helpdesk"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
               Issue Portable Skill Passport
             </button>
@@ -302,10 +317,10 @@ export default function OnboardingPage() {
       ) : (
         <form
           onSubmit={submitMsme}
-          className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2"
+          className="grid gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 sm:grid-cols-2"
         >
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Enterprise / Workshop Name
             </label>
             <input
@@ -314,11 +329,11 @@ export default function OnboardingPage() {
               placeholder="e.g., Bengal Casting & Turning Works"
               value={mName}
               onChange={(e) => setMName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">
+            <label className="block text-xs font-semibold text-stone-700">
               Udyam Registration ID
             </label>
             <input
@@ -327,65 +342,65 @@ export default function OnboardingPage() {
               placeholder="UDYAM-WB-10-0012345"
               value={mUdyam}
               onChange={(e) => setMUdyam(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">GST Number</label>
+            <label className="block text-xs font-semibold text-stone-700">GST Number</label>
             <input
               type="text"
               value={mGst}
               onChange={(e) => setMGst(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Cluster</label>
+            <label className="block text-xs font-semibold text-stone-700">Cluster</label>
             <select
               value={mCluster}
               onChange={(e) => setMCluster(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               {clusters.map((c) => (
                 <option key={c.id} value={c.id}>
-                  {c.name}
+                  {c.name} ({c.state})
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Trade Sector</label>
+            <label className="block text-xs font-semibold text-stone-700">Trade Sector</label>
             <input
               type="text"
               value={mSector}
               onChange={(e) => setMSector(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Workshop Address</label>
+            <label className="block text-xs font-semibold text-stone-700">Workshop Address</label>
             <input
               type="text"
               required
               value={mAddress}
               onChange={(e) => setMAddress(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Contact Phone</label>
+            <label className="block text-xs font-semibold text-stone-700">Contact Phone</label>
             <input
               type="text"
               required
               value={mPhone}
               onChange={(e) => setMPhone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
               Verify &amp; Register MSME
             </button>
@@ -408,7 +423,7 @@ export default function OnboardingPage() {
           </div>
           <Link
             href={`/passport/${createdWorker.passportCode}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
           >
             <Award className="h-4 w-4" />
             Open Skill Passport
@@ -429,7 +444,7 @@ export default function OnboardingPage() {
           </div>
           <Link
             href="/msme"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white hover:bg-teal-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
           >
             Go to MSME Portal
           </Link>

@@ -13,8 +13,12 @@ import {
   Volume2,
 } from "lucide-react";
 import { AgreementModal } from "@/components/AgreementModal";
-import { REGIONAL_PACKS, formatJobVoiceSummary } from "@/lib/i18n";
 import { haversineKm } from "@/lib/geo";
+import {
+  REGIONAL_PACKS,
+  formatJobVoiceSummary,
+  getAllowedLanguagesForCluster,
+} from "@/lib/i18n";
 import { Job, LanguageCode, WorkAgreement, Worker } from "@/lib/types";
 
 function getNext14Days(): string[] {
@@ -37,13 +41,22 @@ export default function WorkerPwaPage() {
   const [activeAgreement, setActiveAgreement] = useState<WorkAgreement | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const pack = REGIONAL_PACKS[lang];
   const calendarDays = useMemo(() => getNext14Days(), []);
 
   const selectedWorker = useMemo(
     () => workers.find((w) => w.id === selectedWorkerId) ?? workers[0],
     [workers, selectedWorkerId]
   );
+
+  // Enforce state-specific languages:
+  // West Bengal -> Bengali & English; Bihar / Jharkhand -> Hindi & English
+  const allowedLangs = useMemo(
+    () => getAllowedLanguagesForCluster(selectedWorker?.clusterId),
+    [selectedWorker?.clusterId]
+  );
+
+  const activeLang: LanguageCode = allowedLangs.includes(lang) ? lang : allowedLangs[0];
+  const pack = REGIONAL_PACKS[activeLang];
 
   const loadData = useCallback(async () => {
     const [wRes, jRes, aRes] = await Promise.all([
@@ -63,7 +76,10 @@ export default function WorkerPwaPage() {
     setSelectedWorkerId((prev) => {
       if (prev) return prev;
       const first = loadedWorkers[0];
-      if (first) setLang(first.preferredLanguage);
+      if (first) {
+        const allowed = getAllowedLanguagesForCluster(first.clusterId);
+        setLang(allowed.includes(first.preferredLanguage) ? first.preferredLanguage : allowed[0]);
+      }
       return first?.id || "";
     });
   }, []);
@@ -96,7 +112,7 @@ export default function WorkerPwaPage() {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const message = formatJobVoiceSummary({
-      lang,
+      lang: activeLang,
       title: job.title,
       msmeName: job.msmeName || "Verified MSME",
       dailyWageInr: job.dailyWageInr,
@@ -116,7 +132,7 @@ export default function WorkerPwaPage() {
       body: JSON.stringify({
         jobId: job.id,
         workerId: selectedWorker.id,
-        language: lang,
+        language: activeLang,
         autoSignWorker: true,
       }),
     });
@@ -163,27 +179,27 @@ export default function WorkerPwaPage() {
         </div>
       )}
 
-      {/* Mobile PWA Header + Regional Language Switcher */}
-      <div className="rounded-3xl bg-gradient-to-br from-teal-800 to-teal-950 p-5 text-white shadow-md sm:p-6">
+      {/* Mobile PWA Header + State-Specific Regional Language Switcher */}
+      <div className="rounded-3xl bg-gradient-to-br from-[#9A3412] via-[#C2410C] to-[#EA580C] p-5 text-white shadow-md sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-300">
+            <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
               <Smartphone className="h-4 w-4" />
               Offline-Tolerant PWA &bull; {pack.whatsappAlertPreview}
             </div>
             <h1 className="mt-1 text-2xl font-extrabold">{pack.workerPortalTitle}</h1>
-            <p className="text-xs text-teal-100 sm:text-sm">{pack.workerSubtitle}</p>
+            <p className="text-xs text-orange-50 sm:text-sm">{pack.workerSubtitle}</p>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
-            {(["bn", "hi", "en"] as LanguageCode[]).map((code) => (
+            {allowedLangs.map((code) => (
               <button
                 key={code}
                 type="button"
                 onClick={() => setLang(code)}
                 className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  lang === code
-                    ? "bg-amber-400 text-slate-950 shadow"
+                  activeLang === code
+                    ? "bg-[#FFFDF9] text-orange-800 shadow"
                     : "bg-white/15 text-white hover:bg-white/25"
                 }`}
               >
@@ -195,15 +211,15 @@ export default function WorkerPwaPage() {
 
         {/* Worker Profile Switcher */}
         {selectedWorker && (
-          <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-5 flex flex-col gap-3 rounded-2xl bg-[#FFFDF9]/15 p-4 ring-1 ring-white/20 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-teal-200">
+              <p className="text-[11px] uppercase tracking-wider text-amber-200">
                 Active Worker Profile ({selectedWorker.passportCode})
               </p>
               <p className="text-base font-bold">
                 {selectedWorker.name} &bull; {selectedWorker.primaryTrade}
               </p>
-              <p className="text-xs text-teal-100">
+              <p className="text-xs text-orange-100">
                 {selectedWorker.locality} &bull; Rating {selectedWorker.trustRating}/5 &bull;{" "}
                 {selectedWorker.completedJobsCount} completed jobs
               </p>
@@ -215,9 +231,12 @@ export default function WorkerPwaPage() {
                   const id = e.target.value;
                   setSelectedWorkerId(id);
                   const w = workers.find((item) => item.id === id);
-                  if (w) setLang(w.preferredLanguage);
+                  if (w) {
+                    const allowed = getAllowedLanguagesForCluster(w.clusterId);
+                    setLang(allowed.includes(w.preferredLanguage) ? w.preferredLanguage : allowed[0]);
+                  }
                 }}
-                className="rounded-xl bg-white px-3 py-2 text-xs font-semibold text-slate-900"
+                className="rounded-xl bg-[#FFFDF9] px-3 py-2 text-xs font-semibold text-stone-900"
               >
                 {workers.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -227,7 +246,7 @@ export default function WorkerPwaPage() {
               </select>
               <Link
                 href={`/passport/${selectedWorker.passportCode}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-amber-200"
               >
                 <Award className="h-4 w-4" />
                 {pack.viewPassport}
@@ -239,8 +258,8 @@ export default function WorkerPwaPage() {
 
       {/* Nearby Hyperlocal Jobs + Voice Guide + One-Tap Accept */}
       <section className="space-y-3">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <BellRing className="h-5 w-5 text-amber-600" />
+        <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
+          <BellRing className="h-5 w-5 text-orange-600" />
           {pack.nearbyJobsHeading} ({nearbyOpenJobs.length})
         </h2>
 
@@ -250,42 +269,42 @@ export default function WorkerPwaPage() {
             return (
               <div
                 key={job.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs"
+                className="flex flex-col justify-between rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
                       {pack.instantAlertBadge}
                     </span>
-                    <span className="text-xs font-bold text-teal-700">
+                    <span className="text-xs font-bold text-orange-700">
                       <MapPin className="mr-0.5 inline h-3.5 w-3.5" />
                       {distanceKm} {pack.kmAwayLabel}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900">{job.title}</h3>
-                  <p className="text-xs font-medium text-slate-600">
+                  <h3 className="text-base font-bold text-stone-900">{job.title}</h3>
+                  <p className="text-xs font-medium text-stone-600">
                     {job.msmeName} &bull;{" "}
                     <span className="text-emerald-700">{pack.verifiedMsmeBadge}</span>
                   </p>
 
-                  <p className="rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
-                    {lang === "en" ? job.scopeEn : job.scopeLocal}
+                  <p className="rounded-xl bg-orange-50/70 p-3 text-xs leading-relaxed text-stone-700">
+                    {activeLang === "en" ? job.scopeEn : job.scopeLocal}
                   </p>
 
                   <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="rounded-lg bg-teal-50 p-2">
-                      <p className="text-slate-500">{pack.dailyWageLabel}</p>
-                      <p className="font-bold text-teal-800">₹{job.dailyWageInr}</p>
+                    <div className="rounded-lg bg-orange-50 p-2 ring-1 ring-orange-100">
+                      <p className="text-stone-500">{pack.dailyWageLabel}</p>
+                      <p className="font-bold text-orange-800">₹{job.dailyWageInr}</p>
                     </div>
-                    <div className="rounded-lg bg-slate-50 p-2">
-                      <p className="text-slate-500">Duration</p>
-                      <p className="font-bold text-slate-900">
+                    <div className="rounded-lg bg-white p-2 ring-1 ring-orange-100">
+                      <p className="text-stone-500">Duration</p>
+                      <p className="font-bold text-stone-900">
                         {job.durationDays} {pack.daysLabel}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-amber-50 p-2">
-                      <p className="text-slate-500">Total</p>
+                    <div className="rounded-lg bg-amber-50 p-2 ring-1 ring-amber-200">
+                      <p className="text-stone-500">Total</p>
                       <p className="font-bold text-amber-900">
                         ₹{(job.dailyWageInr * job.durationDays).toLocaleString("en-IN")}
                       </p>
@@ -293,11 +312,11 @@ export default function WorkerPwaPage() {
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-orange-100 pt-3">
                   <button
                     type="button"
                     onClick={() => speakJob(job, distanceKm)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
                   >
                     <Volume2 className="h-4 w-4" />
                     {pack.listenPrompt}
@@ -312,7 +331,7 @@ export default function WorkerPwaPage() {
                     <button
                       type="button"
                       onClick={() => handleOneTapAccept(job)}
-                      className="flex-1 rounded-xl bg-teal-700 px-4 py-2 text-xs font-bold text-white shadow hover:bg-teal-800"
+                      className="flex-1 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white shadow hover:bg-orange-700"
                     >
                       {pack.oneTapAccept}
                     </button>
@@ -326,14 +345,14 @@ export default function WorkerPwaPage() {
 
       {/* Real-Time Availability Calendar */}
       {selectedWorker && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <section className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-                <CalendarDays className="h-5 w-5 text-teal-700" />
+              <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
+                <CalendarDays className="h-5 w-5 text-orange-700" />
                 {pack.availabilityHeading}
               </h2>
-              <p className="text-xs text-slate-600">{pack.availabilityHint}</p>
+              <p className="text-xs text-stone-600">{pack.availabilityHint}</p>
             </div>
             <div className="flex items-center gap-3 text-xs font-semibold">
               <span className="flex items-center gap-1 text-emerald-700">
@@ -376,37 +395,37 @@ export default function WorkerPwaPage() {
       )}
 
       {/* Worker Digital Work Agreements */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-          <FileText className="h-5 w-5 text-teal-700" />
+      <section className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+        <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
+          <FileText className="h-5 w-5 text-orange-700" />
           {pack.agreementsHeading} ({workerAgreements.length})
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {workerAgreements.map((agr) => (
-            <div key={agr.id} className="rounded-xl border border-slate-200 p-4">
+            <div key={agr.id} className="rounded-xl border border-orange-200 bg-white p-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono font-bold text-slate-700">{agr.agreementCode}</span>
+                <span className="font-mono font-bold text-stone-700">{agr.agreementCode}</span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
                     agr.status === "completed"
                       ? "bg-emerald-100 text-emerald-800"
                       : agr.status === "active"
-                      ? "bg-teal-100 text-teal-800"
+                      ? "bg-orange-100 text-orange-800"
                       : "bg-amber-100 text-amber-800"
                   }`}
                 >
                   {agr.status.replaceAll("_", " ")}
                 </span>
               </div>
-              <p className="mt-2 font-bold text-slate-900">{agr.msmeName}</p>
-              <p className="text-xs text-slate-600">
+              <p className="mt-2 font-bold text-stone-900">{agr.msmeName}</p>
+              <p className="text-xs text-stone-600">
                 {agr.jobTitle} &bull; {agr.durationDays} {pack.daysLabel} &bull; ₹
                 {agr.totalWageInr.toLocaleString("en-IN")}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveAgreement(agr)}
-                className="mt-3 w-full rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+                className="mt-3 w-full rounded-lg bg-orange-600 px-3 py-2 text-xs font-semibold text-white hover:bg-orange-700"
               >
                 {agr.status === "pending_worker_otp"
                   ? pack.acceptWithOtp

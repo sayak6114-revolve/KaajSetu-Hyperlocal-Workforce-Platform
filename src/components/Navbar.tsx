@@ -28,30 +28,30 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="no-print sticky top-0 z-40 border-b border-orange-200 bg-[#FFFDF9]/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-700 text-white shadow-sm">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-sm">
             <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
               <path
                 d="M5 20C5 13.9249 9.92487 9 16 9C22.0751 9 27 13.9249 27 20"
-                stroke="#F59E0B"
+                stroke="#FDE68A"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
-              <path d="M4 23H28" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="10" cy="17" r="2" fill="#FFFFFF" />
-              <circle cx="22" cy="17" r="2" fill="#FFFFFF" />
+              <path d="M4 23H28" stroke="#FFFBF5" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="10" cy="17" r="2" fill="#FFFBF5" />
+              <circle cx="22" cy="17" r="2" fill="#FFFBF5" />
             </svg>
           </span>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-bold tracking-tight text-slate-900">KaajSetu</span>
-              <span className="hidden rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700 ring-1 ring-teal-200 sm:inline-block">
+              <span className="text-lg font-bold tracking-tight text-stone-900">KaajSetu</span>
+              <span className="hidden rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200 sm:inline-block">
                 Eastern India MVP
               </span>
             </div>
-            <p className="hidden text-[11px] text-slate-500 sm:block">
+            <p className="hidden text-[11px] text-stone-500 sm:block">
               Hyperlocal MSME Workforce Bridge
             </p>
           </div>
@@ -70,8 +70,8 @@ export function Navbar() {
                 href={item.href}
                 className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   active
-                    ? "bg-teal-700 text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-orange-600 text-white shadow-sm"
+                    : "text-stone-700 hover:bg-orange-50 hover:text-orange-800"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -84,7 +84,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg border border-slate-200 p-2 text-slate-700 lg:hidden"
+          className="rounded-lg border border-orange-200 p-2 text-stone-700 lg:hidden"
           aria-label="Toggle navigation"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -92,7 +92,7 @@ export function Navbar() {
       </div>
 
       {open && (
-        <nav className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <nav className="border-t border-orange-200 bg-[#FFFDF9] px-4 py-3 lg:hidden">
           <div className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -107,8 +107,8 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
                     active
-                      ? "bg-teal-700 text-white"
-                      : "bg-slate-50 text-slate-700 hover:bg-slate-100"
+                      ? "bg-orange-600 text-white"
+                      : "bg-orange-50/70 text-stone-700 hover:bg-orange-100"
                   }`}
                 >
                   <Icon className="h-4 w-4" />

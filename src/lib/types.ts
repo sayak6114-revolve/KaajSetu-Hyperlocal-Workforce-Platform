@@ -96,6 +96,7 @@ export interface WorkAgreement {
   id: string;
   agreementCode: string;
   jobId: string;
+  clusterId?: string;
   jobTitle?: string;
   msmeId: string;
   msmeName?: string;

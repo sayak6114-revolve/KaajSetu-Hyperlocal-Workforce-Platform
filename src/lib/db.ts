@@ -207,6 +207,13 @@ function getDb(): DatabaseSync {
   `);
 
   seedIfEmpty(db);
+  // Enforce state language rules on existing rows: WB -> bn/en, BR/JH -> hi/en
+  db.exec(`
+    UPDATE workers SET preferred_language = 'bn'
+    WHERE cluster_id = 'howrah-eng' AND preferred_language NOT IN ('bn', 'en');
+    UPDATE workers SET preferred_language = 'hi'
+    WHERE cluster_id IN ('bhagalpur-silk', 'adityapur-auto') AND preferred_language NOT IN ('hi', 'en');
+  `);
   dbInstance = db;
   return db;
 }
@@ -367,7 +374,7 @@ function seedIfEmpty(db: DatabaseSync): void {
       name: "Rameshwar Mahato",
       phone: "+91-98361-10102",
       clusterId: "howrah-eng",
-      lang: "hi",
+      lang: "bn",
       trade: "Machine Operator",
       skills: ["Lathe Machine", "Drilling & Boring", "Sheet Metal Press", "Gear Cutting"],
       years: 4,
@@ -963,6 +970,7 @@ function mapAgreement(row: Record<string, unknown>): WorkAgreement {
     id: String(row.id),
     agreementCode: String(row.agreement_code),
     jobId: String(row.job_id),
+    clusterId: row.cluster_id ? String(row.cluster_id) : undefined,
     jobTitle: row.job_title ? String(row.job_title) : undefined,
     msmeId: String(row.msme_id),
     msmeName: row.msme_name ? String(row.msme_name) : undefined,
@@ -1311,7 +1319,7 @@ export function listAgreements(filters?: { workerId?: string; msmeId?: string })
   }
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
   const sql = `
-    SELECT a.*, j.title as job_title, m.name as msme_name, m.udyam_id as msme_udyam_id,
+    SELECT a.*, j.title as job_title, j.cluster_id as cluster_id, m.name as msme_name, m.udyam_id as msme_udyam_id,
            w.name as worker_name, w.passport_code as worker_passport_code, w.primary_trade as worker_trade
     FROM work_agreements a
     JOIN jobs j ON j.id = a.job_id
@@ -1328,7 +1336,7 @@ export function getAgreementById(id: string): WorkAgreement | null {
   const db = getDb();
   const row = db
     .prepare(`
-      SELECT a.*, j.title as job_title, m.name as msme_name, m.udyam_id as msme_udyam_id,
+      SELECT a.*, j.title as job_title, j.cluster_id as cluster_id, m.name as msme_name, m.udyam_id as msme_udyam_id,
              w.name as worker_name, w.passport_code as worker_passport_code, w.primary_trade as worker_trade
       FROM work_agreements a
       JOIN jobs j ON j.id = a.job_id

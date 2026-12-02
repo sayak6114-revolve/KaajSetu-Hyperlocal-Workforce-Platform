@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: "#c2410c",
   width: "device-width",
   initialScale: 1,
 };
@@ -27,13 +27,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <body className="min-h-screen flex flex-col bg-[#FFF9F2] text-stone-900">
         <PwaRegister />
         <Navbar />
         <main className="flex-1">{children}</main>
-        <footer className="no-print border-t border-slate-200 bg-white py-5 text-xs text-slate-500">
+        <footer className="no-print border-t border-orange-200 bg-[#FFFDF9] py-5 text-xs text-stone-600">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="font-medium text-slate-700">
+            <p className="font-semibold text-orange-900">
               KaajSetu • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)
             </p>
             <p>

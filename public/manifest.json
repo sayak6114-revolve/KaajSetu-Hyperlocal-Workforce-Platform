@@ -4,8 +4,8 @@
   "description": "Hyperlocal workforce matching, bilingual digital work agreements, and portable Skill Passports for MSMEs and skilled workers.",
   "start_url": "/worker",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#0f766e",
+  "background_color": "#fff9f2",
+  "theme_color": "#c2410c",
   "orientation": "portrait-primary",
   "icons": [
     {

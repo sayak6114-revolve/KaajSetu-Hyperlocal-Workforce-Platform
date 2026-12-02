@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, FileText, ShieldCheck, Star, Volume2, X } from "lucide-react";
-import { REGIONAL_PACKS } from "@/lib/i18n";
+import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
 import { LanguageCode, WorkAgreement } from "@/lib/types";
 
 interface AgreementModalProps {
@@ -13,7 +13,14 @@ interface AgreementModalProps {
 }
 
 export function AgreementModal({ agreement, mode, onClose, onUpdated }: AgreementModalProps) {
-  const [lang, setLang] = useState<LanguageCode>(agreement.language || "bn");
+  const allowedLangs = getAllowedLanguagesForCluster(
+    agreement.clusterId || agreement.msmeUdyamId || agreement.workerPassportCode
+  );
+  const initialLang = allowedLangs.includes(agreement.language)
+    ? agreement.language
+    : allowedLangs[0];
+
+  const [lang, setLang] = useState<LanguageCode>(initialLang);
   const [otp, setOtp] = useState("123456");
   const [rating, setRating] = useState(5);
   const [endorsement, setEndorsement] = useState(
@@ -23,6 +30,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
   const [error, setError] = useState<string | null>(null);
 
   const pack = REGIONAL_PACKS[lang];
+  const regionalLabel = allowedLangs.includes("bn") ? "বাংলা" : "हिन्दी";
 
   function speakTerms() {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -88,18 +96,18 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-orange-200 bg-[#FFFDF9] shadow-xl">
+        <div className="flex items-center justify-between border-b border-orange-200 bg-orange-50/70 px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
               <FileText className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="font-bold text-slate-900">{pack.agreementTermsTitle}</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-bold text-stone-900">{pack.agreementTermsTitle}</h3>
+              <p className="text-xs text-stone-600">
                 Code: {agreement.agreementCode} &bull; Status:{" "}
-                <span className="font-semibold uppercase text-teal-700">
+                <span className="font-semibold uppercase text-orange-700">
                   {agreement.status.replaceAll("_", " ")}
                 </span>
               </p>
@@ -108,7 +116,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-1.5 text-stone-500 hover:bg-orange-100"
           >
             <X className="h-5 w-5" />
           </button>
@@ -117,15 +125,15 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
         <div className="space-y-5 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex gap-1.5">
-              {(["en", "bn", "hi"] as LanguageCode[]).map((code) => (
+              {allowedLangs.map((code) => (
                 <button
                   key={code}
                   type="button"
                   onClick={() => setLang(code)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                     lang === code
-                      ? "bg-teal-700 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      ? "bg-orange-600 text-white shadow-2xs"
+                      : "bg-orange-50 text-stone-700 ring-1 ring-orange-200 hover:bg-orange-100"
                   }`}
                 >
                   {REGIONAL_PACKS[code].nativeLabel}
@@ -135,71 +143,71 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
             <button
               type="button"
               onClick={speakTerms}
-              className="flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 hover:bg-amber-100"
+              className="flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
             >
               <Volume2 className="h-4 w-4" />
               {pack.listenPrompt}
             </button>
           </div>
 
-          <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+          <div className="grid gap-3 rounded-xl border border-orange-200 bg-orange-50/50 p-4 sm:grid-cols-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                 MSME Employer (Verified)
               </p>
-              <p className="font-semibold text-slate-900">{agreement.msmeName}</p>
-              <p className="text-xs text-teal-700">{agreement.msmeUdyamId}</p>
+              <p className="font-semibold text-stone-900">{agreement.msmeName}</p>
+              <p className="text-xs font-medium text-orange-700">{agreement.msmeUdyamId}</p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                 Verified Skilled Worker
               </p>
-              <p className="font-semibold text-slate-900">{agreement.workerName}</p>
-              <p className="text-xs text-slate-600">
+              <p className="font-semibold text-stone-900">{agreement.workerName}</p>
+              <p className="text-xs text-stone-600">
                 Passport: {agreement.workerPassportCode} &bull; {agreement.workerTrade}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-xl border border-slate-200 p-3">
-              <p className="text-xs text-slate-500">Duration</p>
-              <p className="text-lg font-bold text-slate-900">
+            <div className="rounded-xl border border-orange-200 bg-white p-3">
+              <p className="text-xs text-stone-500">Duration</p>
+              <p className="text-lg font-bold text-stone-900">
                 {agreement.durationDays} {pack.daysLabel}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-stone-500">
                 {agreement.startDate} to {agreement.endDate}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200 p-3">
-              <p className="text-xs text-slate-500">{pack.dailyWageLabel}</p>
-              <p className="text-lg font-bold text-slate-900">₹{agreement.dailyWageInr}</p>
-              <p className="text-[11px] text-slate-500">Per 8-hr shift</p>
+            <div className="rounded-xl border border-orange-200 bg-white p-3">
+              <p className="text-xs text-stone-500">{pack.dailyWageLabel}</p>
+              <p className="text-lg font-bold text-stone-900">₹{agreement.dailyWageInr}</p>
+              <p className="text-[11px] text-stone-500">Per 8-hr shift</p>
             </div>
-            <div className="rounded-xl border border-teal-200 bg-teal-50 p-3">
-              <p className="text-xs text-teal-700">{pack.totalValueLabel}</p>
-              <p className="text-lg font-bold text-teal-800">
+            <div className="rounded-xl border border-orange-300 bg-orange-50 p-3">
+              <p className="text-xs font-medium text-orange-800">{pack.totalValueLabel}</p>
+              <p className="text-lg font-bold text-orange-900">
                 ₹{agreement.totalWageInr.toLocaleString("en-IN")}
               </p>
-              <p className="text-[11px] text-teal-700">Dispute-protected</p>
+              <p className="text-[11px] text-orange-700">Dispute-protected</p>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-slate-200 p-4">
+          <div className="space-y-3 rounded-xl border border-orange-200 bg-white p-4">
             <div>
-              <p className="text-xs font-semibold uppercase text-slate-500">
+              <p className="text-xs font-semibold uppercase text-stone-500">
                 English Work Scope
               </p>
-              <p className="mt-1 text-sm text-slate-800">{agreement.scopeEn}</p>
+              <p className="mt-1 text-sm text-stone-800">{agreement.scopeEn}</p>
             </div>
-            <div className="border-t border-slate-100 pt-3">
-              <p className="text-xs font-semibold uppercase text-teal-700">
-                Regional Language Scope (বাংলা / हिन्दी)
+            <div className="border-t border-orange-100 pt-3">
+              <p className="text-xs font-semibold uppercase text-orange-700">
+                Regional Language Scope ({regionalLabel})
               </p>
-              <p className="mt-1 text-sm font-medium text-slate-900">{agreement.scopeLocal}</p>
+              <p className="mt-1 text-sm font-medium text-stone-900">{agreement.scopeLocal}</p>
             </div>
-            <p className="flex items-center gap-1.5 text-xs text-slate-500">
-              <ShieldCheck className="h-4 w-4 text-teal-700" />
+            <p className="flex items-center gap-1.5 text-xs text-stone-500">
+              <ShieldCheck className="h-4 w-4 text-orange-700" />
               {pack.agreementGuarantee}
             </p>
           </div>
@@ -211,11 +219,11 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
           )}
 
           {agreement.status === "pending_worker_otp" && (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-              <p className="text-sm font-semibold text-amber-900">
+            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
+              <p className="text-sm font-semibold text-amber-950">
                 Worker OTP Confirmation Required
               </p>
-              <p className="mt-1 text-xs text-amber-800">
+              <p className="mt-1 text-xs text-amber-900">
                 Simulated WhatsApp / SMS OTP sent to worker mobile. Enter 6-digit OTP (demo:{" "}
                 <code className="rounded bg-white px-1.5 py-0.5 font-mono">123456</code>) to
                 activate this contract.
@@ -226,14 +234,14 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   maxLength={6}
-                  className="w-36 rounded-lg border border-amber-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-slate-900"
+                  className="w-36 rounded-lg border border-amber-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-stone-900"
                   placeholder="123456"
                 />
                 <button
                   type="button"
                   disabled={submitting}
                   onClick={handleSignOtp}
-                  className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                  className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
                 >
                   {submitting ? "Verifying..." : pack.signAgreementOtp}
                 </button>
@@ -242,14 +250,14 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
           )}
 
           {agreement.status === "active" && (
-            <div className="space-y-3 rounded-xl border border-teal-200 bg-teal-50/70 p-4">
-              <p className="text-sm font-semibold text-teal-900">
+            <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50/70 p-4">
+              <p className="text-sm font-semibold text-orange-950">
                 {mode === "msme"
                   ? "Job Completion Sign-Off & Auto-Update Skill Passport"
                   : "Rate Employer & Complete Contract"}
               </p>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-slate-700">Trust Rating:</span>
+                <span className="text-xs font-medium text-stone-700">Trust Rating:</span>
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
@@ -260,7 +268,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                   >
                     <Star
                       className={`h-5 w-5 ${
-                        star <= rating ? "fill-amber-400 text-amber-500" : "text-slate-300"
+                        star <= rating ? "fill-amber-400 text-amber-500" : "text-stone-300"
                       }`}
                     />
                   </button>
@@ -268,14 +276,14 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
               </div>
               {mode === "msme" && (
                 <div>
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-stone-700">
                     OTP-Authenticated Employer Endorsement (Added to Worker Skill Passport)
                   </label>
                   <textarea
                     rows={2}
                     value={endorsement}
                     onChange={(e) => setEndorsement(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
+                    className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900"
                   />
                 </div>
               )}
@@ -283,7 +291,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                 type="button"
                 disabled={submitting}
                 onClick={handleComplete}
-                className="flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-50"
+                className="flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 {submitting ? "Recording Sign-off..." : "Confirm Completion & Update Passport"}

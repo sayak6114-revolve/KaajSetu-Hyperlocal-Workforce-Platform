@@ -71,18 +71,18 @@ export default function DicAnalyticsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="flex items-center gap-2 text-teal-700">
+          <div className="flex items-center gap-2 text-orange-700">
             <BarChart3 className="h-5 w-5" />
             <span className="text-xs font-bold uppercase tracking-wider">
               Institutional Analytics &amp; Verification Desk
             </span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">
+          <h1 className="mt-1 text-2xl font-bold text-stone-900">
             District Industries Centre (DIC) Livelihood Portal
           </h1>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-stone-600">
             Real-time cluster employment tracking, trade demand metrics, and ITI/Udyam verification
             approvals.
           </p>
@@ -91,7 +91,7 @@ export default function DicAnalyticsPage() {
         <select
           value={selectedCluster}
           onChange={(e) => setSelectedCluster(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800"
+          className="rounded-xl border border-orange-200 bg-orange-50/60 px-3.5 py-2.5 text-sm font-semibold text-stone-800"
         >
           <option value="">All Eastern Region Clusters</option>
           {clusters.map((c) => (
@@ -106,67 +106,67 @@ export default function DicAnalyticsPage() {
         <>
           {/* Pilot Success KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Verified Workers</span>
-                <Users className="h-4 w-4 text-teal-700" />
+                <Users className="h-4 w-4 text-orange-700" />
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900">
+              <p className="mt-2 text-2xl font-extrabold text-stone-900">
                 {analytics.summary.verifiedWorkers}
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-stone-500">
                 Pilot Target: {analytics.pilotTargets.verifiedWorkersTarget}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Active MSMEs &amp; Jobs</span>
                 <ShieldCheck className="h-4 w-4 text-amber-600" />
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900">
+              <p className="mt-2 text-2xl font-extrabold text-stone-900">
                 {analytics.summary.activeMsmes} / {analytics.summary.totalJobs}
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-stone-500">
                 Target: {analytics.pilotTargets.activeMsmesTarget}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Job Match Fill Rate</span>
                 <TrendingUp className="h-4 w-4 text-emerald-600" />
               </div>
               <p className="mt-2 text-2xl font-extrabold text-emerald-700">
                 {analytics.summary.fillRatePct}%
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-stone-500">
                 Target: {analytics.pilotTargets.fillRateTarget}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+              <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Avg. Fill Time</span>
-                <Clock className="h-4 w-4 text-sky-600" />
+                <Clock className="h-4 w-4 text-orange-600" />
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-slate-900">
+              <p className="mt-2 text-2xl font-extrabold text-stone-900">
                 {analytics.summary.avgVacancyFillHours} hrs
               </p>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-stone-500">
                 Target: {analytics.pilotTargets.fillTimeTarget}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-teal-200 bg-teal-50 p-4">
-              <div className="flex items-center justify-between text-xs font-medium text-teal-800">
+            <div className="rounded-2xl border border-orange-300 bg-orange-50 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-orange-900">
                 <span>Earnings Facilitated</span>
-                <IndianRupee className="h-4 w-4 text-teal-700" />
+                <IndianRupee className="h-4 w-4 text-orange-700" />
               </div>
-              <p className="mt-2 text-2xl font-extrabold text-teal-900">
+              <p className="mt-2 text-2xl font-extrabold text-orange-950">
                 ₹{analytics.summary.totalEarningsFacilitatedInr.toLocaleString("en-IN")}
               </p>
-              <p className="mt-1 text-[11px] text-teal-700">
+              <p className="mt-1 text-[11px] text-orange-800">
                 20-Wk Target: ₹{analytics.pilotTargets.earningsTargetInr.toLocaleString("en-IN")}+
               </p>
             </div>
@@ -174,12 +174,12 @@ export default function DicAnalyticsPage() {
 
           {/* Cluster Breakdown + Trade Supply/Demand */}
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="font-bold text-slate-900">Cluster-Wise Livelihood Breakdown</h2>
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+              <h2 className="font-bold text-stone-900">Cluster-Wise Livelihood Breakdown</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
+                    <tr className="border-b border-orange-200 text-stone-500">
                       <th className="py-2 font-semibold">Industrial Cluster</th>
                       <th className="py-2 font-semibold">Workers</th>
                       <th className="py-2 font-semibold">MSMEs</th>
@@ -187,19 +187,19 @@ export default function DicAnalyticsPage() {
                       <th className="py-2 font-semibold text-right">Earnings (₹)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-orange-100">
                     {analytics.byCluster.map((c) => (
                       <tr key={c.clusterId}>
-                        <td className="py-3 font-semibold text-slate-900">
+                        <td className="py-3 font-semibold text-stone-900">
                           {c.clusterName}
-                          <span className="block text-[11px] font-normal text-slate-500">
+                          <span className="block text-[11px] font-normal text-stone-500">
                             {c.state}
                           </span>
                         </td>
                         <td className="py-3">{c.verifiedWorkers}</td>
                         <td className="py-3">{c.msmes}</td>
                         <td className="py-3">{c.jobsPosted}</td>
-                        <td className="py-3 text-right font-bold text-teal-800">
+                        <td className="py-3 text-right font-bold text-orange-800">
                           ₹{c.earningsInr.toLocaleString("en-IN")}
                         </td>
                       </tr>
@@ -209,35 +209,35 @@ export default function DicAnalyticsPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="font-bold text-slate-900">Trade Supply vs. Active Demand</h2>
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+              <h2 className="font-bold text-stone-900">Trade Supply vs. Active Demand</h2>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 text-slate-500">
+                    <tr className="border-b border-orange-200 text-stone-500">
                       <th className="py-2 font-semibold">Trade Role</th>
                       <th className="py-2 font-semibold">Verified Supply</th>
                       <th className="py-2 font-semibold">Open Demand</th>
                       <th className="py-2 font-semibold text-right">Avg. Daily Wage</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-orange-100">
                     {analytics.byTrade.map((t) => (
                       <tr key={t.trade}>
-                        <td className="py-2.5 font-semibold text-slate-900">{t.trade}</td>
+                        <td className="py-2.5 font-semibold text-stone-900">{t.trade}</td>
                         <td className="py-2.5">{t.workersAvailable}</td>
                         <td className="py-2.5">
                           <span
                             className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                               t.openPositions > 0
-                                ? "bg-amber-100 text-amber-800"
-                                : "bg-slate-100 text-slate-600"
+                                ? "bg-amber-100 text-amber-900"
+                                : "bg-orange-50 text-stone-600"
                             }`}
                           >
                             {t.openPositions} open
                           </span>
                         </td>
-                        <td className="py-2.5 text-right font-semibold text-slate-800">
+                        <td className="py-2.5 text-right font-semibold text-stone-800">
                           ₹{t.avgDailyWageInr}/day
                         </td>
                       </tr>
@@ -252,11 +252,11 @@ export default function DicAnalyticsPage() {
 
       {/* DIC / ITI Verification Approval Queue */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="font-bold text-slate-900">
+        <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+          <h2 className="font-bold text-stone-900">
             ITI / DIC Worker Verification Queue ({pendingWorkers.length})
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             Approve self-serve workers after verifying ITI/NSDC credentials and ID.
           </p>
           <div className="mt-4 space-y-3">
@@ -268,28 +268,28 @@ export default function DicAnalyticsPage() {
               pendingWorkers.map((w) => (
                 <div
                   key={w.id}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50/70 p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-bold text-slate-900">
+                    <p className="font-bold text-stone-900">
                       {w.name}{" "}
-                      <span className="font-mono text-xs text-slate-500">({w.passportCode})</span>
+                      <span className="font-mono text-xs text-stone-500">({w.passportCode})</span>
                     </p>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-stone-600">
                       {w.primaryTrade} &bull; {w.locality} &bull; ITI: {w.itiCertificateId || "N/A"}
                     </p>
                   </div>
                   <div className="flex gap-2">
                     <Link
                       href={`/passport/${w.passportCode}`}
-                      className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700"
+                      className="rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
                     >
                       Inspect
                     </Link>
                     <button
                       type="button"
                       onClick={() => handleVerifyWorker(w.id)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                      className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
                     >
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       Approve &amp; Issue Passport
@@ -301,11 +301,11 @@ export default function DicAnalyticsPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <h2 className="font-bold text-slate-900">
+        <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+          <h2 className="font-bold text-stone-900">
             MSME Udyam Verification Queue ({pendingMsmes.length})
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-stone-500">
             Validate Udyam Registration / GST before enterprises publish open shifts.
           </p>
           <div className="mt-4 space-y-3">
@@ -317,11 +317,11 @@ export default function DicAnalyticsPage() {
               pendingMsmes.map((m) => (
                 <div
                   key={m.id}
-                  className="flex flex-col justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/50 p-4 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50/70 p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-bold text-slate-900">{m.name}</p>
-                    <p className="text-xs text-slate-600">
+                    <p className="font-bold text-stone-900">{m.name}</p>
+                    <p className="text-xs text-stone-600">
                       Udyam: <strong className="font-mono">{m.udyamId}</strong> &bull; GST:{" "}
                       {m.gstNumber}
                     </p>
@@ -329,7 +329,7 @@ export default function DicAnalyticsPage() {
                   <button
                     type="button"
                     onClick={() => handleVerifyMsme(m.id)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                    className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Verify Udyam
