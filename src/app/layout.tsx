@@ -1,0 +1,47 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { Navbar } from "@/components/Navbar";
+import { PwaRegister } from "@/components/PwaRegister";
+
+export const metadata: Metadata = {
+  title: "KaajSetu — Hyperlocal Workforce Platform for MSMEs & Skilled Workers",
+  description:
+    "Location-based job matching, skill verification, real-time availability, bilingual digital work agreements, and portable Skill Passports across Eastern India MSME clusters.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0f766e",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <PwaRegister />
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <footer className="no-print border-t border-slate-200 bg-white py-5 text-xs text-slate-500">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="font-medium text-slate-700">
+              KaajSetu • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)
+            </p>
+            <p>
+              Seva First Innovation Challenge 2026 • OpenStreetMap + Portable Skill Passport + Bilingual Digital Agreements
+            </p>
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
