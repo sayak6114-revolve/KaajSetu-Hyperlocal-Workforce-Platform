@@ -7,19 +7,25 @@ import {
   BellRing,
   CalendarDays,
   CheckCircle2,
+  CloudOff,
   FileText,
   MapPin,
+  RefreshCw,
   Smartphone,
   Volume2,
+  Wifi,
 } from "lucide-react";
 import { AgreementModal } from "@/components/AgreementModal";
 import { haversineKm } from "@/lib/geo";
+import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
 import {
-  REGIONAL_PACKS,
-  formatJobVoiceSummary,
-  getAllowedLanguagesForCluster,
-} from "@/lib/i18n";
-import { Job, LanguageCode, WorkAgreement, Worker } from "@/lib/types";
+  OfflineAction,
+  enqueueOfflineAction,
+  flushOfflineQueue,
+  readOfflineQueue,
+} from "@/lib/offline-queue";
+import { DialectVariant, Job, LanguageCode, WorkAgreement, Worker } from "@/lib/types";
+import { buildDialectJobVoiceScript, playAudioPromptChime } from "@/lib/voice";
 
 function getNext14Days(): string[] {
   const arr: string[] = [];
@@ -36,9 +42,12 @@ export default function WorkerPwaPage() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [selectedWorkerId, setSelectedWorkerId] = useState<string>("");
   const [lang, setLang] = useState<LanguageCode>("bn");
+  const [dialect, setDialect] = useState<DialectVariant>("standard");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [agreements, setAgreements] = useState<WorkAgreement[]>([]);
   const [activeAgreement, setActiveAgreement] = useState<WorkAgreement | null>(null);
+  const [offlineSim, setOfflineSim] = useState(false);
+  const [offlineQueue, setOfflineQueue] = useState<OfflineAction[]>([]);
   const [toast, setToast] = useState<string | null>(null);
 
   const calendarDays = useMemo(() => getNext14Days(), []);
@@ -72,6 +81,7 @@ export default function WorkerPwaPage() {
     setWorkers(loadedWorkers);
     setJobs(jData.jobs || []);
     setAgreements(aData.agreements || []);
+    setOfflineQueue(readOfflineQueue());
 
     setSelectedWorkerId((prev) => {
       if (prev) return prev;
@@ -87,6 +97,36 @@ export default function WorkerPwaPage() {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  useEffect(() => {
+    if (!selectedWorker) return;
+    if (selectedWorker.clusterId === "bhagalpur-silk") {
+      setDialect((prev) => (prev === "nagpuri_santali" ? "standard" : prev));
+    } else if (selectedWorker.clusterId === "adityapur-auto") {
+      setDialect((prev) => (prev === "maithili_bhojpuri" ? "standard" : prev));
+    } else {
+      setDialect("standard");
+    }
+  }, [selectedWorker]);
+
+  const handleSyncOfflineQueue = useCallback(async () => {
+    const { synced, remaining } = await flushOfflineQueue();
+    setOfflineQueue(remaining);
+    if (synced > 0) {
+      await loadData();
+      setToast(`Synced ${synced} queued offline action(s) to KaajSetu server!`);
+    }
+  }, [loadData]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onOnline = () => {
+      setOfflineSim(false);
+      handleSyncOfflineQueue();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [handleSyncOfflineQueue]);
 
   const nearbyOpenJobs = useMemo(() => {
     if (!selectedWorker) return [];
@@ -109,10 +149,13 @@ export default function WorkerPwaPage() {
   );
 
   function speakJob(job: Job, distanceKm: number) {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (typeof window === "undefined") return;
+    playAudioPromptChime();
+    if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const message = formatJobVoiceSummary({
+    const message = buildDialectJobVoiceScript({
       lang: activeLang,
+      dialect,
       title: job.title,
       msmeName: job.msmeName || "Verified MSME",
       dailyWageInr: job.dailyWageInr,
@@ -126,15 +169,29 @@ export default function WorkerPwaPage() {
 
   async function handleOneTapAccept(job: Job) {
     if (!selectedWorker) return;
+    const payload = {
+      jobId: job.id,
+      workerId: selectedWorker.id,
+      language: activeLang,
+      autoSignWorker: true,
+    };
+
+    if (offlineSim || (typeof navigator !== "undefined" && !navigator.onLine)) {
+      const next = enqueueOfflineAction({
+        endpoint: "/api/agreements",
+        method: "POST",
+        payload,
+        label: `Accept job: ${job.title}`,
+      });
+      setOfflineQueue(next);
+      setToast("Offline mode: One-Tap Accept saved locally and will auto-sync when online.");
+      return;
+    }
+
     const res = await fetch("/api/agreements", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jobId: job.id,
-        workerId: selectedWorker.id,
-        language: activeLang,
-        autoSignWorker: true,
-      }),
+      body: JSON.stringify(payload),
     });
     const data = await res.json();
     if (res.ok && data.agreement) {
@@ -149,15 +206,29 @@ export default function WorkerPwaPage() {
   async function handleToggleDate(dateIso: string) {
     if (!selectedWorker) return;
     const isCurrentlyBusy = selectedWorker.unavailableDates.includes(dateIso);
+    const payload = {
+      id: selectedWorker.id,
+      action: "toggle_availability",
+      date: dateIso,
+      isAvailable: isCurrentlyBusy,
+    };
+
+    if (offlineSim || (typeof navigator !== "undefined" && !navigator.onLine)) {
+      const next = enqueueOfflineAction({
+        endpoint: "/api/workers",
+        method: "PATCH",
+        payload,
+        label: `Calendar ${dateIso} -> ${isCurrentlyBusy ? "Free" : "Busy"}`,
+      });
+      setOfflineQueue(next);
+      setToast(`Offline mode: Availability update for ${dateIso} queued locally.`);
+      return;
+    }
+
     const res = await fetch("/api/workers", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: selectedWorker.id,
-        action: "toggle_availability",
-        date: dateIso,
-        isAvailable: isCurrentlyBusy,
-      }),
+      body: JSON.stringify(payload),
     });
     if (res.ok) {
       await loadData();
@@ -183,29 +254,73 @@ export default function WorkerPwaPage() {
       <div className="rounded-3xl bg-gradient-to-br from-[#9A3412] via-[#C2410C] to-[#EA580C] p-5 text-white shadow-md sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-200">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-200">
               <Smartphone className="h-4 w-4" />
               Offline-Tolerant PWA &bull; {pack.whatsappAlertPreview}
+              <button
+                type="button"
+                onClick={() => {
+                  const next = !offlineSim;
+                  setOfflineSim(next);
+                  if (!next) handleSyncOfflineQueue();
+                }}
+                className="ml-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white ring-1 ring-white/25 hover:bg-white/25"
+              >
+                {offlineSim ? <CloudOff className="h-3 w-3" /> : <Wifi className="h-3 w-3" />}
+                {offlineSim ? "Offline Demo ON" : "Online"}
+              </button>
             </div>
             <h1 className="mt-1 text-2xl font-extrabold">{pack.workerPortalTitle}</h1>
             <p className="text-xs text-orange-50 sm:text-sm">{pack.workerSubtitle}</p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {allowedLangs.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                  activeLang === code
-                    ? "bg-[#FFFDF9] text-orange-800 shadow"
-                    : "bg-white/15 text-white hover:bg-white/25"
-                }`}
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <div className="flex flex-wrap gap-1.5">
+              {allowedLangs.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    activeLang === code
+                      ? "bg-[#FFFDF9] text-orange-800 shadow"
+                      : "bg-white/15 text-white hover:bg-white/25"
+                  }`}
+                >
+                  {REGIONAL_PACKS[code].nativeLabel}
+                </button>
+              ))}
+            </div>
+
+            {/* Sub-regional voice dialect option for Bihar / Jharkhand Hindi */}
+            {selectedWorker?.clusterId === "bhagalpur-silk" && activeLang === "hi" && (
+              <select
+                value={dialect}
+                onChange={(e) => setDialect(e.target.value as DialectVariant)}
+                className="rounded-lg bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white"
               >
-                {REGIONAL_PACKS[code].nativeLabel}
-              </button>
-            ))}
+                <option value="standard" className="text-stone-900">
+                  Voice: Standard Hindi
+                </option>
+                <option value="maithili_bhojpuri" className="text-stone-900">
+                  Voice: Maithili / Bhojpuri Dialect
+                </option>
+              </select>
+            )}
+            {selectedWorker?.clusterId === "adityapur-auto" && activeLang === "hi" && (
+              <select
+                value={dialect}
+                onChange={(e) => setDialect(e.target.value as DialectVariant)}
+                className="rounded-lg bg-white/20 px-2.5 py-1 text-[11px] font-semibold text-white"
+              >
+                <option value="standard" className="text-stone-900">
+                  Voice: Standard Hindi
+                </option>
+                <option value="nagpuri_santali" className="text-stone-900">
+                  Voice: Nagpuri / Santali Greeting
+                </option>
+              </select>
+            )}
           </div>
         </div>
 
@@ -255,6 +370,32 @@ export default function WorkerPwaPage() {
           </div>
         )}
       </div>
+
+      {/* Offline Queue Banner */}
+      {offlineQueue.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs">
+          <div>
+            <p className="font-bold text-amber-950">
+              Offline Sync Queue ({offlineQueue.length} pending action
+              {offlineQueue.length > 1 ? "s" : ""})
+            </p>
+            <p className="text-amber-800">
+              {offlineQueue.map((q) => q.label).join(" • ")}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOfflineSim(false);
+              handleSyncOfflineQueue();
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 font-bold text-white hover:bg-orange-700"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Sync Now
+          </button>
+        </div>
+      )}
 
       {/* Nearby Hyperlocal Jobs + Voice Guide + One-Tap Accept */}
       <section className="space-y-3">

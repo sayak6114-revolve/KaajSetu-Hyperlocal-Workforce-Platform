@@ -1,5 +1,7 @@
 export type LanguageCode = "en" | "bn" | "hi";
 
+export type DialectVariant = "standard" | "maithili_bhojpuri" | "nagpuri_santali";
+
 export type ExperienceTier = "Helper" | "Skilled" | "Senior" | "Master";
 
 export type VerificationStatus = "pending" | "verified" | "flagged";
@@ -7,6 +9,15 @@ export type VerificationStatus = "pending" | "verified" | "flagged";
 export type JobStatus = "open" | "matched" | "in_progress" | "completed" | "cancelled";
 
 export type AgreementStatus = "pending_worker_otp" | "active" | "completed" | "disputed";
+
+export type UserRole = "msme" | "worker" | "dic_kiosk";
+
+export interface PriorExperience {
+  employer: string;
+  role: string;
+  years: number;
+  location: string;
+}
 
 export interface Cluster {
   id: string;
@@ -57,6 +68,10 @@ export interface Worker {
   verificationSource: string;
   itiCertificateId: string | null;
   nsdcSectorSkill: string | null;
+  idProofType: string | null;
+  idProofLast4: string | null;
+  idDocPreview: string | null;
+  priorExperiences: PriorExperience[];
   trustRating: number;
   completedJobsCount: number;
   totalEarningsInr: number;
@@ -140,6 +155,44 @@ export interface SkillPassportLog {
   loggedAt: string;
 }
 
+export interface NotificationLog {
+  id: string;
+  channel: "whatsapp" | "sms" | "kiosk";
+  recipientPhone: string;
+  recipientName: string;
+  language: LanguageCode;
+  eventType: string;
+  messageBody: string;
+  deliveryMode: "live_api" | "sandbox_simulated";
+  status: "sent" | "queued";
+  createdAt: string;
+}
+
+export interface BillingInvoice {
+  id: string;
+  invoiceCode: string;
+  msmeId: string;
+  msmeName?: string;
+  agreementId: string;
+  agreementCode?: string;
+  workerName?: string;
+  amountInr: number;
+  feeTierLabel: string;
+  status: "pending" | "paid";
+  paymentMethod: string | null;
+  transactionRef: string | null;
+  paidAt: string | null;
+  createdAt: string;
+}
+
+export interface AuthSession {
+  role: UserRole;
+  phone: string;
+  entityId: string;
+  displayName: string;
+  verifiedAt: string;
+}
+
 export interface MatchedWorker {
   workerId: string;
   passportCode: string;
@@ -187,6 +240,7 @@ export interface DistrictAnalytics {
     totalEarningsFacilitatedInr: number;
     activeAgreements: number;
     completedAgreements: number;
+    facilitationRevenueInr: number;
   };
   pilotTargets: {
     verifiedWorkersTarget: string;

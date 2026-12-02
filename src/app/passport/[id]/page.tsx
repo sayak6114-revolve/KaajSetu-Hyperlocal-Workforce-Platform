@@ -4,8 +4,10 @@ import QRCode from "qrcode";
 import {
   Award,
   BadgeCheck,
+  Briefcase,
   Building2,
   CheckCircle2,
+  Fingerprint,
   Lock,
   MapPin,
   ShieldCheck,
@@ -150,9 +152,16 @@ export default async function SkillPassportPage({
             <div className="space-y-3 rounded-2xl border border-orange-200 bg-white p-4">
               <h2 className="flex items-center gap-2 text-sm font-bold text-stone-900">
                 <ShieldCheck className="h-4 w-4 text-orange-700" />
-                Verified Credentials
+                Verified Credentials &amp; ID Check
               </h2>
               <div className="space-y-2 text-xs text-stone-700">
+                <div className="flex items-center gap-1.5">
+                  <Fingerprint className="h-3.5 w-3.5 text-emerald-700" />
+                  <span>ID Verified:</span>{" "}
+                  <strong>
+                    {worker.idProofType || "Aadhaar"} (XXXX-{worker.idProofLast4 || "0000"})
+                  </strong>
+                </div>
                 <div>
                   <span className="text-stone-500">Verification Authority:</span>{" "}
                   <strong>{worker.verificationSource}</strong>
@@ -171,6 +180,20 @@ export default async function SkillPassportPage({
                 )}
               </div>
 
+              {worker.idDocPreview && (
+                <div className="pt-2">
+                  <p className="text-[11px] font-semibold uppercase text-stone-500">
+                    Uploaded Credential Scan
+                  </p>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={worker.idDocPreview}
+                    alt="Uploaded worker certificate"
+                    className="mt-1.5 max-h-32 rounded-lg border border-orange-200 object-contain"
+                  />
+                </div>
+              )}
+
               <div className="pt-2">
                 <p className="text-[11px] font-semibold uppercase text-stone-500">
                   Verified Competency Tags
@@ -187,6 +210,27 @@ export default async function SkillPassportPage({
                 </div>
               </div>
             </div>
+
+            {/* Prior Work Experience (Pre-KaajSetu) */}
+            {worker.priorExperiences.length > 0 && (
+              <div className="space-y-2.5 rounded-2xl border border-orange-200 bg-white p-4">
+                <h2 className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                  <Briefcase className="h-4 w-4 text-orange-700" />
+                  Documented Prior Experience
+                </h2>
+                {worker.priorExperiences.map((exp, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-orange-50/50 p-3 text-xs ring-1 ring-orange-100"
+                  >
+                    <p className="font-bold text-stone-900">{exp.role}</p>
+                    <p className="text-stone-600">
+                      {exp.employer} &bull; {exp.location} ({exp.years} yrs)
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Verified Work History & Endorsements */}

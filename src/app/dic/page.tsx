@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   IndianRupee,
+  Receipt,
   ShieldCheck,
   TrendingUp,
   Users,
@@ -83,8 +84,8 @@ export default function DicAnalyticsPage() {
             District Industries Centre (DIC) Livelihood Portal
           </h1>
           <p className="text-xs text-stone-600">
-            Real-time cluster employment tracking, trade demand metrics, and ITI/Udyam verification
-            approvals.
+            Real-time cluster employment tracking, facilitation revenue sustainability, and
+            ITI/Udyam verification approvals.
           </p>
         </div>
 
@@ -105,7 +106,7 @@ export default function DicAnalyticsPage() {
       {analytics && (
         <>
           {/* Pilot Success KPI Cards */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
               <div className="flex items-center justify-between text-xs text-stone-500">
                 <span>Verified Workers</span>
@@ -115,13 +116,13 @@ export default function DicAnalyticsPage() {
                 {analytics.summary.verifiedWorkers}
               </p>
               <p className="mt-1 text-[11px] text-stone-500">
-                Pilot Target: {analytics.pilotTargets.verifiedWorkersTarget}
+                Target: {analytics.pilotTargets.verifiedWorkersTarget}
               </p>
             </div>
 
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
               <div className="flex items-center justify-between text-xs text-stone-500">
-                <span>Active MSMEs &amp; Jobs</span>
+                <span>Active MSMEs / Jobs</span>
                 <ShieldCheck className="h-4 w-4 text-amber-600" />
               </div>
               <p className="mt-2 text-2xl font-extrabold text-stone-900">
@@ -134,7 +135,7 @@ export default function DicAnalyticsPage() {
 
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
               <div className="flex items-center justify-between text-xs text-stone-500">
-                <span>Job Match Fill Rate</span>
+                <span>Fill Rate</span>
                 <TrendingUp className="h-4 w-4 text-emerald-600" />
               </div>
               <p className="mt-2 text-2xl font-extrabold text-emerald-700">
@@ -160,15 +161,26 @@ export default function DicAnalyticsPage() {
 
             <div className="rounded-2xl border border-orange-300 bg-orange-50 p-4">
               <div className="flex items-center justify-between text-xs font-medium text-orange-900">
-                <span>Earnings Facilitated</span>
+                <span>Worker Earnings</span>
                 <IndianRupee className="h-4 w-4 text-orange-700" />
               </div>
               <p className="mt-2 text-2xl font-extrabold text-orange-950">
                 ₹{analytics.summary.totalEarningsFacilitatedInr.toLocaleString("en-IN")}
               </p>
               <p className="mt-1 text-[11px] text-orange-800">
-                20-Wk Target: ₹{analytics.pilotTargets.earningsTargetInr.toLocaleString("en-IN")}+
+                20-Wk: ₹{analytics.pilotTargets.earningsTargetInr.toLocaleString("en-IN")}+
               </p>
+            </div>
+
+            <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-amber-900">
+                <span>Platform Revenue</span>
+                <Receipt className="h-4 w-4 text-amber-700" />
+              </div>
+              <p className="mt-2 text-2xl font-extrabold text-amber-950">
+                ₹{analytics.summary.facilitationRevenueInr.toLocaleString("en-IN")}
+              </p>
+              <p className="mt-1 text-[11px] text-amber-800">₹99–₹199 per hire</p>
             </div>
           </div>
 
@@ -257,7 +269,8 @@ export default function DicAnalyticsPage() {
             ITI / DIC Worker Verification Queue ({pendingWorkers.length})
           </h2>
           <p className="text-xs text-stone-500">
-            Approve self-serve workers after verifying ITI/NSDC credentials and ID.
+            Approve self-serve workers after verifying ID proof, ITI/NSDC credentials, and prior
+            work experience.
           </p>
           <div className="mt-4 space-y-3">
             {pendingWorkers.length === 0 ? (
@@ -278,13 +291,17 @@ export default function DicAnalyticsPage() {
                     <p className="text-xs text-stone-600">
                       {w.primaryTrade} &bull; {w.locality} &bull; ITI: {w.itiCertificateId || "N/A"}
                     </p>
+                    <p className="text-[11px] text-stone-500">
+                      ID: {w.idProofType || "Aadhaar"} (XXXX-{w.idProofLast4 || "0000"}) &bull;{" "}
+                      {w.priorExperiences.length} prior employer(s)
+                    </p>
                   </div>
                   <div className="flex gap-2">
                     <Link
                       href={`/passport/${w.passportCode}`}
                       className="rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
                     >
-                      Inspect
+                      Inspect Docs
                     </Link>
                     <button
                       type="button"

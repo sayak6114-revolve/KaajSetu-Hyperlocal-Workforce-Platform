@@ -9,10 +9,12 @@ import {
   Calendar,
   CheckCircle2,
   Cpu,
+  CreditCard,
   FileSignature,
   MapPin,
   MessageSquare,
   Plus,
+  Receipt,
   Search,
   ShieldAlert,
   Star,
@@ -22,11 +24,13 @@ import { AgreementModal } from "@/components/AgreementModal";
 import { ClusterMap } from "@/components/ClusterMap";
 import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
 import {
+  BillingInvoice,
   ExperienceTier,
   Job,
   LanguageCode,
   MSME,
   MatchedWorker,
+  NotificationLog,
   WorkAgreement,
 } from "@/lib/types";
 
@@ -46,6 +50,8 @@ export default function MsmePortalPage() {
   const [matchEngineName, setMatchEngineName] = useState<string>("kaajsetu-matcher");
   const [radiusFilter, setRadiusFilter] = useState<number>(10);
   const [agreements, setAgreements] = useState<WorkAgreement[]>([]);
+  const [invoices, setInvoices] = useState<BillingInvoice[]>([]);
+  const [notifications, setNotifications] = useState<NotificationLog[]>([]);
   const [activeAgreement, setActiveAgreement] = useState<WorkAgreement | null>(null);
   const [showPostForm, setShowPostForm] = useState(false);
   const [loadingMatches, setLoadingMatches] = useState(false);
@@ -89,20 +95,26 @@ export default function MsmePortalPage() {
   );
 
   const loadData = useCallback(async () => {
-    const [mRes, jRes, aRes] = await Promise.all([
+    const [mRes, jRes, aRes, bRes, nRes] = await Promise.all([
       fetch("/api/msmes"),
       fetch("/api/jobs"),
       fetch("/api/agreements"),
+      fetch("/api/billing"),
+      fetch("/api/notifications?limit=6"),
     ]);
     const mData = await mRes.json();
     const jData = await jRes.json();
     const aData = await aRes.json();
+    const bData = await bRes.json();
+    const nData = await nRes.json();
 
     const loadedMsmes: MSME[] = mData.msmes || [];
     const loadedJobs: Job[] = jData.jobs || [];
     setMsmes(loadedMsmes);
     setJobs(loadedJobs);
     setAgreements(aData.agreements || []);
+    setInvoices(bData.invoices || []);
+    setNotifications(nData.notifications || []);
 
     setSelectedMsmeId((prev) => prev || loadedMsmes[0]?.id || "");
   }, []);
@@ -201,7 +213,22 @@ export default function MsmePortalPage() {
       await loadData();
       setActiveAgreement(data.agreement);
       setToast(
-        `Bilingual Work Agreement ${data.agreement.agreementCode} sent to ${worker.name} via WhatsApp/PWA alert!`
+        `Bilingual Work Agreement ${data.agreement.agreementCode} dispatched to ${worker.name} via WhatsApp/PWA alert!`
+      );
+    }
+  }
+
+  async function handlePayInvoice(inv: BillingInvoice) {
+    const res = await fetch("/api/billing", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: inv.id, paymentMethod: "UPI (Razorpay Sandbox)" }),
+    });
+    const data = await res.json();
+    if (res.ok && data.invoice) {
+      await loadData();
+      setToast(
+        `Facilitation invoice ${data.invoice.invoiceCode} paid (₹${data.invoice.amountInr}, Ref: ${data.invoice.transactionRef}).`
       );
     }
   }
@@ -209,6 +236,11 @@ export default function MsmePortalPage() {
   const msmeAgreements = useMemo(
     () => agreements.filter((a) => !selectedMsme || a.msmeId === selectedMsme.id),
     [agreements, selectedMsme]
+  );
+
+  const msmeInvoices = useMemo(
+    () => invoices.filter((inv) => !selectedMsme || inv.msmeId === selectedMsme.id),
+    [invoices, selectedMsme]
   );
 
   return (
@@ -460,9 +492,9 @@ export default function MsmePortalPage() {
         </form>
       )}
 
-      {/* Main Split: Jobs + Matching Engine */}
+      {/* Main Split: Jobs + Agreements + Billing vs Matching Engine */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: MSME Posted Jobs */}
+        {/* Left Column */}
         <div className="space-y-4 lg:col-span-4">
           <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
             <h2 className="flex items-center gap-2 font-bold text-stone-900">
@@ -569,9 +601,65 @@ export default function MsmePortalPage() {
               ))}
             </div>
           </div>
+
+          {/* Pay-Per-Successful-Hire Billing Ledger (₹99-₹199) */}
+          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900">
+              <Receipt className="h-4 w-4 text-orange-700" />
+              Facilitation Billing (₹99–₹199/Hire)
+            </h2>
+            <p className="mt-0.5 text-[11px] text-stone-500">
+              ₹0 job posting fee &bull; Charged only after confirmed placement
+            </p>
+            <div className="mt-3 space-y-2.5">
+              {msmeInvoices.length === 0 ? (
+                <p className="rounded-xl bg-orange-50/50 p-3 text-xs text-stone-500">
+                  No facilitation invoices yet.
+                </p>
+              ) : (
+                msmeInvoices.map((inv) => (
+                  <div
+                    key={inv.id}
+                    className="rounded-xl border border-orange-200 bg-white p-3 text-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono font-bold text-stone-800">{inv.invoiceCode}</span>
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          inv.status === "paid"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-amber-100 text-amber-900"
+                        }`}
+                      >
+                        {inv.status}
+                      </span>
+                    </div>
+                    <p className="mt-1 font-semibold text-stone-900">
+                      ₹{inv.amountInr} &bull; {inv.workerName}
+                    </p>
+                    <p className="text-[11px] text-stone-500">{inv.feeTierLabel}</p>
+                    {inv.status === "pending" ? (
+                      <button
+                        type="button"
+                        onClick={() => handlePayInvoice(inv)}
+                        className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3 py-1.5 font-semibold text-white hover:bg-orange-700"
+                      >
+                        <CreditCard className="h-3.5 w-3.5" />
+                        Pay ₹{inv.amountInr} via UPI / Razorpay
+                      </button>
+                    ) : (
+                      <p className="mt-1.5 font-mono text-[10px] text-emerald-700">
+                        Paid &bull; {inv.transactionRef}
+                      </p>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Right: Matching Engine + OpenStreetMap + Candidate Cards */}
+        {/* Right Column */}
         <div className="space-y-4 lg:col-span-8">
           {selectedJob && selectedMsme ? (
             <>
@@ -715,6 +803,32 @@ export default function MsmePortalPage() {
                   ))}
                 </div>
               )}
+
+              {/* Recent WhatsApp / SMS Alert Outbox */}
+              <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+                <h3 className="flex items-center gap-2 text-sm font-bold text-stone-900">
+                  <MessageSquare className="h-4 w-4 text-orange-700" />
+                  WhatsApp / SMS Alert Dispatch Outbox
+                </h3>
+                <div className="mt-3 space-y-2">
+                  {notifications.slice(0, 4).map((n) => (
+                    <div
+                      key={n.id}
+                      className="flex flex-col justify-between gap-1 rounded-xl border border-orange-100 bg-white px-3 py-2 text-xs sm:flex-row sm:items-center"
+                    >
+                      <div>
+                        <span className="font-bold text-stone-800">{n.recipientName}</span>{" "}
+                        <span className="text-stone-500">({n.recipientPhone})</span>
+                        <p className="text-stone-600">{n.messageBody}</p>
+                      </div>
+                      <span className="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200">
+                        {n.channel.toUpperCase()} &bull;{" "}
+                        {n.deliveryMode === "live_api" ? "Live" : "Sandbox"}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </>
           ) : (
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-10 text-center text-sm text-stone-500">

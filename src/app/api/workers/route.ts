@@ -40,6 +40,10 @@ export async function POST(req: NextRequest) {
       locality: String(body.locality || "Cluster Hub"),
       itiCertificateId: body.itiCertificateId ? String(body.itiCertificateId) : undefined,
       nsdcSectorSkill: body.nsdcSectorSkill ? String(body.nsdcSectorSkill) : undefined,
+      idProofType: body.idProofType ? String(body.idProofType) : undefined,
+      idProofLast4: body.idProofLast4 ? String(body.idProofLast4) : undefined,
+      idDocPreview: body.idDocPreview ? String(body.idDocPreview) : undefined,
+      priorExperiences: Array.isArray(body.priorExperiences) ? body.priorExperiences : undefined,
       assistedBy: body.assistedBy ? String(body.assistedBy) : undefined,
     });
     return NextResponse.json({ worker }, { status: 201 });

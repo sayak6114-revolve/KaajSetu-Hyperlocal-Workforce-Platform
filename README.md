@@ -2,7 +2,7 @@
 
 **Seva First Innovation Challenge 2026 • Eastern Region (West Bengal, Bihar & Jharkhand)**
 
-KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Small, and Medium Enterprises (MSMEs) with verified local skilled workers across industrial clusters in Eastern India. It replaces fragmented word-of-mouth hiring with **2–15 km proximity matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **District Industries Centre (DIC) analytics**, and tamper-evident **Portable Skill Passports**.
+KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Small, and Medium Enterprises (MSMEs) with verified local skilled workers across industrial clusters in Eastern India. It replaces fragmented word-of-mouth hiring with **2–15 km proximity matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI Kiosk onboarding**, **₹99–₹199 pay-per-hire facilitation billing**, **District Industries Centre (DIC) analytics**, and tamper-evident **Portable Skill Passports**.
 
 ---
 
@@ -13,7 +13,7 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 3. [System Architecture & Repository Structure](#3-system-architecture--repository-structure)
 4. [Detailed Module Walkthrough](#4-detailed-module-walkthrough)
 5. [Multi-Factor Matching Engine](#5-multi-factor-matching-engine)
-6. [Database Layer & Seed Data](#6-database-layer--seed-data)
+6. [Database Layer & Cloud Integrations](#6-database-layer--cloud-integrations)
 7. [API Reference](#7-api-reference)
 8. [Business Model & 20-Week Pilot KPIs](#8-business-model--20-week-pilot-kpis)
 9. [Local Setup, Verification & Demo Walkthrough](#9-local-setup-verification--demo-walkthrough)
@@ -29,7 +29,7 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 
 ### The KaajSetu Solution
 1. **MSME Verification:** Validates enterprises using **Udyam Registration ID** and **GST details** so every posted requirement is genuine.
-2. **Assisted & Self-Serve Worker Onboarding:** Registers workers via mobile or local **ITI / DIC helpdesk camps**, issuing a unique Skill Passport ID.
+2. **Assisted Kiosk & Self-Serve Worker Onboarding:** Registers workers via mobile or local **ITI / DIC helpdesk kiosks** (`/kiosk`, `/onboard`) with ID checks, document scan uploads, and prior work history, issuing a QR Skill Passport.
 3. **Hyperlocal Multi-Factor Matching:** Ranks verified workers within a **2–15 km daily commute radius** using trade competency, Haversine distance, real-time calendar overlap, and trust scores.
 4. **Bilingual Digital Work Agreements & Two-Way Ratings:** Generates clear work orders in English + the state's regional language with OTP confirmation, preventing wage disputes.
 5. **Portable Skill Passport:** Auto-updates on job completion with SHA-256 integrity seals, QR verification, and OTP-authenticated employer endorsements.
@@ -40,13 +40,11 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 
 KaajSetu enforces state-appropriate bilingual support across MSME dashboards, worker PWAs, digital work agreements, and onboarding forms:
 
-| Cluster ID | Cluster Name | State / District | Allowed Languages | Dominant Trades | Institutional Anchor |
+| Cluster ID | Cluster Name | State / District | Allowed Languages & Voice Dialects | Dominant Trades | Institutional Anchor |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `howrah-eng` | **Howrah Light Engineering Cluster** | West Bengal (Howrah) | **Bengali (`বাংলা`) + English** | Machine Operator, Lathe & CNC Operator, Industrial Electrician, Arc & MIG Welder, Foundry Technician | DIC Howrah & Belur ITI Hub |
-| `bhagalpur-silk` | **Bhagalpur Silk & MSME Cluster** | Bihar (Bhagalpur) | **Hindi (`हिन्दी`) + English** | Powerloom Operator, Dyeing & Finishing Tech, Textile Designer, Industrial Electrician | DIC Bhagalpur & Weavers Service Centre |
-| `adityapur-auto` | **Adityapur Industrial Area** | Jharkhand (Seraikela-Kharsawan) | **Hindi (`हिन्दी`) + English** | Auto-Component Machinist, Machine Operator, Press & Tool Fitter, Welder | DIC Seraikela-Kharsawan & Adityapur ITI |
-
-> **Language Rule Implementation:** Defined in `src/lib/i18n.ts` (`getAllowedLanguagesForCluster`) and normalized in `src/lib/db.ts`. West Bengal profiles display **Bengali & English** only; Bihar and Jharkhand profiles display **Hindi & English** only.
+| `bhagalpur-silk` | **Bhagalpur Silk & MSME Cluster** | Bihar (Bhagalpur) | **Hindi (`हिन्दी`) + English** *(with Maithili/Bhojpuri voice dialect)* | Powerloom Operator, Dyeing & Finishing Tech, Textile Designer, Industrial Electrician | DIC Bhagalpur & Weavers Service Centre |
+| `adityapur-auto` | **Adityapur Industrial Area** | Jharkhand (Seraikela-Kharsawan) | **Hindi (`हिन्दी`) + English** *(with Nagpuri/Santali voice greeting)* | Auto-Component Machinist, Machine Operator, Press & Tool Fitter, Welder | DIC Seraikela-Kharsawan & Adityapur ITI |
 
 ---
 
@@ -56,8 +54,9 @@ The application is built with **Next.js 15 (App Router, TypeScript)**, **Tailwin
 
 ```text
 KaajSetu-Hyperlocal-Workforce-Platform/
+├── .env.example                     # Optional cloud credentials (PostgreSQL, Supabase, WhatsApp, Razorpay)
 ├── database/
-│   └── schema.sql                   # Production PostgreSQL / Supabase schema
+│   └── schema.sql                   # Production PostgreSQL / Supabase schema (all 10 tables)
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
@@ -71,33 +70,43 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 │   │   ├── globals.css              # Orangish-white (#FFF9F2) & saffron theme + print rules
 │   │   ├── layout.tsx               # Root shell, PWA registration, Navbar, and Footer
 │   │   ├── page.tsx                 # Overview landing page, cluster summary & 4-step walkthrough
-│   │   ├── msme/page.tsx            # MSME Employer Portal (post jobs, OSM map, match & contracts)
-│   │   ├── worker/page.tsx          # Worker Mobile PWA (regional UI, voice prompts, calendar, OTP)
-│   │   ├── passport/[id]/page.tsx   # Portable Skill Passport card with QR code & SHA-256 seal
+│   │   ├── msme/page.tsx            # MSME Employer Portal (jobs, OSM map, contracts, UPI billing & WhatsApp outbox)
+│   │   ├── worker/page.tsx          # Worker Mobile PWA (regional UI, dialect voice, offline sync queue, calendar, OTP)
+│   │   ├── kiosk/page.tsx           # Dedicated Assisted DIC / ITI Kiosk Operator portal
+│   │   ├── passport/[id]/page.tsx   # Portable Skill Passport card with QR code, ID check, prior work & SHA-256 seal
 │   │   ├── dic/page.tsx             # DIC District Employment Analytics & Verification Approval Desk
-│   │   ├── onboard/page.tsx         # Assisted (ITI/DIC camp) & self-serve worker/MSME registration
+│   │   ├── onboard/page.tsx         # Assisted & self-serve registration with ID scan upload & prior work history
+│   │   ├── evidence/page.tsx        # Prototype Evidence, ₹55,000 Pilot Budget, 20-Week Roadmap & Cloud Readiness
 │   │   └── api/
+│   │       ├── auth/otp/route.ts    # GET/POST/DELETE Mobile OTP Auth & signed session cookie
+│   │       ├── billing/route.ts     # GET/PATCH ₹99-₹199 pay-per-hire invoices & UPI payment
+│   │       ├── notifications/route.ts # GET/POST WhatsApp Cloud API & SMS alert dispatch logs
 │   │       ├── clusters/route.ts    # GET cluster metadata
 │   │       ├── msmes/route.ts       # GET / POST / PATCH MSME profiles & Udyam verification
-│   │       ├── workers/route.ts     # GET / POST / PATCH workers, verification & availability dates
+│   │       ├── workers/route.ts     # GET / POST / PATCH workers, ID docs, verification & calendar slots
 │   │       ├── jobs/route.ts        # GET / POST short-term MSME job requirements
 │   │       ├── jobs/[id]/match/route.ts # GET ranked worker matches via matching engine
-│   │       ├── agreements/route.ts  # GET / POST bilingual work agreements
+│   │       ├── agreements/route.ts  # GET / POST bilingual work agreements + auto-billing + WhatsApp log
 │   │       ├── agreements/[id]/route.ts # PATCH OTP signature & completion ratings
 │   │       ├── passport/[id]/route.ts   # GET passport data + generated QR Data URL
-│   │       └── analytics/route.ts   # GET aggregated district/cluster/trade KPIs
+│   │       └── analytics/route.ts   # GET aggregated district/cluster/trade KPIs + integration status
 │   ├── components/
-│   │   ├── Navbar.tsx               # Responsive navigation bar across all 6 views
+│   │   ├── Navbar.tsx               # Responsive navigation bar + OTP Login button
+│   │   ├── OtpAuthModal.tsx         # Mobile OTP login modal (Worker / MSME / DIC Kiosk)
 │   │   ├── ClusterMap.tsx           # Leaflet + OpenStreetMap interactive radius & marker map
 │   │   ├── AgreementModal.tsx       # Bilingual work order modal with voice read-aloud & OTP sign-off
 │   │   ├── PassportPrintButton.tsx  # Print / Save PDF button for Skill Passport cards
 │   │   └── PwaRegister.tsx          # Registers /sw.js on client load
 │   └── lib/
 │       ├── types.ts                 # Shared TypeScript interfaces for all entities
+│       ├── auth.ts                  # HMAC-signed session tokens & Supabase Phone OTP hook
+│       ├── notifications.ts         # WhatsApp Cloud API & sandbox alert dispatcher
+│       ├── offline-queue.ts         # Client offline mutation queue with auto-sync on reconnect
+│       ├── voice.ts                 # Web Audio chime + state/dialect voice script generator
 │       ├── geo.ts                   # Client-safe Haversine distance & date-range utilities
-│       ├── i18n.ts                  # Regional packs (en/bn/hi), voice summary builder & state rules
+│       ├── i18n.ts                  # Regional packs (en/bn/hi) & state language enforcement
 │       ├── matching.ts              # Subprocess bridge to matcher.py + deterministic TS fallback
-│       └── db.ts                    # SQLite initialization, realistic cluster seeding & CRUD queries
+│       └── db.ts                    # SQLite initialization, migrations, cluster seeding & CRUD queries
 ├── next.config.mjs                  # Next.js config with @/ alias resolution
 ├── postcss.config.mjs               # Tailwind CSS v4 PostCSS plugin
 ├── tsconfig.json                    # TypeScript configuration
@@ -113,37 +122,31 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 - Provides a 4-step walkthrough matching the end-to-end MVP demonstration flow, regional cluster cards (Howrah, Bhagalpur, Adityapur), and freemium sustainability metrics (`₹0` job posting, `₹99–₹199` per confirmed hire).
 
 ### B. MSME Employer Portal (`/msme`) — `src/app/msme/page.tsx`
-- **Enterprise Profile & Verification:** Switch between seeded or newly registered MSMEs across WB, Bihar, and Jharkhand with Udyam Registration & GST badges.
-- **State-Specific Bilingual Toggle:** Automatically restricts the portal toggle to **Bengali / English** (for West Bengal MSMEs) or **Hindi / English** (for Bihar and Jharkhand MSMEs).
-- **Post Requirement Form:** Publish short-term batch jobs with required trade, skill tags, experience tier (`Helper`, `Skilled`, `Senior`, `Master`), headcount, date window, daily wage (`₹`), commute radius (`2–15 km`), and work scope.
-- **OpenStreetMap Cluster Map (`src/components/ClusterMap.tsx`):** Renders the MSME location, the dynamic `2–15 km` search circle, and color-coded worker pins (free vs. partial date conflict) using Leaflet + OpenStreetMap tiles (with an offline indicator if map tiles are unreachable).
-- **Candidate Matching & Work Order Issuance:** Displays each matched worker's percentage score, 4-part breakdown, matched skills, calendar availability, Skill Passport link, and **Issue Work Order** button.
+- **Enterprise Profile & Verification:** Switch between MSMEs across WB, Bihar, and Jharkhand with Udyam Registration & GST badges.
+- **State-Specific Bilingual Toggle:** Automatically restricts the portal toggle to **Bengali / English** (WB) or **Hindi / English** (Bihar & Jharkhand).
+- **Post Requirement & OpenStreetMap Cluster View:** Publish short-term batch jobs (`2–15 km` radius) and inspect matched candidates on Leaflet OpenStreetMap (`ClusterMap.tsx`) with a 4-part score breakdown.
+- **₹99–₹199 Facilitation Fee Billing Ledger:** Automatically generates nominal placement invoices (`₹99` for 1–7 days, `₹149` for 8–14 days, `₹199` for Master/15+ days) when agreements activate, with one-click UPI/Razorpay payment receipts.
+- **WhatsApp / SMS Alert Outbox:** Live dispatch log showing every regional-language alert sent to workers.
 
 ### C. Worker Mobile PWA (`/worker`) — `src/app/worker/page.tsx`
-- **Offline-Tolerant PWA:** Backed by `public/manifest.json` and `public/sw.js` for low-bandwidth semi-urban networks.
-- **Regional UI & Voice Guide:** Switches UI strings and Web Speech API (`speechSynthesis`) read-aloud prompts between **Bengali & English** (WB) or **Hindi & English** (Bihar & Jharkhand).
-- **Instant Hyperlocal Alerts & One-Tap Accept:** Lists nearby open jobs within commuting distance, showing daily wage, duration, total contract value, and a **One-Tap Accept** button that creates and activates a digital work agreement while reserving the worker's calendar dates.
-- **Real-Time Availability Calendar:** Interactive 14-day grid where tapping any date toggles `Free` / `Busy` via `PATCH /api/workers`, immediately updating future MSME match results.
+- **Offline-Tolerant PWA + Offline Sync Queue:** Caches static assets via `public/sw.js` and queues availability updates or job accepts locally (`src/lib/offline-queue.ts`) whenever offline (including an interactive **Offline Demo** toggle), syncing automatically once reconnected.
+- **Regional UI & Dialect Voice Guide:** Switches UI between **Bengali & English** (WB) or **Hindi & English** (Bihar & Jharkhand), plus optional Maithili/Bhojpuri (Bihar) and Nagpuri/Santali (Jharkhand) voice prompts with a Web Audio chime (`src/lib/voice.ts`).
+- **Instant Hyperlocal Alerts & One-Tap Accept:** Lists nearby open jobs within commuting distance with **One-Tap Accept** and real-time 14-day availability calendar toggling.
 
-### D. Bilingual Digital Work Agreements (`src/components/AgreementModal.tsx`)
-- Displays dual-language contract terms (English + Bengali or English + Hindi), employer Udyam ID, worker Passport ID, duration, daily wage, and total contract value.
-- **OTP Confirmation Flow:** Workers confirm pending contracts via 4–6 digit OTP verification (demo OTP: `123456`).
-- **Completion Sign-Off & Two-Way Ratings:** Upon contract completion, MSMEs rate the worker (`1–5` stars) and submit an OTP-authenticated endorsement, while workers rate the MSME (`1–5` stars). Completing an agreement automatically increments the worker's completed job count, earnings, trust score, and appends a hashed log to their Skill Passport.
+### D. Assisted DIC / ITI Kiosk Desk (`/kiosk`) — `src/app/kiosk/page.tsx`
+- Dedicated helpdesk screen for field volunteers and ITI/DIC operators assisting workers without smartphones: 1-minute Aadhaar-checked registration, printable QR Skill Passport card link, and assisted shift confirmation.
 
-### E. Portable Skill Passport (`/passport/[id]`) — `src/app/passport/[id]/page.tsx`
-- Lookup by worker ID (`wrk-101`) or Passport Code (`KS-WB-2026-0101`).
-- **Tamper-Evident Verification:** Computes a SHA-256 integrity seal (`passportHash`) across worker identity, credentials, job count, and earnings, plus per-contract SHA-256 `recordHash` values.
-- **QR Verification Code:** Generated server-side via `qrcode` pointing to the passport's verification URL.
-- **Verified Credentials & History:** Lists ITI Certificate IDs, NSDC Sector Skill levels, DIC/ITI verification authority, competency tags, completed work logs, employer endorsements, and a **Print / Save PDF Card** button.
+### E. Bilingual Digital Work Agreements (`src/components/AgreementModal.tsx`)
+- Displays dual-language contract terms (English + Bengali or English + Hindi), employer Udyam ID, worker Passport ID, duration, daily wage, and total contract value, with voice read-aloud, OTP confirmation (`123456` demo), and two-way post-completion ratings.
 
-### F. DIC District Employment Analytics & Verification Desk (`/dic`) — `src/app/dic/page.tsx`
-- Designed for District Industries Centres (DICs), ITIs, and skill missions.
-- **Cluster Filter & Pilot KPIs:** Tracks Verified Workers, Active MSMEs & Jobs, Job Match Fill Rate (`%`), Average Vacancy Fill Time (`hours`), and Total Earnings Facilitated (`₹`) against 20-week pilot targets.
-- **Cluster & Trade Breakdown Tables:** Compares verified worker supply vs. open MSME demand and average daily wages per trade.
-- **Live Verification Queues:** Lets DIC/ITI coordinators approve pending self-serve workers (e.g., *Pradip Karmakar*) and pending MSMEs (e.g., *Dasgupta Electrical & Switchgear*) with one click.
+### F. Portable Skill Passport (`/passport/[id]`) — `src/app/passport/[id]/page.tsx`
+- Lookup by worker ID or Passport Code (`KS-WB-2026-0101`).
+- Displays SHA-256 integrity seal, locally generated QR verification code, masked ID proof verification (`Aadhaar` / `e-Shram`), uploaded certificate scan preview, documented pre-KaajSetu prior work experience, completed KaajSetu contract logs, OTP-authenticated employer endorsements, and a Print/Save PDF Card button.
 
-### G. Assisted & Self-Serve Onboarding (`/onboard`) — `src/app/onboard/page.tsx`
-- Supports both **Worker Onboarding** (mobile self-serve or assisted ITI/DIC camp desk, generating a new Portable Skill Passport immediately) and **MSME Udyam Registration** (validating `UDYAM-XX-00-0000000` format).
+### G. DIC Analytics (`/dic`), Onboarding (`/onboard`) & Pilot Evidence (`/evidence`)
+- `/dic`: Tracks Pilot KPIs, cluster/trade breakdowns, facilitation revenue, and approves pending workers/MSMEs (with ID/document inspection).
+- `/onboard`: Self-serve or assisted registration with ID proof type/last-4 check, image upload for ID/ITI certificate scans, and a dynamic prior-employer repeater.
+- `/evidence`: Presents the `₹55,000` pilot budget, 20-week roadmap, live cloud integration status, and challenge screenshot checklist.
 
 ---
 
@@ -151,35 +154,17 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 
 The matching engine (`matching-engine/matcher.py` and `src/lib/matching.ts`) filters out unverified workers (unless `includeUnverified=true`) and workers outside the job's `radiusKm` (`2–15 km`), then scores eligible candidates out of **100 points**:
 
-1. **Skill & Competency Score (0–40 pts):**
-   - Exact/partial trade match (`+20` pts exact, `+10` pts skill overlap)
-   - Required skill-tag overlap ratio (`0–15` pts)
-   - Experience tier compatibility (`Helper < Skilled < Senior < Master`: `+5` pts if met, `+2` pts otherwise)
-2. **Hyperlocal Proximity Score (0–25 pts):**
-   - Calculated via Haversine great-circle distance (`distKm`) between MSME and worker coordinates:
-   - `(1 - distKm / radiusKm) * 20 + 5`
-3. **Real-Time Calendar Availability Score (0–25 pts):**
-   - Intersects all dates in `[startDate, endDate]` against the worker's `unavailableDates`:
-   - `(freeDays / totalDays) * 25`
-   - Workers with date conflicts receive a `0.65x` total score penalty and are ranked below 100% available workers.
-4. **Trust & Passport History Score (0–10 pts):**
-   - `(trustRating / 5) * 7 + min(completedJobsCount, 6) * 0.5`
-
-### Execution Strategy
-`src/lib/matching.ts` attempts to execute `matching-engine/matcher.py` via subprocess (`python` / `py` on Windows, `python3` / `python` on Linux/macOS). If Python is not installed on the host, it seamlessly falls back to the identical deterministic TypeScript implementation (`kaajsetu-matcher-ts-parity`).
-
-You can also run the Python engine standalone as a local HTTP microservice:
-```bash
-python matching-engine/matcher.py --serve 8001
-```
+1. **Skill & Competency Score (0–40 pts):** Trade match (`+20` exact / `+10` overlap) + skill-tag overlap (`0–15` pts) + experience tier compatibility (`+5` / `+2`).
+2. **Hyperlocal Proximity Score (0–25 pts):** Haversine distance (`(1 - distKm / radiusKm) * 20 + 5`).
+3. **Real-Time Calendar Availability Score (0–25 pts):** `(freeDays / totalDays) * 25`, with a `0.65x` penalty if date conflicts exist.
+4. **Trust & Passport History Score (0–10 pts):** `(trustRating / 5) * 7 + min(completedJobsCount, 6) * 0.5`.
 
 ---
 
-## 6. Database Layer & Seed Data
+## 6. Database Layer & Cloud Integrations
 
-- **Local Runtime (`src/lib/db.ts`):** Uses Node.js built-in `node:sqlite` (`DatabaseSync`) storing data in `data/kaajsetu.db` (ignored by git). No external database installation is required to run locally.
-- **Production Schema (`database/schema.sql`):** Full PostgreSQL / Supabase relational schema covering `clusters`, `msmes`, `workers`, `worker_availability`, `jobs`, `work_agreements`, and `skill_passport_logs`.
-- **Pre-Seeded Demo Data:** Includes 5 MSMEs (4 verified, 1 pending DIC approval), 9 workers across Howrah, Bhagalpur, and Adityapur (8 verified, 1 pending ITI check, including a worker with intentional calendar conflicts to demonstrate conflict detection), 5 jobs, 3 work agreements (active and completed), and 5 Skill Passport endorsement logs.
+- **Zero-Config Local Runtime:** Uses Node.js built-in `node:sqlite` (`data/kaajsetu.db`), sandbox OTP/WhatsApp/UPI adapters, and TypeScript matcher fallback so the entire app works immediately without external accounts.
+- **Production Cloud Drop-In (`.env.example` + `database/schema.sql`):** Supports connecting PostgreSQL (`DATABASE_URL`), Supabase Phone OTP (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`), Meta WhatsApp Cloud API (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`), and Razorpay (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`).
 
 ---
 
@@ -187,44 +172,31 @@ python matching-engine/matcher.py --serve 8001
 
 | Endpoint | Methods | Description |
 | :--- | :--- | :--- |
+| `/api/auth/otp` | `GET`, `POST`, `DELETE` | Request/verify mobile OTP (Supabase Phone Auth or sandbox) and manage signed session cookie. |
 | `/api/clusters` | `GET` | Lists the 3 Eastern Region industrial clusters and trade taxonomies. |
-| `/api/msmes` | `GET`, `POST`, `PATCH` | Lists MSMEs (optional `?clusterId=`), registers a new MSME, or toggles Udyam verification. |
-| `/api/workers` | `GET`, `POST`, `PATCH` | Lists workers, registers a worker (self-serve or ITI/DIC assisted), toggles calendar availability (`action: "toggle_availability"`), or verifies credentials (`action: "verify"`). |
-| `/api/jobs` | `GET`, `POST` | Lists posted jobs with MSME coordinates/verification info, or creates a new requirement. |
-| `/api/jobs/[id]/match` | `GET` | Runs the multi-factor matching engine for a job (supports `?radiusKm=` and `?includeUnverified=true`). |
-| `/api/agreements` | `GET`, `POST` | Lists digital work agreements (`?workerId=`, `?msmeId=`) or issues a bilingual work order. |
-| `/api/agreements/[id]` | `PATCH` | Signs a pending agreement via OTP (`action: "sign"`) or completes an active agreement with ratings & endorsement (`action: "complete"`), auto-updating the Skill Passport. |
-| `/api/passport/[id]` | `GET` | Returns worker profile, cluster info, passport work logs, verification URL, and generated QR Data URL. |
-| `/api/analytics` | `GET` | Returns district/cluster/trade analytics and pilot KPI comparison (`?clusterId=`). |
+| `/api/msmes` | `GET`, `POST`, `PATCH` | Lists MSMEs, registers a new MSME, or toggles Udyam verification. |
+| `/api/workers` | `GET`, `POST`, `PATCH` | Lists/registers workers (with ID check, scan upload, prior work), verifies, or toggles calendar dates. |
+| `/api/jobs` | `GET`, `POST` | Lists posted jobs or creates a new short-term requirement. |
+| `/api/jobs/[id]/match` | `GET` | Runs the multi-factor matching engine for a job (`?radiusKm=`). |
+| `/api/agreements` | `GET`, `POST` | Lists digital work agreements or issues a bilingual work order (logs alert + generates invoice on activation). |
+| `/api/agreements/[id]` | `PATCH` | Signs pending agreement via OTP or completes active agreement with mutual ratings & Passport log. |
+| `/api/billing` | `GET`, `PATCH` | Lists `₹99–₹199` facilitation invoices and settles payments via UPI/Razorpay. |
+| `/api/notifications` | `GET`, `POST` | Reads or dispatches WhatsApp/SMS alerts (`live_api` or `sandbox_simulated`). |
+| `/api/passport/[id]` | `GET` | Returns worker profile, credentials, work logs, verification URL, and QR Data URL. |
+| `/api/analytics` | `GET` | Returns district/cluster/trade analytics, facilitation revenue, and system integration status. |
 
 ---
 
 ## 8. Business Model & 20-Week Pilot KPIs
 
-### Revenue & Sustainability Model
-- **MSME Freemium / Pay-Per-Successful-Hire:** Free job posting (`₹0` upfront SaaS fees) with a nominal `₹99–₹199` facilitation fee per confirmed worker placement.
-- **Institutional Licensing:** Annual analytics dashboards for District Industries Centres (DICs), cluster MSME associations, and CSR livelihood programs.
-- **Estimated 20-Week Pilot Budget:** `₹55,000` (Cloud/Maps/SMS `₹18,000`, Localization/Dev `₹12,000`, Cluster Onboarding & Verification Drives `₹25,000`).
-
-### 20-Week Pilot Target Metrics (Tracked Live in `/dic`)
-| Metric | 20-Week Target |
-| :--- | :--- |
-| Verified Workers Onboarded | `50–100 workers` |
-| Active MSMEs & Jobs Posted | `20 MSMEs / 60+ jobs` |
-| Successful Job Matches | `≥ 75% fill rate` |
-| Average Vacancy Fill Time | `< 48 hours` |
-| Direct Worker Earnings Facilitated | `₹4,50,000+ total` |
+- **MSME Freemium / Pay-Per-Successful-Hire:** Free job posting (`₹0`) with `₹99–₹199` facilitation fee per confirmed placement.
+- **Institutional Licensing:** Annual analytics dashboards for District Industries Centres (DICs), MSME associations, and CSR skill programs.
+- **Pilot Targets (20 Weeks, `₹55,000` Budget):** `50–100` verified workers, `20` MSMEs / `60+` jobs, `≥ 75%` fill rate, `< 48 hours` average fill time, and `₹4,50,000+` worker earnings facilitated.
 
 ---
 
 ## 9. Local Setup, Verification & Demo Walkthrough
 
-### Prerequisites
-- **Node.js 22.5+ or 24+** (uses built-in `node:sqlite`)
-- **npm**
-- *(Optional)* **Python 3.10+** to run `matching-engine/matcher.py` via subprocess
-
-### Install & Run
 ```bash
 npm install
 npm run typecheck
@@ -233,10 +205,4 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
-
-### Suggested End-to-End Demo Walkthrough
-1. **MSME Flow (`/msme`):** Select **Maa Tara Engineering & Foundry Works** (Howrah), view the 10-day Machine Operator batch, adjust the `2–15 km` radius slider to watch the OpenStreetMap pins and scores update, notice *Anirban Chatterjee* flagged for a partial calendar conflict, and click **Issue Work Order** for *Subhajit Mondal*.
-2. **Worker PWA Flow (`/worker`):** Switch between **Subhajit Mondal** (`বাংলা / English` in WB) and **Md. Arif Ansari** or **Bikash Mahato** (`हिन्दी / English` in Bihar/Jharkhand). Click **Listen (Voice Guide)** on a nearby job, toggle a date on the 14-day availability calendar, and confirm a pending work agreement with demo OTP `123456`.
-3. **Completion & Passport Auto-Update (`/msme` → `/passport/KS-WB-2026-0101`):** Sign off an active agreement in the MSME Portal with a 5-star rating and endorsement, then refresh `/passport/KS-WB-2026-0101` to see the updated earnings, completed contract count, new SHA-256 hash, and QR-verified endorsement log.
-4. **DIC Verification (`/dic`):** Approve pending worker *Pradip Karmakar* and pending MSME *Dasgupta Electrical & Switchgear* in the DIC Verification Queue and inspect updated cluster KPIs.
+Open `http://localhost:3000` in your browser. Use **OTP Login** in the top bar (demo OTP `123456` or the generated OTP shown on screen) to sign in as a Worker, MSME Owner, or DIC Kiosk Operator, or switch directly between `/msme`, `/worker`, `/kiosk`, `/passport/KS-WB-2026-0101`, `/dic`, `/onboard`, and `/evidence`.

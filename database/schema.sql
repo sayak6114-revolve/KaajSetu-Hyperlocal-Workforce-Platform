@@ -53,6 +53,10 @@ CREATE TABLE workers (
   verification_source TEXT NOT NULL,
   iti_certificate_id TEXT,
   nsdc_sector_skill TEXT,
+  id_proof_type TEXT,
+  id_proof_last4 TEXT,
+  id_doc_preview TEXT,
+  prior_experiences_json JSONB NOT NULL DEFAULT '[]'::jsonb,
   trust_rating NUMERIC(3,2) DEFAULT 4.60,
   completed_jobs_count INTEGER DEFAULT 0,
   total_earnings_inr INTEGER DEFAULT 0,
@@ -130,4 +134,41 @@ CREATE TABLE skill_passport_logs (
   otp_verified_stamp TEXT NOT NULL,
   record_hash TEXT NOT NULL,
   logged_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE otp_sessions (
+  id TEXT PRIMARY KEY,
+  phone TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('msme', 'worker', 'dic_kiosk')),
+  otp_code TEXT NOT NULL,
+  verified INTEGER NOT NULL DEFAULT 0,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE notification_logs (
+  id TEXT PRIMARY KEY,
+  channel TEXT NOT NULL CHECK (channel IN ('whatsapp', 'sms', 'kiosk')),
+  recipient_phone TEXT NOT NULL,
+  recipient_name TEXT NOT NULL,
+  language TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  message_body TEXT NOT NULL,
+  delivery_mode TEXT NOT NULL,
+  status TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE billing_invoices (
+  id TEXT PRIMARY KEY,
+  invoice_code TEXT UNIQUE NOT NULL,
+  msme_id TEXT NOT NULL REFERENCES msmes(id),
+  agreement_id TEXT NOT NULL REFERENCES work_agreements(id),
+  amount_inr INTEGER NOT NULL CHECK (amount_inr BETWEEN 99 AND 199),
+  fee_tier_label TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid')),
+  payment_method TEXT,
+  transaction_ref TEXT,
+  paid_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
 );
