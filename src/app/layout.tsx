@@ -8,6 +8,16 @@ export const metadata: Metadata = {
   description:
     "Location-based job matching, skill verification, real-time availability, bilingual digital work agreements, and portable Skill Passports across Eastern India MSME clusters.",
   manifest: "/manifest.json",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "KaajSetu — Hyperlocal Workforce Platform",
+    description:
+      "Connecting MSMEs in Howrah (WB), Bhagalpur (Bihar), and Adityapur (Jharkhand) with verified skilled workers via 2–15 km matching, bilingual work orders, and QR Skill Passports.",
+    type: "website",
+  },
   icons: {
     icon: "/icon.svg",
     apple: "/icon.svg",
