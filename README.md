@@ -117,8 +117,7 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 ## 4. Detailed Module Walkthrough
 
 ### A. Overview & Landing Portal (`/`) — `src/app/page.tsx`
-- Displays live platform KPIs directly from the database (verified workers, Udyam-verified MSMEs, average vacancy fill time, and total worker earnings facilitated).
-- Provides a 4-step walkthrough matching the end-to-end MVP demonstration flow, regional cluster cards (Howrah, Bhagalpur, Adityapur), and freemium sustainability metrics (`₹0` job posting, `₹99–₹199` per confirmed hire).
+- Displays live platform KPIs directly from the database (verified workers, Udyam-verified MSMEs, average vacancy fill time, and total worker earnings facilitated), regional cluster cards (Howrah, Bhagalpur, Adityapur), trust architecture, and freemium pricing (`₹0` job posting, `₹99–₹199` per confirmed hire).
 
 ### B. MSME Employer Portal (`/msme`) — `src/app/msme/page.tsx`
 - **Enterprise Profile & Verification:** Switch between MSMEs across WB, Bihar, and Jharkhand with Udyam Registration & GST badges.

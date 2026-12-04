@@ -1941,13 +1941,6 @@ export function getDistrictAnalytics(clusterId?: string): DistrictAnalytics {
       completedAgreements: relevantAgreements.filter((a) => a.status === "completed").length,
       facilitationRevenueInr: Number(invRows?.rev ?? 0),
     },
-    pilotTargets: {
-      verifiedWorkersTarget: "50–100 workers",
-      activeMsmesTarget: "20 MSMEs / 60+ jobs",
-      fillRateTarget: "≥ 75% fill rate",
-      fillTimeTarget: "< 48 hours",
-      earningsTargetInr: 450000,
-    },
     byCluster,
     byTrade,
   };

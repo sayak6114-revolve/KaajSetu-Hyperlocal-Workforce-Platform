@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  UserPlus,
 } from "lucide-react";
 import { CLUSTERS, getDistrictAnalytics } from "@/lib/db";
 
@@ -83,7 +82,7 @@ export default function HomePage() {
               <p className="mt-1 text-2xl font-bold">
                 {analytics.summary.avgVacancyFillHours} hrs
               </p>
-              <p className="mt-1 text-[11px] text-amber-200">Target: &lt; 48 hrs</p>
+              <p className="mt-1 text-[11px] text-amber-200">Fast local turnaround</p>
             </div>
             <div className="rounded-2xl bg-[#FFFDF9]/15 p-4 ring-1 ring-white/25 backdrop-blur-xs">
               <p className="text-xs text-orange-100">Earnings Facilitated</p>
@@ -93,93 +92,6 @@ export default function HomePage() {
               <p className="mt-1 text-[11px] text-orange-100">Direct local livelihoods</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* End-to-End Prototype Workflow */}
-      <section className="space-y-4">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-xl font-bold text-stone-900">
-              End-to-End Prototype Workflow (Live MVP)
-            </h2>
-            <p className="text-sm text-stone-600">
-              Test the complete KaajSetu loop across all four stakeholder views.
-            </p>
-          </div>
-          <Link
-            href="/onboard"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-700 hover:text-orange-800"
-          >
-            <UserPlus className="h-4 w-4" />
-            Onboard New Worker / MSME &rarr;
-          </Link>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <Link
-            href="/msme"
-            className="group rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 transition hover:border-orange-500 hover:shadow-md"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 text-sm font-bold text-orange-800">
-              1
-            </span>
-            <h3 className="mt-3 font-bold text-stone-900 group-hover:text-orange-700">
-              Post MSME Requirement
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-              Udyam-verified MSME posts a 10-day Machine Operator batch with 2–15 km commute radius
-              and bilingual terms.
-            </p>
-          </Link>
-
-          <Link
-            href="/msme"
-            className="group rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 transition hover:border-orange-500 hover:shadow-md"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-100 text-sm font-bold text-amber-800">
-              2
-            </span>
-            <h3 className="mt-3 font-bold text-stone-900 group-hover:text-orange-700">
-              Multi-Factor Matching
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-              Python / TS parity engine ranks verified workers by OpenStreetMap Haversine distance,
-              skill tags, calendar availability, and trust rating.
-            </p>
-          </Link>
-
-          <Link
-            href="/worker"
-            className="group rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 transition hover:border-orange-500 hover:shadow-md"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-sm font-bold text-orange-700 ring-1 ring-orange-200">
-              3
-            </span>
-            <h3 className="mt-3 font-bold text-stone-900 group-hover:text-orange-700">
-              State-Tailored Bilingual PWA
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-              Bengali &amp; English in WB, Hindi &amp; English in Bihar &amp; Jharkhand—with voice
-              prompts, availability calendar, and OTP work orders.
-            </p>
-          </Link>
-
-          <Link
-            href="/passport/KS-WB-2026-0101"
-            className="group rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 transition hover:border-orange-500 hover:shadow-md"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-amber-200/70 text-sm font-bold text-amber-900">
-              4
-            </span>
-            <h3 className="mt-3 font-bold text-stone-900 group-hover:text-orange-700">
-              Portable Skill Passport
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-stone-600">
-              Job completion &amp; OTP endorsement automatically update a QR-verifiable,
-              tamper-evident Skill Passport without needing a résumé.
-            </p>
-          </Link>
         </div>
       </section>
 

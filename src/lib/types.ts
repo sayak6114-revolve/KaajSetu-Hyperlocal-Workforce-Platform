@@ -242,13 +242,6 @@ export interface DistrictAnalytics {
     completedAgreements: number;
     facilitationRevenueInr: number;
   };
-  pilotTargets: {
-    verifiedWorkersTarget: string;
-    activeMsmesTarget: string;
-    fillRateTarget: string;
-    fillTimeTarget: string;
-    earningsTargetInr: number;
-  };
   byCluster: Array<{
     clusterId: string;
     clusterName: string;
