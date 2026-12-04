@@ -63,7 +63,7 @@ export function Navbar() {
             </span>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-lg font-bold tracking-tight text-stone-900">KaajSetu</span>
+                <span className="text-lg font-bold tracking-tight text-stone-900">KarmaReturns</span>
                 <span className="hidden rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200 xl:inline-block">
                   SFIC 2026
                 </span>

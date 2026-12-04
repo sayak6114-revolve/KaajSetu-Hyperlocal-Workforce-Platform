@@ -1,8 +1,8 @@
 {
-  "name": "kaajsetu-platform",
+  "name": "karmareturns-platform",
   "version": "1.0.0",
   "private": true,
-  "description": "KaajSetu: Hyperlocal Workforce Platform Connecting MSMEs with Verified Skilled Workers",
+  "description": "KarmaReturns: Hyperlocal Workforce Platform Connecting MSMEs with Verified Skilled Workers",
   "engines": {
     "node": "22.x"
   },

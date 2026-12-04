@@ -378,7 +378,7 @@ export default function OnboardingPage() {
           <div className="space-y-2 rounded-xl border border-orange-200 bg-orange-50/40 p-4 sm:col-span-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold text-stone-800">
-                Prior Work Experience (Pre-KaajSetu)
+                Prior Work Experience (Pre-KarmaReturns)
               </label>
               <button
                 type="button"

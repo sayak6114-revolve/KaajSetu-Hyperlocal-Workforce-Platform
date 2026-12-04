@@ -114,7 +114,7 @@ export default function WorkerPwaPage() {
     setOfflineQueue(remaining);
     if (synced > 0) {
       await loadData();
-      setToast(`Synced ${synced} queued offline action(s) to KaajSetu server!`);
+      setToast(`Synced ${synced} queued offline action(s) to KarmaReturns server!`);
     }
   }, [loadData]);
 

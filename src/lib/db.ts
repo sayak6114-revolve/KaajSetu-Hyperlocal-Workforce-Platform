@@ -335,7 +335,7 @@ function seedExtendedTablesIfEmpty(db: DatabaseSync): void {
   `).run(
     JSON.stringify([
       {
-        employer: "Local Cluster Workshop (Pre-KaajSetu)",
+        employer: "Local Cluster Workshop (Pre-KarmaReturns)",
         role: "Apprentice & Trade Technician",
         years: 2,
         location: "Cluster Industrial Belt",
@@ -1647,10 +1647,10 @@ export function createWorkAgreement(input: {
     eventType: input.autoSignWorker ? "agreement_activated" : "agreement_issued",
     messageBody:
       language === "bn"
-        ? `কাজসেতু চুক্তি ${code}: ${job.msmeName ?? "MSME"}-এ ${job.durationDays} দিনের কাজ (₹${job.dailyWageInr}/দিন)।`
+        ? `KarmaReturns চুক্তি ${code}: ${job.msmeName ?? "MSME"}-এ ${job.durationDays} দিনের কাজ (₹${job.dailyWageInr}/দিন)।`
         : language === "hi"
-        ? `काजसेतु अनुबंध ${code}: ${job.msmeName ?? "MSME"} में ${job.durationDays} दिन का कार्य (₹${job.dailyWageInr}/दिन)।`
-        : `KaajSetu Work Order ${code}: ${job.durationDays} days at ${job.msmeName ?? "MSME"} (₹${job.dailyWageInr}/day).`,
+        ? `KarmaReturns अनुबंध ${code}: ${job.msmeName ?? "MSME"} में ${job.durationDays} दिन का कार्य (₹${job.dailyWageInr}/दिन)।`
+        : `KarmaReturns Work Order ${code}: ${job.durationDays} days at ${job.msmeName ?? "MSME"} (₹${job.dailyWageInr}/day).`,
     deliveryMode: "sandbox_simulated",
     status: "sent",
   });

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-KaajSetu Multi-Factor Hyperlocal Matching Engine (Python)
+KarmaReturns Multi-Factor Hyperlocal Matching Engine (Python)
 
 Scores and ranks verified skilled workers against an MSME job requirement across:
 1. Hyperlocal geospatial proximity (Haversine distance within 2-15 km cluster radius)
 2. Verified trade & skill tag alignment + experience tier compatibility
 3. Real-time date-range calendar availability (100% overlap or partial match info)
-4. Mutual trust rating & completed KaajSetu Skill Passport history
+4. Mutual trust rating & completed KarmaReturns Skill Passport history
 
 Supports two execution modes:
 - CLI stdin/stdout JSON mode: python matcher.py < payload.json
@@ -213,7 +213,7 @@ def main() -> None:
     if len(sys.argv) >= 3 and sys.argv[1] == "--serve":
         port = int(sys.argv[2])
         server = HTTPServer(("127.0.0.1", port), MatcherHandler)
-        print(f"KaajSetu Python Matching Engine listening on http://127.0.0.1:{port}", flush=True)
+        print(f"KarmaReturns Python Matching Engine listening on http://127.0.0.1:{port}", flush=True)
         server.serve_forever()
         return
 

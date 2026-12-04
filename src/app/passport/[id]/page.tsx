@@ -32,7 +32,7 @@ export default async function SkillPassportPage({
   const logs = listPassportLogs(worker.id);
   const allWorkers = listWorkers();
   const cluster = CLUSTERS.find((c) => c.id === worker.clusterId) ?? CLUSTERS[0];
-  const verifyUrl = `https://kaajsetu.local/passport/${worker.passportCode}`;
+  const verifyUrl = `https://karmareturns.local/passport/${worker.passportCode}`;
   const qrDataUrl = await QRCode.toDataURL(verifyUrl, {
     margin: 1,
     width: 160,
@@ -71,7 +71,7 @@ export default async function SkillPassportPage({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-amber-200">
                   <Award className="h-3.5 w-3.5" />
-                  KAAJSETU PORTABLE SKILL PASSPORT
+                  KARMARETURNS PORTABLE SKILL PASSPORT
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
@@ -211,7 +211,7 @@ export default async function SkillPassportPage({
               </div>
             </div>
 
-            {/* Prior Work Experience (Pre-KaajSetu) */}
+            {/* Prior Work Experience (Pre-KarmaReturns) */}
             {worker.priorExperiences.length > 0 && (
               <div className="space-y-2.5 rounded-2xl border border-orange-200 bg-white p-4">
                 <h2 className="flex items-center gap-2 text-sm font-bold text-stone-900">
@@ -238,13 +238,13 @@ export default async function SkillPassportPage({
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-base font-bold text-stone-900">
                 <CheckCircle2 className="h-5 w-5 text-orange-700" />
-                Verified KaajSetu Work Logs &amp; Endorsements ({logs.length})
+                Verified KarmaReturns Work Logs &amp; Endorsements ({logs.length})
               </h2>
             </div>
 
             {logs.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-orange-300 p-8 text-center text-sm text-stone-500">
-                No completed KaajSetu contracts logged yet. Completed MSME work agreements will
+                No completed KarmaReturns contracts logged yet. Completed MSME work agreements will
                 auto-append here with OTP verification stamps.
               </div>
             ) : (

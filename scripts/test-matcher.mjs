@@ -30,4 +30,4 @@ for (const rel of requiredFiles) {
   assert.ok(fs.existsSync(full), `Missing expected file: ${rel}`);
 }
 
-console.log(`Verified ${requiredFiles.length} core KaajSetu platform files exist.`);
+console.log(`Verified ${requiredFiles.length} core KarmaReturns platform files exist.`);

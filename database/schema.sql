@@ -1,4 +1,4 @@
--- KaajSetu PostgreSQL / Supabase Production Schema
+-- KarmaReturns PostgreSQL / Supabase Production Schema
 -- Supports hyperlocal MSME-worker matching across Eastern Indian industrial clusters
 -- (Howrah Light Engineering, Bhagalpur Silk & MSME, Adityapur Industrial Area)
 

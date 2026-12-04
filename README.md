@@ -1,8 +1,8 @@
-# KaajSetu — Hyperlocal Workforce Platform for MSMEs & Verified Skilled Workers
+# KarmaReturns — Hyperlocal Workforce Platform for MSMEs & Verified Skilled Workers
 
 **Seva First Innovation Challenge 2026 • Eastern Region (West Bengal, Bihar & Jharkhand)**
 
-KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Small, and Medium Enterprises (MSMEs) with verified local skilled workers across industrial clusters in Eastern India. It replaces fragmented word-of-mouth hiring with **2–15 km proximity matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI Kiosk onboarding**, **₹99–₹199 pay-per-hire facilitation billing**, **District Industries Centre (DIC) analytics**, and tamper-evident **Portable Skill Passports**.
+KarmaReturns is a full-stack hyperlocal workforce platform that connects Micro, Small, and Medium Enterprises (MSMEs) with verified local skilled workers across industrial clusters in Eastern India. It replaces fragmented word-of-mouth hiring with **2–15 km proximity matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI Kiosk onboarding**, **₹99–₹199 pay-per-hire facilitation billing**, **District Industries Centre (DIC) analytics**, and tamper-evident **Portable Skill Passports**.
 
 ---
 
@@ -27,7 +27,7 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 - **Skilled local workers** (machine operators, lathe/CNC operators, electricians, welders, powerloom operators, dyeing technicians) lack structured access to nearby verified jobs and have no formal way to prove work history without a résumé.
 - **Existing national job portals** target salaried urban roles and fail in semi-urban clusters due to unverified credentials, lack of regional language/voice support, and no real-time date availability.
 
-### The KaajSetu Solution
+### The KarmaReturns Solution
 1. **MSME Verification:** Validates enterprises using **Udyam Registration ID** and **GST details** so every posted requirement is genuine.
 2. **Assisted Kiosk & Self-Serve Worker Onboarding:** Registers workers via mobile or local **ITI / DIC helpdesk kiosks** (`/kiosk`, `/onboard`) with ID checks, document scan uploads, and prior work history, issuing a QR Skill Passport.
 3. **Hyperlocal Multi-Factor Matching:** Ranks verified workers within a **2–15 km daily commute radius** using trade competency, Haversine distance, real-time calendar overlap, and trust scores.
@@ -38,7 +38,7 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 
 ## 2. Target Industrial Clusters & Language Policy
 
-KaajSetu enforces state-appropriate bilingual support across MSME dashboards, worker PWAs, digital work agreements, and onboarding forms:
+KarmaReturns enforces state-appropriate bilingual support across MSME dashboards, worker PWAs, digital work agreements, and onboarding forms:
 
 | Cluster ID | Cluster Name | State / District | Allowed Languages & Voice Dialects | Dominant Trades | Institutional Anchor |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
-│   ├── icon.svg                     # KaajSetu PWA app icon (saffron theme)
+│   ├── icon.svg                     # KarmaReturns PWA app icon (saffron theme)
 │   ├── manifest.json                # Web App Manifest for installable Worker PWA
 │   └── sw.js                        # Service Worker for offline-tolerant static/page caching
 ├── scripts/
@@ -69,14 +69,13 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 │   ├── app/
 │   │   ├── globals.css              # Orangish-white (#FFF9F2) & saffron theme + print rules
 │   │   ├── layout.tsx               # Root shell, PWA registration, Navbar, and Footer
-│   │   ├── page.tsx                 # Overview landing page, cluster summary & 4-step walkthrough
+│   │   ├── page.tsx                 # Overview landing page, cluster summary & Premium MSME model
 │   │   ├── msme/page.tsx            # MSME Employer Portal (jobs, OSM map, contracts, UPI billing & WhatsApp outbox)
 │   │   ├── worker/page.tsx          # Worker Mobile PWA (regional UI, dialect voice, offline sync queue, calendar, OTP)
 │   │   ├── kiosk/page.tsx           # Dedicated Assisted DIC / ITI Kiosk Operator portal
 │   │   ├── passport/[id]/page.tsx   # Portable Skill Passport card with QR code, ID check, prior work & SHA-256 seal
 │   │   ├── dic/page.tsx             # DIC District Employment Analytics & Verification Approval Desk
 │   │   ├── onboard/page.tsx         # Assisted & self-serve registration with ID scan upload & prior work history
-│   │   ├── evidence/page.tsx        # Prototype Evidence, ₹55,000 Pilot Budget, 20-Week Roadmap & Cloud Readiness
 │   │   └── api/
 │   │       ├── auth/otp/route.ts    # GET/POST/DELETE Mobile OTP Auth & signed session cookie
 │   │       ├── billing/route.ts     # GET/PATCH ₹99-₹199 pay-per-hire invoices & UPI payment
@@ -119,7 +118,7 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 
 ### A. Overview & Landing Portal (`/`) — `src/app/page.tsx`
 - Displays live platform KPIs directly from the database (verified workers, Udyam-verified MSMEs, average vacancy fill time, and total worker earnings facilitated).
-- Provides a 4-step walkthrough matching the end-to-end MVP demonstration flow, regional cluster cards (Howrah, Bhagalpur, Adityapur), and freemium sustainability metrics (`₹0` job posting, `₹99–₹199` per confirmed hire).
+- Displays regional cluster cards (Howrah, Bhagalpur, Adityapur), trust & verification highlights, and Premium MSME & Institutional model metrics (`₹0` job posting, `₹99–₹199` per confirmed hire).
 
 ### B. MSME Employer Portal (`/msme`) — `src/app/msme/page.tsx`
 - **Enterprise Profile & Verification:** Switch between MSMEs across WB, Bihar, and Jharkhand with Udyam Registration & GST badges.
@@ -141,12 +140,11 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 
 ### F. Portable Skill Passport (`/passport/[id]`) — `src/app/passport/[id]/page.tsx`
 - Lookup by worker ID or Passport Code (`KS-WB-2026-0101`).
-- Displays SHA-256 integrity seal, locally generated QR verification code, masked ID proof verification (`Aadhaar` / `e-Shram`), uploaded certificate scan preview, documented pre-KaajSetu prior work experience, completed KaajSetu contract logs, OTP-authenticated employer endorsements, and a Print/Save PDF Card button.
+- Displays SHA-256 integrity seal, locally generated QR verification code, masked ID proof verification (`Aadhaar` / `e-Shram`), uploaded certificate scan preview, documented pre-KarmaReturns prior work experience, completed KarmaReturns contract logs, OTP-authenticated employer endorsements, and a Print/Save PDF Card button.
 
-### G. DIC Analytics (`/dic`), Onboarding (`/onboard`) & Pilot Evidence (`/evidence`)
+### G. DIC Analytics (`/dic`) & Onboarding (`/onboard`)
 - `/dic`: Tracks Pilot KPIs, cluster/trade breakdowns, facilitation revenue, and approves pending workers/MSMEs (with ID/document inspection).
 - `/onboard`: Self-serve or assisted registration with ID proof type/last-4 check, image upload for ID/ITI certificate scans, and a dynamic prior-employer repeater.
-- `/evidence`: Presents the `₹55,000` pilot budget, 20-week roadmap, live cloud integration status, and challenge screenshot checklist.
 
 ---
 
@@ -189,9 +187,9 @@ The matching engine (`matching-engine/matcher.py` and `src/lib/matching.ts`) fil
 
 ## 8. Business Model & 20-Week Pilot KPIs
 
-- **MSME Freemium / Pay-Per-Successful-Hire:** Free job posting (`₹0`) with `₹99–₹199` facilitation fee per confirmed placement.
+- **MSME Premium / Pay-Per-Successful-Hire:** Free job posting (`₹0`) with `₹99–₹199` facilitation fee per confirmed placement.
 - **Institutional Licensing:** Annual analytics dashboards for District Industries Centres (DICs), MSME associations, and CSR skill programs.
-- **Pilot Targets (20 Weeks, `₹55,000` Budget):** `50–100` verified workers, `20` MSMEs / `60+` jobs, `≥ 75%` fill rate, `< 48 hours` average fill time, and `₹4,50,000+` worker earnings facilitated.
+- **Pilot Targets (20 Weeks):** `50–100` verified workers, `20` MSMEs / `60+` jobs, `≥ 75%` fill rate, `< 48 hours` average fill time, and `₹4,50,000+` worker earnings facilitated.
 
 ---
 
@@ -205,4 +203,13 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser. Use **OTP Login** in the top bar (demo OTP `123456` or the generated OTP shown on screen) to sign in as a Worker, MSME Owner, or DIC Kiosk Operator, or switch directly between `/msme`, `/worker`, `/kiosk`, `/passport/KS-WB-2026-0101`, `/dic`, `/onboard`, and `/evidence`.
+Open `http://localhost:3000` in your browser. Use **OTP Login** in the top bar (demo OTP `123456` or the generated OTP shown on screen) to sign in as a Worker, MSME Owner, or DIC Kiosk Operator, or switch directly between `/msme`, `/worker`, `/kiosk`, `/passport/KS-WB-2026-0101`, `/dic`, and `/onboard`.
+
+
+---
+
+## 10. Recent Changes (`feat/overview-frontend-updates`)
+
+- **Rebranded Application to KarmaReturns:** Updated branding across the navbar, page metadata, footer, PWA manifest, Skill Passport cards, onboarding/worker/MSME views, regional `i18n` & voice packs, matching engine labels, API responses (`/api/health`, `/api/auth/otp`, `/api/notifications`), `package.json`, `package-lock.json`, `database/schema.sql`, `matching-engine/matcher.py`, and documentation (`README.md`, `public/llms.txt`).
+- **Removed Pilot Budget & `/evidence` Route:** Deleted `src/app/evidence/page.tsx`, removed the `Pilot & Budget` tab from `src/components/Navbar.tsx`, removed the `Pilot Budget (₹55,000)` card on the Overview page (`src/app/page.tsx`), and cleaned `/evidence` references from `public/sw.js`, `public/sitemap.xml`, `public/llms.txt`, and `scripts/test-matcher.mjs`.
+- **Overview Page Updates (`src/app/page.tsx`):** Removed the `End-to-End Prototype Workflow (Live MVP)` 4-step section and corrected `Freemium MSME & Institutional Model` to `Premium MSME & Institutional Model`.

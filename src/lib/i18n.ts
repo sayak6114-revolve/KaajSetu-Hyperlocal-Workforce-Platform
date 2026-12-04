@@ -65,7 +65,7 @@ export const REGIONAL_PACKS: Record<LanguageCode, RegionalPack> = {
     label: "English",
     nativeLabel: "English",
     speechLocale: "en-IN",
-    workerPortalTitle: "KaajSetu Worker App",
+    workerPortalTitle: "KarmaReturns Worker App",
     workerSubtitle: "Verified local MSME jobs within your daily commute",
     msmePortalTitle: "MSME Employer Dashboard",
     msmePortalSubtitle: "Post requirements, match verified local workers & issue digital work orders",
@@ -100,7 +100,7 @@ export const REGIONAL_PACKS: Record<LanguageCode, RegionalPack> = {
     label: "Bengali",
     nativeLabel: "বাংলা",
     speechLocale: "bn-IN",
-    workerPortalTitle: "কাজসেতু কর্মী অ্যাপ",
+    workerPortalTitle: "KarmaReturns কর্মী অ্যাপ",
     workerSubtitle: "আপনার এলাকার যাচাইকৃত এমএসএমই কারখানায় কাজের সুযোগ",
     msmePortalTitle: "এমএসএমই নিয়োগকর্তা ড্যাশবোর্ড",
     msmePortalSubtitle:
@@ -136,7 +136,7 @@ export const REGIONAL_PACKS: Record<LanguageCode, RegionalPack> = {
     label: "Hindi",
     nativeLabel: "हिन्दी",
     speechLocale: "hi-IN",
-    workerPortalTitle: "काजसेतु कामगार ऐप",
+    workerPortalTitle: "KarmaReturns कामगार ऐप",
     workerSubtitle: "आपके नजदीकी सत्यापित एमएसएमई कारखानों में स्थानीय काम",
     msmePortalTitle: "एमएसएमई नियोक्ता डैशबोर्ड",
     msmePortalSubtitle:

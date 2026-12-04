@@ -47,7 +47,7 @@ export default function MsmePortalPage() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<string>("");
   const [matches, setMatches] = useState<MatchedWorker[]>([]);
-  const [matchEngineName, setMatchEngineName] = useState<string>("kaajsetu-matcher");
+  const [matchEngineName, setMatchEngineName] = useState<string>("karmareturns-matcher");
   const [radiusFilter, setRadiusFilter] = useState<number>(10);
   const [agreements, setAgreements] = useState<WorkAgreement[]>([]);
   const [invoices, setInvoices] = useState<BillingInvoice[]>([]);
@@ -145,7 +145,7 @@ export default function MsmePortalPage() {
       const res = await fetch(`/api/jobs/${jobId}/match?radiusKm=${radius}`);
       const data = await res.json();
       setMatches(data.matches || []);
-      setMatchEngineName(data.engine || "kaajsetu-matcher");
+      setMatchEngineName(data.engine || "karmareturns-matcher");
     } finally {
       setLoadingMatches(false);
     }

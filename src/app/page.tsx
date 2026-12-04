@@ -29,7 +29,7 @@ export default function HomePage() {
               Seva First Innovation Challenge 2026 &bull; Eastern Region (WB, Bihar &amp; Jharkhand)
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              KaajSetu: Connecting MSMEs with Verified Local Skilled Workers
+              KarmaReturns: Connecting MSMEs with Verified Local Skilled Workers
             </h1>
             <p className="max-w-2xl text-sm leading-relaxed text-orange-50 sm:text-base">
               Hyperlocal 2–15 km radius job matching, real-time calendar availability, state-tailored
