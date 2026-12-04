@@ -17,40 +17,33 @@ export default function OnboardingPage() {
   const [clusters, setClusters] = useState<Cluster[]>([]);
   const [tab, setTab] = useState<"worker" | "msme">("worker");
 
-  // Worker form
+  // Worker form (blank by default)
   const [wName, setWName] = useState("");
-  const [wPhone, setWPhone] = useState("+91-98300-");
+  const [wPhone, setWPhone] = useState("");
   const [wCluster, setWCluster] = useState("howrah-eng");
   const [wLang, setWLang] = useState<LanguageCode>("bn");
-  const [wTrade, setWTrade] = useState("Machine Operator");
-  const [wSkills, setWSkills] = useState("Lathe Machine, Drilling & Boring, Vernier Caliper");
-  const [wYears, setWYears] = useState(4);
+  const [wTrade, setWTrade] = useState("");
+  const [wSkills, setWSkills] = useState("");
+  const [wYears, setWYears] = useState("");
   const [wTier, setWTier] = useState<ExperienceTier>("Skilled");
-  const [wRate, setWRate] = useState(680);
-  const [wLocality, setWLocality] = useState("Baltikuri, Howrah");
-  const [wIti, setWIti] = useState("ITI-WB-HWH-2023-");
+  const [wRate, setWRate] = useState("");
+  const [wLocality, setWLocality] = useState("");
+  const [wIti, setWIti] = useState("");
   const [wIdType, setWIdType] = useState("Aadhaar");
-  const [wIdLast4, setWIdLast4] = useState("4821");
+  const [wIdLast4, setWIdLast4] = useState("");
   const [wDocPreview, setWDocPreview] = useState<string>("");
-  const [priorExperiences, setPriorExperiences] = useState<PriorExperience[]>([
-    {
-      employer: "Shibpur Engineering Workshop",
-      role: "Lathe & Milling Apprentice",
-      years: 2,
-      location: "Howrah",
-    },
-  ]);
-  const [wAssistedBy, setWAssistedBy] = useState("Belur ITI Camp Helpdesk");
+  const [priorExperiences, setPriorExperiences] = useState<PriorExperience[]>([]);
+  const [wAssistedBy, setWAssistedBy] = useState("");
   const [createdWorker, setCreatedWorker] = useState<Worker | null>(null);
 
-  // MSME form
+  // MSME form (blank by default)
   const [mName, setMName] = useState("");
-  const [mUdyam, setMUdyam] = useState("UDYAM-WB-10-");
-  const [mGst, setMGst] = useState("19AABCM0000A1Z5");
+  const [mUdyam, setMUdyam] = useState("");
+  const [mGst, setMGst] = useState("");
   const [mCluster, setMCluster] = useState("howrah-eng");
-  const [mSector, setMSector] = useState("Light Engineering & Fabrication");
+  const [mSector, setMSector] = useState("");
   const [mAddress, setMAddress] = useState("");
-  const [mPhone, setMPhone] = useState("+91-98310-");
+  const [mPhone, setMPhone] = useState("");
   const [createdMsme, setCreatedMsme] = useState<MSME | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -97,9 +90,9 @@ export default function OnboardingPage() {
         preferredLanguage: safeLang,
         primaryTrade: wTrade,
         skills: wSkills,
-        experienceYears: wYears,
+        experienceYears: Number(wYears || 0),
         experienceTier: wTier,
-        dailyRateInr: wRate,
+        dailyRateInr: Number(wRate || 650),
         locality: wLocality,
         itiCertificateId: wIti,
         idProofType: wIdType,
@@ -115,6 +108,18 @@ export default function OnboardingPage() {
       return;
     }
     setCreatedWorker(data.worker);
+    setWName("");
+    setWPhone("");
+    setWTrade("");
+    setWSkills("");
+    setWYears("");
+    setWRate("");
+    setWLocality("");
+    setWIti("");
+    setWIdLast4("");
+    setWDocPreview("");
+    setPriorExperiences([]);
+    setWAssistedBy("");
   }
 
   async function submitMsme(e: React.FormEvent) {
@@ -139,6 +144,12 @@ export default function OnboardingPage() {
       return;
     }
     setCreatedMsme(data.msme);
+    setMName("");
+    setMUdyam("");
+    setMGst("");
+    setMSector("");
+    setMAddress("");
+    setMPhone("");
   }
 
   return (
@@ -214,6 +225,7 @@ export default function OnboardingPage() {
             <input
               type="text"
               required
+              placeholder="e.g., +91-98300-00000"
               value={wPhone}
               onChange={(e) => setWPhone(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -254,6 +266,7 @@ export default function OnboardingPage() {
             <input
               type="text"
               required
+              placeholder="e.g., Machine Operator"
               value={wTrade}
               onChange={(e) => setWTrade(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -266,6 +279,7 @@ export default function OnboardingPage() {
             <input
               type="text"
               required
+              placeholder="e.g., Baltikuri, Howrah"
               value={wLocality}
               onChange={(e) => setWLocality(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -277,6 +291,7 @@ export default function OnboardingPage() {
             </label>
             <input
               type="text"
+              placeholder="e.g., Lathe Machine, Drilling & Boring, Vernier Caliper"
               value={wSkills}
               onChange={(e) => setWSkills(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -289,8 +304,9 @@ export default function OnboardingPage() {
               <input
                 type="number"
                 min={0}
+                placeholder="e.g., 4"
                 value={wYears}
-                onChange={(e) => setWYears(Number(e.target.value))}
+                onChange={(e) => setWYears(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
@@ -312,8 +328,9 @@ export default function OnboardingPage() {
               <input
                 type="number"
                 min={300}
+                placeholder="e.g., 680"
                 value={wRate}
-                onChange={(e) => setWRate(Number(e.target.value))}
+                onChange={(e) => setWRate(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
@@ -325,6 +342,7 @@ export default function OnboardingPage() {
             </label>
             <input
               type="text"
+              placeholder="e.g., ITI-WB-HWH-2023-0001"
               value={wIti}
               onChange={(e) => setWIti(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -350,7 +368,7 @@ export default function OnboardingPage() {
               <input
                 type="text"
                 maxLength={4}
-                placeholder="4821"
+                placeholder="e.g., 4821"
                 value={wIdLast4}
                 onChange={(e) => setWIdLast4(e.target.value)}
                 className="rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
@@ -394,7 +412,12 @@ export default function OnboardingPage() {
                 Add Employer
               </button>
             </div>
-            {priorExperiences.map((exp, idx) => (
+            {priorExperiences.length === 0 ? (
+              <p className="text-xs text-stone-500">
+                No prior employers added yet. Click &ldquo;Add Employer&rdquo; to enter previous work history.
+              </p>
+            ) : (
+              priorExperiences.map((exp, idx) => (
               <div key={idx} className="grid gap-2 sm:grid-cols-12">
                 <input
                   type="text"
@@ -453,7 +476,8 @@ export default function OnboardingPage() {
                   </button>
                 </div>
               </div>
-            ))}
+            ))
+            )}
           </div>
 
           <div className="sm:col-span-2">
@@ -512,6 +536,7 @@ export default function OnboardingPage() {
             <label className="block text-xs font-semibold text-stone-700">GST Number</label>
             <input
               type="text"
+              placeholder="e.g., 19AABCM0000A1Z5"
               value={mGst}
               onChange={(e) => setMGst(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
@@ -535,6 +560,7 @@ export default function OnboardingPage() {
             <label className="block text-xs font-semibold text-stone-700">Trade Sector</label>
             <input
               type="text"
+              placeholder="e.g., Light Engineering & Fabrication"
               value={mSector}
               onChange={(e) => setMSector(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -545,6 +571,7 @@ export default function OnboardingPage() {
             <input
               type="text"
               required
+              placeholder="e.g., Plot 14, Baltikuri Industrial Estate"
               value={mAddress}
               onChange={(e) => setMAddress(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -555,6 +582,7 @@ export default function OnboardingPage() {
             <input
               type="text"
               required
+              placeholder="e.g., +91-98310-00000"
               value={mPhone}
               onChange={(e) => setMPhone(e.target.value)}
               className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"

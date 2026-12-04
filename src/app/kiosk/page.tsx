@@ -20,10 +20,10 @@ export default function DicKioskPage() {
   const [selectedCluster, setSelectedCluster] = useState("howrah-eng");
   const [selectedWorkerId, setSelectedWorkerId] = useState("");
   const [quickName, setQuickName] = useState("");
-  const [quickPhone, setQuickPhone] = useState("+91-98360-");
-  const [quickTrade, setQuickTrade] = useState("Machine Operator");
-  const [quickLocality, setQuickLocality] = useState("Baltikuri Camp Desk, Howrah");
-  const [quickIdLast4, setQuickIdLast4] = useState("4821");
+  const [quickPhone, setQuickPhone] = useState("");
+  const [quickTrade, setQuickTrade] = useState("");
+  const [quickLocality, setQuickLocality] = useState("");
+  const [quickIdLast4, setQuickIdLast4] = useState("");
   const [toast, setToast] = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
@@ -71,6 +71,10 @@ export default function DicKioskPage() {
     const data = await res.json();
     if (res.ok && data.worker) {
       setQuickName("");
+      setQuickPhone("");
+      setQuickTrade("");
+      setQuickLocality("");
+      setQuickIdLast4("");
       await loadAll();
       setSelectedWorkerId(data.worker.id);
       setToast(
@@ -175,6 +179,7 @@ export default function DicKioskPage() {
               <input
                 type="text"
                 required
+                placeholder="e.g., +91-98360-00000"
                 value={quickPhone}
                 onChange={(e) => setQuickPhone(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -188,6 +193,7 @@ export default function DicKioskPage() {
                 type="text"
                 required
                 maxLength={4}
+                placeholder="e.g., 4821"
                 value={quickIdLast4}
                 onChange={(e) => setQuickIdLast4(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
@@ -200,6 +206,7 @@ export default function DicKioskPage() {
               <input
                 type="text"
                 required
+                placeholder="e.g., Machine Operator"
                 value={quickTrade}
                 onChange={(e) => setQuickTrade(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
@@ -210,6 +217,7 @@ export default function DicKioskPage() {
               <input
                 type="text"
                 required
+                placeholder="e.g., Baltikuri, Howrah"
                 value={quickLocality}
                 onChange={(e) => setQuickLocality(e.target.value)}
                 className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
