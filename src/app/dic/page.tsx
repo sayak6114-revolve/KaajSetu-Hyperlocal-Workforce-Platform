@@ -105,7 +105,7 @@ export default function DicAnalyticsPage() {
 
       {analytics && (
         <>
-          {/* Pilot Success KPI Cards */}
+          {/* District Employment KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
               <div className="flex items-center justify-between text-xs text-stone-500">
@@ -116,7 +116,7 @@ export default function DicAnalyticsPage() {
                 {analytics.summary.verifiedWorkers}
               </p>
               <p className="mt-1 text-[11px] text-stone-500">
-                Target: {analytics.pilotTargets.verifiedWorkersTarget}
+                ITI / DIC Verified
               </p>
             </div>
 
@@ -129,7 +129,7 @@ export default function DicAnalyticsPage() {
                 {analytics.summary.activeMsmes} / {analytics.summary.totalJobs}
               </p>
               <p className="mt-1 text-[11px] text-stone-500">
-                Target: {analytics.pilotTargets.activeMsmesTarget}
+                Udyam Verified MSMEs
               </p>
             </div>
 
@@ -142,7 +142,7 @@ export default function DicAnalyticsPage() {
                 {analytics.summary.fillRatePct}%
               </p>
               <p className="mt-1 text-[11px] text-stone-500">
-                Target: {analytics.pilotTargets.fillRateTarget}
+                Matched &amp; Completed
               </p>
             </div>
 
@@ -155,7 +155,7 @@ export default function DicAnalyticsPage() {
                 {analytics.summary.avgVacancyFillHours} hrs
               </p>
               <p className="mt-1 text-[11px] text-stone-500">
-                Target: {analytics.pilotTargets.fillTimeTarget}
+                Vacancy Turnaround
               </p>
             </div>
 
@@ -168,7 +168,7 @@ export default function DicAnalyticsPage() {
                 ₹{analytics.summary.totalEarningsFacilitatedInr.toLocaleString("en-IN")}
               </p>
               <p className="mt-1 text-[11px] text-orange-800">
-                20-Wk: ₹{analytics.pilotTargets.earningsTargetInr.toLocaleString("en-IN")}+
+                Direct Local Wages
               </p>
             </div>
 

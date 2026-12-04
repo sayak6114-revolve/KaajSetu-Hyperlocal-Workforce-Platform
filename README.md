@@ -15,7 +15,7 @@ KaajSetu is a full-stack hyperlocal workforce platform that connects Micro, Smal
 5. [Multi-Factor Matching Engine](#5-multi-factor-matching-engine)
 6. [Database Layer & Cloud Integrations](#6-database-layer--cloud-integrations)
 7. [API Reference](#7-api-reference)
-8. [Business Model & 20-Week Pilot KPIs](#8-business-model--20-week-pilot-kpis)
+8. [Revenue Model & District KPIs](#8-revenue-model--district-kpis)
 9. [Local Setup, Verification & Demo Walkthrough](#9-local-setup-verification--demo-walkthrough)
 
 ---
@@ -76,7 +76,6 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 │   │   ├── passport/[id]/page.tsx   # Portable Skill Passport card with QR code, ID check, prior work & SHA-256 seal
 │   │   ├── dic/page.tsx             # DIC District Employment Analytics & Verification Approval Desk
 │   │   ├── onboard/page.tsx         # Assisted & self-serve registration with ID scan upload & prior work history
-│   │   ├── evidence/page.tsx        # Prototype Evidence, ₹55,000 Pilot Budget, 20-Week Roadmap & Cloud Readiness
 │   │   └── api/
 │   │       ├── auth/otp/route.ts    # GET/POST/DELETE Mobile OTP Auth & signed session cookie
 │   │       ├── billing/route.ts     # GET/PATCH ₹99-₹199 pay-per-hire invoices & UPI payment
@@ -143,10 +142,9 @@ KaajSetu-Hyperlocal-Workforce-Platform/
 - Lookup by worker ID or Passport Code (`KS-WB-2026-0101`).
 - Displays SHA-256 integrity seal, locally generated QR verification code, masked ID proof verification (`Aadhaar` / `e-Shram`), uploaded certificate scan preview, documented pre-KaajSetu prior work experience, completed KaajSetu contract logs, OTP-authenticated employer endorsements, and a Print/Save PDF Card button.
 
-### G. DIC Analytics (`/dic`), Onboarding (`/onboard`) & Pilot Evidence (`/evidence`)
-- `/dic`: Tracks Pilot KPIs, cluster/trade breakdowns, facilitation revenue, and approves pending workers/MSMEs (with ID/document inspection).
+### G. DIC Analytics (`/dic`) & Onboarding (`/onboard`)
+- `/dic`: Tracks cluster KPIs, trade supply/demand breakdowns, facilitation revenue, and approves pending workers/MSMEs (with ID/document inspection).
 - `/onboard`: Self-serve or assisted registration with ID proof type/last-4 check, image upload for ID/ITI certificate scans, and a dynamic prior-employer repeater.
-- `/evidence`: Presents the `₹55,000` pilot budget, 20-week roadmap, live cloud integration status, and challenge screenshot checklist.
 
 ---
 
@@ -187,11 +185,11 @@ The matching engine (`matching-engine/matcher.py` and `src/lib/matching.ts`) fil
 
 ---
 
-## 8. Business Model & 20-Week Pilot KPIs
+## 8. Revenue Model & District KPIs
 
 - **MSME Freemium / Pay-Per-Successful-Hire:** Free job posting (`₹0`) with `₹99–₹199` facilitation fee per confirmed placement.
+- **Worker Access:** Completely free for skilled workers (mobile PWA, QR Skill Passport, and digital agreements).
 - **Institutional Licensing:** Annual analytics dashboards for District Industries Centres (DICs), MSME associations, and CSR skill programs.
-- **Pilot Targets (20 Weeks, `₹55,000` Budget):** `50–100` verified workers, `20` MSMEs / `60+` jobs, `≥ 75%` fill rate, `< 48 hours` average fill time, and `₹4,50,000+` worker earnings facilitated.
 
 ---
 
@@ -205,4 +203,4 @@ npm run build
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser. Use **OTP Login** in the top bar (demo OTP `123456` or the generated OTP shown on screen) to sign in as a Worker, MSME Owner, or DIC Kiosk Operator, or switch directly between `/msme`, `/worker`, `/kiosk`, `/passport/KS-WB-2026-0101`, `/dic`, `/onboard`, and `/evidence`.
+Open `http://localhost:3000` in your browser. Use **OTP Login** in the top bar (demo OTP `123456` or the generated OTP shown on screen) to sign in as a Worker, MSME Owner, or DIC Kiosk Operator, or switch directly between `/msme`, `/worker`, `/kiosk`, `/passport/KS-WB-2026-0101`, `/dic`, and `/onboard`.

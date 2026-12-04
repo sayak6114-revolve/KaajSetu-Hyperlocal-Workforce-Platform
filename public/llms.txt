@@ -12,7 +12,6 @@ KaajSetu connects MSMEs with verified local skilled workers across Eastern India
 - `/passport/KS-WB-2026-0101` — Tamper-evident Portable Skill Passport with QR code, SHA-256 hash, ID check, prior work history, and OTP employer endorsements
 - `/dic` — District Industries Centre (DIC) Employment Analytics & ITI/Udyam Verification Queue
 - `/onboard` — Self-serve & assisted onboarding with ID/certificate scan upload and prior experience logging
-- `/evidence` — Pilot budget (₹55,000), 20-week roadmap, and system integration readiness
 
 ## Public JSON APIs
 - `GET /api/health`

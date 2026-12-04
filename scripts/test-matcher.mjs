@@ -19,7 +19,6 @@ const requiredFiles = [
   "src/app/kiosk/page.tsx",
   "src/app/dic/page.tsx",
   "src/app/onboard/page.tsx",
-  "src/app/evidence/page.tsx",
   "src/app/passport/[id]/page.tsx",
   "src/app/api/auth/otp/route.ts",
   "src/app/api/billing/route.ts",

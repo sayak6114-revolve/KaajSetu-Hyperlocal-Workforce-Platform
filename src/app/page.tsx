@@ -314,8 +314,8 @@ export default function HomePage() {
               <p className="font-bold text-stone-900">₹99–₹199</p>
             </div>
             <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200">
-              <p className="text-stone-500">Pilot Budget</p>
-              <p className="font-bold text-stone-900">₹55,000</p>
+              <p className="text-stone-500">Worker Access</p>
+              <p className="font-bold text-orange-700">Free</p>
             </div>
           </div>
         </div>
