@@ -1,5 +1,5 @@
 const CACHE_NAME = "kaajsetu-pwa-v2";
-const OFFLINE_URLS = ["/", "/worker", "/msme", "/dic", "/kiosk", "/evidence", "/manifest.json", "/icon.svg"];
+const OFFLINE_URLS = ["/", "/worker", "/msme", "/dic", "/kiosk", "/manifest.json", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -7,7 +7,7 @@ import {
   BarChart3,
   Briefcase,
   Building2,
-  ClipboardCheck,
+
   KeyRound,
   MonitorCheck,
   Menu,
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { href: "/passport/KS-WB-2026-0101", label: "Passport", icon: Award },
   { href: "/dic", label: "DIC Analytics", icon: BarChart3 },
   { href: "/onboard", label: "Onboard", icon: UserPlus },
-  { href: "/evidence", label: "Pilot & Budget", icon: ClipboardCheck },
+
 ];
 
 export function Navbar() {

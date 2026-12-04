@@ -5,14 +5,13 @@
 KaajSetu connects MSMEs with verified local skilled workers across Eastern India through 2–15 km proximity matching, real-time calendar availability, state-specific bilingual digital work agreements (Bengali & English in West Bengal; Hindi & English in Bihar & Jharkhand), assisted DIC/ITI Kiosk onboarding, ₹99–₹199 pay-per-hire facilitation billing, and tamper-evident QR Portable Skill Passports.
 
 ## Live Platform Pages
-- `/` — Overview, Eastern India cluster stats, and 4-step workflow
+- `/` — Overview and Eastern India cluster stats
 - `/msme` — MSME Employer Dashboard (Udyam verification, OpenStreetMap 2–15 km radius matching, bilingual work orders, ₹99–₹199 UPI billing, WhatsApp/SMS alert outbox)
 - `/worker` — Worker Mobile PWA (Bengali/English in WB, Hindi/English in Bihar & Jharkhand, voice prompts, 14-day availability calendar, offline sync queue, OTP contract signing)
 - `/kiosk` — Assisted DIC / ITI Kiosk Operator portal for walk-in workers without smartphones
 - `/passport/KS-WB-2026-0101` — Tamper-evident Portable Skill Passport with QR code, SHA-256 hash, ID check, prior work history, and OTP employer endorsements
 - `/dic` — District Industries Centre (DIC) Employment Analytics & ITI/Udyam Verification Queue
 - `/onboard` — Self-serve & assisted onboarding with ID/certificate scan upload and prior experience logging
-- `/evidence` — Pilot budget (₹55,000), 20-week roadmap, and system integration readiness
 
 ## Public JSON APIs
 - `GET /api/health`
