@@ -398,7 +398,7 @@ export default function WorkerPwaPage() {
       )}
 
       {/* Nearby Hyperlocal Jobs + Voice Guide + One-Tap Accept */}
-      <section className="space-y-3">
+      <section id="jobs" className="space-y-3">
         <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
           <BellRing className="h-5 w-5 text-orange-600" />
           {pack.nearbyJobsHeading} ({nearbyOpenJobs.length})
@@ -536,7 +536,7 @@ export default function WorkerPwaPage() {
       )}
 
       {/* Worker Digital Work Agreements */}
-      <section className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
+      <section id="agreements" className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5">
         <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
           <FileText className="h-5 w-5 text-orange-700" />
           {pack.agreementsHeading} ({workerAgreements.length})

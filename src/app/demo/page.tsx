@@ -1,0 +1,76 @@
+import Link from "next/link";
+import { Award, ArrowRight, KeyRound, MapPin } from "lucide-react";
+import { CLUSTERS, listWorkers } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export default function DemoPage() {
+  const workers = listWorkers();
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 shadow-2xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 ring-1 ring-amber-300">
+            Sample data
+          </span>
+        </div>
+        <h1 className="mt-2 text-2xl font-bold text-stone-900">Demo Skill Passports</h1>
+        <p className="mt-1 text-sm text-stone-600">
+          Explore sample portable Skill Passports from seeded Eastern India cluster profiles, or
+          sign in with OTP to test Worker, MSME, or DIC Kiosk workflows.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link
+            href="/login"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-700"
+          >
+            <KeyRound className="h-4 w-4" />
+            Try OTP Role Login
+          </Link>
+        </div>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {workers.slice(0, 6).map((w) => {
+          const cluster = CLUSTERS.find((c) => c.id === w.clusterId);
+          return (
+            <Link
+              key={w.id}
+              href={`/passport/${w.passportCode}`}
+              className="group flex flex-col justify-between rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs transition hover:border-orange-400"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold text-orange-800">
+                    {w.passportCode}
+                  </span>
+                  <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200">
+                    Sample data
+                  </span>
+                </div>
+                <h2 className="text-base font-bold text-stone-900 group-hover:text-orange-700">
+                  {w.name}
+                </h2>
+                <p className="text-xs font-medium text-stone-700">
+                  {w.primaryTrade} &bull; {w.experienceTier}
+                </p>
+                <p className="flex items-center gap-1 text-xs text-stone-500">
+                  <MapPin className="h-3.5 w-3.5 text-orange-700" />
+                  {w.locality} ({cluster?.state ?? "India"})
+                </p>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-t border-orange-100 pt-3 text-xs font-bold text-orange-700">
+                <span className="inline-flex items-center gap-1">
+                  <Award className="h-4 w-4" />
+                  View Sample Passport
+                </span>
+                <ArrowRight className="h-4 w-4" />
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

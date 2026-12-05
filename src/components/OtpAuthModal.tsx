@@ -10,17 +10,23 @@ interface OtpAuthModalProps {
   onAuthenticated: (session: AuthSession | null) => void;
 }
 
+export interface OtpLoginFormProps {
+  currentSession: AuthSession | null;
+  onAuthenticated: (session: AuthSession | null) => void;
+  onDone?: () => void;
+}
+
 const DEMO_PHONES: Record<UserRole, string> = {
   worker: "+91-98361-10101",
   msme: "+91-98301-44112",
   dic_kiosk: "+91-98300-00001",
 };
 
-export function OtpAuthModal({
+export function OtpLoginForm({
   currentSession,
-  onClose,
   onAuthenticated,
-}: OtpAuthModalProps) {
+  onDone,
+}: OtpLoginFormProps) {
   const [role, setRole] = useState<UserRole>("worker");
   const [phone, setPhone] = useState(DEMO_PHONES.worker);
   const [otp, setOtp] = useState("");
@@ -66,7 +72,7 @@ export function OtpAuthModal({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Invalid OTP");
       onAuthenticated(data.session);
-      onClose();
+      onDone?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : "OTP verification failed");
     } finally {
@@ -77,27 +83,11 @@ export function OtpAuthModal({
   async function handleLogout() {
     await fetch("/api/auth/otp", { method: "DELETE" });
     onAuthenticated(null);
-    onClose();
+    onDone?.();
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-200 bg-[#FFFDF9] shadow-xl">
-        <div className="flex items-center justify-between border-b border-orange-200 bg-orange-50/70 px-5 py-4">
-          <div className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-orange-700" />
-            <h3 className="font-bold text-stone-900">Mobile OTP Authentication</h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg p-1 text-stone-500 hover:bg-orange-100"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="space-y-4 p-5">
+    <div className="space-y-4">
           {currentSession && (
             <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs">
               <div>
@@ -216,6 +206,37 @@ export function OtpAuthModal({
               </div>
             </form>
           )}
+    </div>
+  );
+}
+
+export function OtpAuthModal({
+  currentSession,
+  onClose,
+  onAuthenticated,
+}: OtpAuthModalProps) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs">
+      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-200 bg-[#FFFDF9] shadow-xl">
+        <div className="flex items-center justify-between border-b border-orange-200 bg-orange-50/70 px-5 py-4">
+          <div className="flex items-center gap-2">
+            <KeyRound className="h-5 w-5 text-orange-700" />
+            <h3 className="font-bold text-stone-900">Mobile OTP Authentication</h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-1 text-stone-500 hover:bg-orange-100"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="p-5">
+          <OtpLoginForm
+            currentSession={currentSession}
+            onAuthenticated={onAuthenticated}
+            onDone={onClose}
+          />
         </div>
       </div>
     </div>

@@ -6,40 +6,57 @@ import {
   Award,
   BarChart3,
   Briefcase,
-  Building2,
+  FileText,
+  Home,
   KeyRound,
-  MonitorCheck,
   Menu,
-  Smartphone,
+  MonitorCheck,
+  Plus,
+  Search,
+  Sparkles,
   UserPlus,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { AuthSession } from "@/lib/types";
+import { useState } from "react";
+import { useAuth } from "@/components/AuthProvider";
+import { getNavItemsForRole, NavIconKey } from "@/lib/navigation";
 import { OtpAuthModal } from "./OtpAuthModal";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Overview", icon: Briefcase },
-  { href: "/msme", label: "MSME", icon: Building2 },
-  { href: "/worker", label: "Worker PWA", icon: Smartphone },
-  { href: "/kiosk", label: "DIC Kiosk", icon: MonitorCheck },
-  { href: "/passport/KS-WB-2026-0101", label: "Passport", icon: Award },
-  { href: "/dic", label: "DIC Analytics", icon: BarChart3 },
-  { href: "/onboard", label: "Onboard", icon: UserPlus },
-];
+const ICON_MAP: Record<NavIconKey, React.ComponentType<{ className?: string }>> = {
+  home: Home,
+  login: KeyRound,
+  demo: Sparkles,
+  briefcase: Briefcase,
+  award: Award,
+  fileText: FileText,
+  plus: Plus,
+  search: Search,
+  monitorCheck: MonitorCheck,
+  barChart: BarChart3,
+  userPlus: UserPlus,
+};
 
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [session, setSession] = useState<AuthSession | null>(null);
+  const { session, setSession } = useAuth();
 
-  useEffect(() => {
-    fetch("/api/auth/otp")
-      .then((r) => r.json())
-      .then((d) => setSession(d.session || null))
-      .catch(() => undefined);
-  }, []);
+  const navItems = getNavItemsForRole(session);
+
+  function isItemActive(href: string, matchPrefixes?: string[]) {
+    const cleanHref = href.split("#")[0];
+    if (cleanHref === "/") {
+      return pathname === "/";
+    }
+    if (href.includes("#")) {
+      return false;
+    }
+    if (matchPrefixes && matchPrefixes.length > 0) {
+      return matchPrefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
+    }
+    return pathname.startsWith(cleanHref);
+  }
 
   return (
     <>
@@ -72,25 +89,22 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+            {navItems.map((item) => {
+              const Icon = ICON_MAP[item.icon];
+              const active = isItemActive(item.href, item.matchPrefixes);
               return (
                 <Link
-                  key={item.href}
+                  key={item.id}
                   href={item.href}
-                  className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                  className={`flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     active
                       ? "bg-orange-600 text-white shadow-sm"
                       : "text-stone-700 hover:bg-orange-50 hover:text-orange-800"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
-                  {item.label}
+                  <Icon className="h-4 w-4" />
+                  {item.fallbackLabel}
                 </Link>
               );
             })}
@@ -100,7 +114,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-900 hover:bg-orange-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3.5 py-2 text-xs font-bold text-orange-900 hover:bg-orange-100"
             >
               <KeyRound className="h-3.5 w-3.5 text-orange-700" />
               {session ? session.displayName.split(" ")[0] : "OTP Login"}
@@ -109,8 +123,9 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="rounded-lg border border-orange-200 p-2 text-stone-700 lg:hidden"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-orange-200 p-2 text-stone-700 lg:hidden"
               aria-label="Toggle navigation"
+              aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -118,27 +133,27 @@ export function Navbar() {
         </div>
 
         {open && (
-          <nav className="border-t border-orange-200 bg-[#FFFDF9] px-4 py-3 lg:hidden">
+          <nav
+            className="border-t border-orange-200 bg-[#FFFDF9] px-4 py-3 lg:hidden"
+            aria-label="Mobile navigation"
+          >
             <div className="grid grid-cols-2 gap-2">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
+              {navItems.map((item) => {
+                const Icon = ICON_MAP[item.icon];
+                const active = isItemActive(item.href, item.matchPrefixes);
                 return (
                   <Link
-                    key={item.href}
+                    key={item.id}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                    className={`flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
                       active
                         ? "bg-orange-600 text-white"
                         : "bg-orange-50/70 text-stone-700 hover:bg-orange-100"
                     }`}
                   >
                     <Icon className="h-4 w-4" />
-                    {item.label}
+                    {item.fallbackLabel}
                   </Link>
                 );
               })}

@@ -124,6 +124,17 @@ export default function MsmePortalPage() {
   }, [loadData]);
 
   useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash === "#post") {
+        setShowPostForm(true);
+      }
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useEffect(() => {
     if (selectedMsme) {
       const allowed = getAllowedLanguagesForCluster(selectedMsme.clusterId);
       setLang((prev) => (allowed.includes(prev) ? prev : allowed[0]));
@@ -338,6 +349,7 @@ export default function MsmePortalPage() {
       {/* Post Job Form */}
       {showPostForm && (
         <form
+          id="post"
           onSubmit={handlePostJob}
           className="grid gap-4 rounded-2xl border border-orange-300 bg-[#FFFDF9] p-6 shadow-sm md:grid-cols-3"
         >
@@ -558,7 +570,7 @@ export default function MsmePortalPage() {
           </div>
 
           {/* Digital Work Agreements List */}
-          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
+          <div id="agreements" className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
             <h2 className="flex items-center gap-2 font-bold text-stone-900">
               <FileSignature className="h-4 w-4 text-orange-700" />
               {pack.agreementsHeading} ({msmeAgreements.length})
@@ -660,7 +672,7 @@ export default function MsmePortalPage() {
         </div>
 
         {/* Right Column */}
-        <div className="space-y-4 lg:col-span-8">
+        <div id="matches" className="space-y-4 lg:col-span-8">
           {selectedJob && selectedMsme ? (
             <>
               <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between">
