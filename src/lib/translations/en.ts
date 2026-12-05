@@ -2,10 +2,9 @@ import type { TranslationDictionary } from "./types";
 
 export const EN_TRANSLATIONS: TranslationDictionary = {
   common: {
-    appName: "Karmajeevi",
+    appName: "KarmaJeevi",
     appTagline: "Hyperlocal MSME Bridge",
-    appBadge: "SFIC 2026",
-    footerLeft: "Karmajeevi • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)",
+    footerLeft: "© 2026 KarmaJeevi • Hyperlocal Workforce Platform",
     footerRight:
       "Seva First Innovation Challenge 2026 • OpenStreetMap + Portable Skill Passport + Bilingual Digital Agreements",
     languageLabel: "Language",
@@ -52,7 +51,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   },
   auth: {
     modalTitle: "Mobile OTP Authentication",
-    loginPageTitle: "Sign in to Karmajeevi",
+    loginPageTitle: "Sign in to KarmaJeevi",
     loginPageSubtitle: "Select your role and verify your 10-digit mobile number with OTP.",
     newUserPrompt: "New worker or MSME employer?",
     getStartedRegister: "Get Started / Register",
@@ -82,8 +81,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     requestFailedError: "Could not send OTP. Please try again.",
   },
   home: {
-    badge: "Seva First Innovation Challenge 2026 • Eastern Region (WB, Bihar & Jharkhand)",
-    heroTitle: "Karmajeevi: Connecting MSMEs with Verified Local Skilled Workers",
+    heroTitle: "KarmaJeevi: Connecting MSMEs with Verified Local Skilled Workers",
     heroSubtitle:
       "Hyperlocal 2–15 km radius job matching, real-time calendar availability, regional-language digital work agreements (English, Bengali, Hindi), and Portable Skill Passports.",
     ctaLogin: "Login / Get started",
@@ -117,12 +115,6 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     trustDisputeTitle: "Dispute Prevention:",
     trustDisputeBody:
       "Bilingual digital work agreements with OTP sign-off and two-way post-completion trust ratings.",
-    modelTitle: "Freemium MSME & Institutional Model",
-    modelBody:
-      "Designed for micro-enterprise affordability: ₹0 upfront SaaS fee and free job posting, with a ₹99–₹199 facilitation fee only upon confirmed worker placement.",
-    jobPostingLabel: "Job Posting",
-    perHireFeeLabel: "Per-Hire Fee",
-    workerAccessLabel: "Worker Access",
   },
   msme: {
     portalTitle: "MSME Employer Dashboard",
@@ -176,7 +168,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     sandboxMode: "Sandbox",
   },
   worker: {
-    portalTitle: "Karmajeevi Worker App",
+    portalTitle: "KarmaJeevi Worker App",
     portalSubtitle: "Verified local MSME jobs within your daily commute",
     offlineBadge: "Offline-Tolerant PWA • WhatsApp & Kiosk Alerts",
     offlineOn: "Offline Demo ON",
@@ -339,7 +331,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     uploadedScanLabel: "Uploaded Credential Scan",
     competencyTagsLabel: "Verified Competency Tags",
     priorExpHeading: "Documented Prior Experience",
-    workLogsHeading: "Verified Karmajeevi Work Logs & Endorsements",
+    workLogsHeading: "Verified KarmaJeevi Work Logs & Endorsements",
     hashLabel: "Hash:",
   },
   demo: {
@@ -380,7 +372,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     invoicesTitle: "No facilitation invoices yet. They generate once a hire is confirmed.",
     notificationsTitle: "No alerts dispatched yet.",
     passportLogsTitle:
-      "No completed Karmajeevi contracts logged yet. Completed work agreements will appear here automatically.",
+      "No completed KarmaJeevi contracts logged yet. Completed work agreements will appear here automatically.",
     kioskShiftsTitle: "No open shifts available in this cluster right now.",
   },
   verification: {

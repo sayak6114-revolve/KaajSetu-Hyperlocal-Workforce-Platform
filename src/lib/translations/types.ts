@@ -2,7 +2,6 @@ export interface TranslationDictionary {
   common: {
     appName: string;
     appTagline: string;
-    appBadge: string;
     footerLeft: string;
     footerRight: string;
     languageLabel: string;
@@ -79,7 +78,6 @@ export interface TranslationDictionary {
     requestFailedError: string;
   };
   home: {
-    badge: string;
     heroTitle: string;
     heroSubtitle: string;
     ctaLogin: string;
@@ -109,11 +107,6 @@ export interface TranslationDictionary {
     trustWorkerBody: string;
     trustDisputeTitle: string;
     trustDisputeBody: string;
-    modelTitle: string;
-    modelBody: string;
-    jobPostingLabel: string;
-    perHireFeeLabel: string;
-    workerAccessLabel: string;
   };
   msme: {
     portalTitle: string;

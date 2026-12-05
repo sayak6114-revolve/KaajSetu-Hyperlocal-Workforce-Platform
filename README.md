@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/hero-banner.svg" alt="Karmajeevi — Hyperlocal MSME Workforce Platform" width="100%" />
+<img src="./public/hero-banner.svg" alt="KarmaJeevi — Hyperlocal MSME Workforce Platform" width="100%" />
 
 <br/><br/>
 
@@ -16,7 +16,7 @@
 
 [![Stack](https://img.shields.io/badge/STACK-NEXT.JS_15_•_REACT_19_•_PWA-D97706?style=for-the-badge)](#)
 
-# Karmajeevi (কর্মজীবী / कर्मजीवी)
+# KarmaJeevi (কর্মজীবী / कर्मजीवी)
 
 <p>
   <a href="https://karmajeevi.onrender.com/">🌐 Live Website</a> •
@@ -35,7 +35,7 @@
 ---
 
 > [!NOTE]
-> **Karmajeevi** (formerly *KaajSetu*) connects MSMEs in **West Bengal, Bihar, and Jharkhand** with verified local tradespeople through **2–15 km hyperlocal matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI kiosks**, and tamper-evident **QR Portable Skill Passports**.
+> **KarmaJeevi** (formerly *KaajSetu*) connects MSMEs in **West Bengal, Bihar, and Jharkhand** with verified local tradespeople through **2–15 km hyperlocal matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI kiosks**, and tamper-evident **QR Portable Skill Passports**.
 
 ## 🌐 Live Website Links
 
@@ -56,7 +56,7 @@ Anyone can access the deployed application directly at **[https://karmajeevi.onr
 
 ## 🎯 Problem & Solution
 
-| ⚡ Challenge in MSME Clusters | 🛡️ How Karmajeevi Solves It |
+| ⚡ Challenge in MSME Clusters | 🛡️ How KarmaJeevi Solves It |
 | :--- | :--- |
 | **Slow Informal Hiring:** MSMEs take 5–7 days via word-of-mouth for short 5–15 day batches. | **📍 2–15 km Hyperlocal Matching:** OpenStreetMap + Haversine scoring ranks available nearby workers in seconds. |
 | **Unverified Credentials:** Tradespeople lack formal résumés or verifiable work histories. | **🪪 Portable Skill Passport:** SHA-256 integrity seal, QR verification, ITI/NSDC IDs, and OTP-stamped endorsements. |
@@ -67,7 +67,7 @@ Anyone can access the deployed application directly at **[https://karmajeevi.onr
 
 ## 🗺️ Clusters & Language Policy
 
-Karmajeevi enforces state-appropriate bilingual support across dashboards, worker PWAs, work agreements, and onboarding forms, alongside a persistent header language switcher:
+KarmaJeevi enforces state-appropriate bilingual support across dashboards, worker PWAs, work agreements, and onboarding forms, alongside a persistent header language switcher:
 
 | Cluster | State / District | Regional Languages & Voice | Core Trades | Verification Anchor |
 | :--- | :--- | :--- | :--- | :--- |
@@ -89,7 +89,7 @@ Karmajeevi enforces state-appropriate bilingual support across dashboards, worke
 | 🏭 | **MSME Employer Portal** (`/msme`) | Udyam/GST verification badges, job posting (`2–15 km`), interactive OpenStreetMap cluster view, match scorecards, bilingual contracts, `₹99–₹199` UPI billing ledger, and WhatsApp/SMS alert outbox. |
 | 📱 | **Worker Mobile PWA** (`/worker`) | Offline-tolerant service worker + local sync queue, instant hyperlocal alerts, One-Tap Accept, 14-day live availability calendar, and dialect audio prompts. |
 | 🖥️ | **DIC / ITI Assisted Kiosk** (`/kiosk`) | 1-minute Aadhaar-checked walk-in registration, printable QR Skill Passport cards, and assisted shift confirmation for non-smartphone workers. |
-| 🪪 | **Portable Skill Passport** (`/passport/[id]`) | Generated QR verification code, SHA-256 integrity hash, masked ID verification, uploaded document scan preview, pre-Karmajeevi experience, and OTP employer endorsements. |
+| 🪪 | **Portable Skill Passport** (`/passport/[id]`) | Generated QR verification code, SHA-256 integrity hash, masked ID verification, uploaded document scan preview, pre-KarmaJeevi experience, and OTP employer endorsements. |
 | 📊 | **DIC Analytics & Audit** (`/dic`) | Cluster-wise livelihood metrics, trade supply vs. demand, facilitation revenue tracking, and 1-click ITI/Udyam verification approval queues. |
 | ✍️ | **Onboarding Desk** (`/onboard`) | Blank-start registration for workers (ID proof, image scan upload, dynamic prior-employer repeater) and MSMEs (Udyam/GST validation). |
 
@@ -121,8 +121,8 @@ Karmajeevi-Hyperlocal-Workforce-Platform/
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
-│   ├── hero-banner.svg              # Custom Karmajeevi banner graphic
-│   ├── icon.svg                     # Karmajeevi saffron SVG logo
+│   ├── hero-banner.svg              # Custom KarmaJeevi banner graphic
+│   ├── icon.svg                     # KarmaJeevi saffron SVG logo
 │   ├── llms.txt                     # Plain-text AI/crawler summary
 │   ├── manifest.json                # Web App Manifest for installable Worker PWA
 │   ├── robots.txt                   # Crawler allow rules

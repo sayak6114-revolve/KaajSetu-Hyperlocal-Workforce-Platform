@@ -65,19 +65,6 @@ export function Navbar() {
   return (
     <>
       <header className="no-print sticky top-0 z-40 border-b border-orange-200 bg-[#FFFDF9]/95 backdrop-blur dark:border-stone-800 dark:bg-stone-900/95">
-        {/* Top bar with visible Theme & Language Toggles on every page before page headings */}
-        <div className="border-b border-orange-100 bg-orange-50/50 dark:border-stone-800 dark:bg-stone-950/60">
-          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
-            <span className="text-[11px] font-medium text-stone-600 dark:text-stone-400">
-              {t("common.appName")} &bull; {t("common.appTagline")}
-            </span>
-            <div className="flex flex-wrap items-center gap-2">
-              <ThemeSwitcher />
-              <LanguageSwitcher />
-            </div>
-          </div>
-        </div>
-
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-sm">
@@ -97,9 +84,6 @@ export function Navbar() {
               <div className="flex items-center gap-1.5">
                 <span className="text-lg font-bold tracking-tight text-stone-900 dark:text-stone-100">
                   {t("common.appName")}
-                </span>
-                <span className="hidden rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200 xl:inline-block dark:bg-orange-950/60 dark:text-orange-300 dark:ring-orange-800/60">
-                  {t("common.appBadge")}
                 </span>
               </div>
               <p className="hidden text-[11px] text-stone-500 xl:block dark:text-stone-400">
@@ -129,11 +113,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <ThemeSwitcher />
+            <LanguageSwitcher />
+
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3.5 py-2 text-xs font-bold text-orange-900 hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 dark:border-orange-800/60 dark:bg-orange-950/50 dark:text-orange-200 dark:hover:bg-orange-900/60"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-2.5 py-2 text-xs font-bold text-orange-900 hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 sm:px-3.5 dark:border-orange-800/60 dark:bg-orange-950/50 dark:text-orange-200 dark:hover:bg-orange-900/60"
             >
               <KeyRound className="h-3.5 w-3.5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
               {session ? session.displayName.split(" ")[0] : t("nav.otpLogin")}
