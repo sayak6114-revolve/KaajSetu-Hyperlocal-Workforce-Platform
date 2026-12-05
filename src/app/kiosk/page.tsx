@@ -110,13 +110,13 @@ export default function DicKioskPage() {
       {toast && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900"
+          className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200"
         >
           <span>{toast}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="min-h-[36px] px-2 text-xs font-bold text-emerald-700 hover:underline"
+            className="min-h-[36px] px-2 text-xs font-bold text-emerald-700 hover:underline dark:text-emerald-300"
           >
             {t("common.dismiss")}
           </button>
@@ -137,7 +137,7 @@ export default function DicKioskPage() {
             aria-label={t("onboard.clusterLabel")}
             value={selectedCluster}
             onChange={(e) => setSelectedCluster(e.target.value)}
-            className="min-h-[44px] rounded-xl bg-[#FFFDF9] px-3.5 py-2 text-sm font-semibold text-stone-900"
+            className="min-h-[44px] rounded-xl bg-[#FFFDF9] px-3.5 py-2 text-sm font-semibold text-stone-900 dark:bg-stone-900 dark:text-stone-100"
           >
             {clusters.map((c) => (
               <option key={c.id} value={c.id}>
@@ -152,14 +152,14 @@ export default function DicKioskPage() {
         {/* Left: Rapid Kiosk Registration */}
         <form
           onSubmit={handleQuickKioskRegister}
-          className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-5"
+          className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-5 dark:border-stone-800 dark:bg-stone-900"
         >
-          <h2 className="flex items-center gap-2 font-bold text-stone-900">
-            <UserPlus className="h-5 w-5 text-orange-700" aria-hidden="true" />
+          <h2 className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+            <UserPlus className="h-5 w-5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
             {t("kiosk.formTitle")}
           </h2>
           <div>
-            <label htmlFor="kiosk-name" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="kiosk-name" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("kiosk.fullNameLabel")}
             </label>
             <input
@@ -169,12 +169,12 @@ export default function DicKioskPage() {
               placeholder="Dilip Karmakar"
               value={quickName}
               onChange={(e) => setQuickName(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="kiosk-phone" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="kiosk-phone" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("kiosk.mobileLabel")}
               </label>
               <input
@@ -184,11 +184,11 @@ export default function DicKioskPage() {
                 placeholder="+91-98360-00000"
                 value={quickPhone}
                 onChange={(e) => setQuickPhone(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
             <div>
-              <label htmlFor="kiosk-id4" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="kiosk-id4" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("kiosk.aadhaarLast4Label")}
               </label>
               <input
@@ -199,13 +199,13 @@ export default function DicKioskPage() {
                 placeholder="4821"
                 value={quickIdLast4}
                 onChange={(e) => setQuickIdLast4(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="kiosk-trade" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="kiosk-trade" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("kiosk.tradeRoleLabel")}
               </label>
               <input
@@ -215,11 +215,11 @@ export default function DicKioskPage() {
                 placeholder="Machine Operator"
                 value={quickTrade}
                 onChange={(e) => setQuickTrade(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
             <div>
-              <label htmlFor="kiosk-locality" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="kiosk-locality" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("kiosk.localityLabel")}
               </label>
               <input
@@ -229,7 +229,7 @@ export default function DicKioskPage() {
                 placeholder="Baltikuri, Howrah"
                 value={quickLocality}
                 onChange={(e) => setQuickLocality(e.target.value)}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
           </div>
@@ -243,17 +243,17 @@ export default function DicKioskPage() {
         </form>
 
         {/* Right: Assisted Job Placement & Passport Print */}
-        <div className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-7">
+        <div className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-7 dark:border-stone-800 dark:bg-stone-900">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-bold text-stone-900">{t("kiosk.deskTitle")}</h2>
-              <p className="text-xs text-stone-500">{t("kiosk.deskSubtitle")}</p>
+              <h2 className="font-bold text-stone-900 dark:text-stone-100">{t("kiosk.deskTitle")}</h2>
+              <p className="text-xs text-stone-500 dark:text-stone-400">{t("kiosk.deskSubtitle")}</p>
             </div>
             <select
               aria-label={t("auth.roleWorker")}
               value={selectedWorkerId}
               onChange={(e) => setSelectedWorkerId(e.target.value)}
-              className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/70 px-3 py-2 text-xs font-semibold text-stone-900"
+              className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/70 px-3 py-2 text-xs font-semibold text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             >
               {workers.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -264,12 +264,12 @@ export default function DicKioskPage() {
           </div>
 
           {activeWorker && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50/60 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-orange-200 bg-orange-50/60 p-4 dark:border-stone-800 dark:bg-stone-800/70">
               <div className="text-xs">
-                <p className="text-sm font-bold text-stone-900">
+                <p className="text-sm font-bold text-stone-900 dark:text-stone-100">
                   {activeWorker.name} &bull; {activeWorker.primaryTrade}
                 </p>
-                <p className="text-stone-600">
+                <p className="text-stone-600 dark:text-stone-400">
                   <strong className="font-mono">{activeWorker.passportCode}</strong> &bull;{" "}
                   {activeWorker.idProofType || "Aadhaar"} (XXXX-
                   {activeWorker.idProofLast4 || "0000"})
@@ -286,17 +286,17 @@ export default function DicKioskPage() {
           )}
 
           <div className="space-y-2.5">
-            <p className="text-xs font-bold uppercase tracking-wide text-stone-500">
+            <p className="text-xs font-bold uppercase tracking-wide text-stone-500 dark:text-stone-400">
               {t("kiosk.openShiftsHeading")} ({openJobs.length})
             </p>
             {openJobs.map((job) => (
               <div
                 key={job.id}
-                className="flex flex-col justify-between gap-3 rounded-xl border border-orange-200 bg-white p-3.5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-3 rounded-xl border border-orange-200 bg-white p-3.5 sm:flex-row sm:items-center dark:border-stone-800 dark:bg-stone-800/70"
               >
                 <div>
-                  <p className="text-sm font-bold text-stone-900">{job.title}</p>
-                  <p className="text-xs text-stone-600">
+                  <p className="text-sm font-bold text-stone-900 dark:text-stone-100">{job.title}</p>
+                  <p className="text-xs text-stone-600 dark:text-stone-400">
                     {job.msmeName} &bull; {job.durationDays} {t("common.days")} &bull; ₹
                     {job.dailyWageInr}
                     {t("common.perDay")}
@@ -314,8 +314,8 @@ export default function DicKioskPage() {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-stone-500">
-            <Award className="h-4 w-4 text-orange-700" aria-hidden="true" />
+          <div className="flex items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+            <Award className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
             {t("kiosk.receiptNote")}
           </div>
         </div>
