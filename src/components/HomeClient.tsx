@@ -29,21 +29,14 @@ export function HomeClient({
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
       {/* Hero */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#431407] via-[#7C2D12] to-[#C2410C] p-6 text-white shadow-xl sm:p-10">
-        {/* Decorative hyperlocal cluster radar & match curve SVG */}
+        {/* Decorative 2-15 km hyperlocal cluster radar SVG */}
         <svg
           viewBox="0 0 800 320"
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 h-full w-full opacity-25 lg:w-3/4"
           preserveAspectRatio="xMaxYMid slice"
         >
-          <defs>
-            <linearGradient id="heroCurve" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#FDBA74" />
-              <stop offset="55%" stopColor="#FBBF24" />
-              <stop offset="100%" stopColor="#FB923C" />
-            </linearGradient>
-          </defs>
-          <g stroke="#FED7AA" strokeOpacity="0.18" strokeWidth="1">
+          <g stroke="#FED7AA" strokeOpacity="0.16" strokeWidth="1">
             <line x1="200" y1="0" x2="200" y2="320" />
             <line x1="360" y1="0" x2="360" y2="320" />
             <line x1="520" y1="0" x2="520" y2="320" />
@@ -52,16 +45,16 @@ export function HomeClient({
             <line x1="120" y1="160" x2="800" y2="160" />
             <line x1="120" y1="240" x2="800" y2="240" />
           </g>
-          <circle cx="520" cy="145" r="115" stroke="#FDBA74" strokeOpacity="0.28" strokeDasharray="5 5" fill="none" />
-          <circle cx="520" cy="145" r="68" stroke="#FBBF24" strokeOpacity="0.35" strokeDasharray="3 4" fill="none" />
-          <line x1="180" y1="92" x2="780" y2="92" stroke="#FBBF24" strokeOpacity="0.45" strokeDasharray="6 5" />
-          <path
-            d="M160 270 C260 262, 340 190, 415 130 C475 84, 540 82, 605 118 C675 156, 725 170, 780 175"
-            stroke="url(#heroCurve)"
-            strokeWidth="4"
-            fill="none"
-          />
-          <circle cx="505" cy="92" r="7" fill="#FBBF24" />
+          <circle cx="520" cy="155" r="130" stroke="#FDBA74" strokeOpacity="0.25" strokeDasharray="5 5" fill="none" />
+          <circle cx="520" cy="155" r="85" stroke="#FBBF24" strokeOpacity="0.32" strokeDasharray="4 4" fill="none" />
+          <circle cx="520" cy="155" r="42" stroke="#FDE68A" strokeOpacity="0.45" fill="none" />
+          <line x1="520" y1="155" x2="385" y2="92" stroke="#FBBF24" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="4 3" />
+          <line x1="520" y1="155" x2="645" y2="85" stroke="#34D399" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="4 3" />
+          <line x1="520" y1="155" x2="405" y2="235" stroke="#FDBA74" strokeOpacity="0.6" strokeWidth="2" strokeDasharray="4 3" />
+          <circle cx="520" cy="155" r="10" fill="#FBBF24" />
+          <circle cx="385" cy="92" r="6" fill="#34D399" />
+          <circle cx="645" cy="85" r="6" fill="#FBBF24" />
+          <circle cx="405" cy="235" r="5.5" fill="#FB923C" />
         </svg>
 
         <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">

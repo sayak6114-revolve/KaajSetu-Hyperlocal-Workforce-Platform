@@ -5,19 +5,11 @@
       <stop offset="52%" stop-color="#7C2D12"/>
       <stop offset="100%" stop-color="#9A3412"/>
     </linearGradient>
-    <radialGradient id="glowRight" cx="0.78" cy="0.48" r="0.38">
-      <stop offset="0%" stop-color="#F97316" stop-opacity="0.35"/>
+    <radialGradient id="radarGlow" cx="0.73" cy="0.5" r="0.34">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#EA580C" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#7C2D12" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="curveArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.02"/>
-    </linearGradient>
-    <linearGradient id="curveLine" x1="560" y1="220" x2="1120" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FDBA74"/>
-      <stop offset="55%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#FB923C"/>
-    </linearGradient>
     <clipPath id="cardClip">
       <rect width="1200" height="310" rx="22"/>
     </clipPath>
@@ -25,39 +17,71 @@
 
   <g clip-path="url(#cardClip)">
     <rect width="1200" height="310" rx="22" fill="url(#bgGrad)"/>
-    <rect width="1200" height="310" rx="22" fill="url(#glowRight)"/>
+    <rect width="1200" height="310" rx="22" fill="url(#radarGlow)"/>
 
-    <!-- Subtle blueprint grid -->
+    <!-- Subtle blueprint grid on right -->
     <g stroke="#FED7AA" stroke-opacity="0.08" stroke-width="1">
       <line x1="600" y1="0" x2="600" y2="310"/>
       <line x1="720" y1="0" x2="720" y2="310"/>
       <line x1="840" y1="0" x2="840" y2="310"/>
       <line x1="960" y1="0" x2="960" y2="310"/>
       <line x1="1080" y1="0" x2="1080" y2="310"/>
-      <line x1="540" y1="75" x2="1200" y2="75"/>
-      <line x1="540" y1="150" x2="1200" y2="150"/>
-      <line x1="540" y1="225" x2="1200" y2="225"/>
+      <line x1="560" y1="78" x2="1200" y2="78"/>
+      <line x1="560" y1="155" x2="1200" y2="155"/>
+      <line x1="560" y1="232" x2="1200" y2="232"/>
     </g>
 
-    <!-- Right side cluster radar & match curve -->
-    <circle cx="905" cy="145" r="108" stroke="#FDBA74" stroke-opacity="0.16" stroke-dasharray="4 5" stroke-width="1.5"/>
-    <circle cx="905" cy="145" r="64" stroke="#FBBF24" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1.5"/>
+    <!-- Hyperlocal Cluster Radar (2-15 km rings around MSME Hub at 875, 155) -->
+    <circle cx="875" cy="155" r="126" stroke="#FDBA74" stroke-opacity="0.20" stroke-dasharray="5 5" stroke-width="1.5"/>
+    <circle cx="875" cy="155" r="84" stroke="#FBBF24" stroke-opacity="0.28" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <circle cx="875" cy="155" r="42" stroke="#FDE68A" stroke-opacity="0.40" stroke-width="1.5"/>
 
-    <!-- Threshold line -->
-    <line x1="560" y1="92" x2="1145" y2="92" stroke="#FBBF24" stroke-opacity="0.55" stroke-dasharray="6 5" stroke-width="1.5"/>
-    <text x="885" y="83" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">2-15 KM VERIFIED MATCH THRESHOLD (SCORE 90%+)</text>
-    <text x="1038" y="170" fill="#FED7AA" fill-opacity="0.65" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.7">AVAILABILITY SYNC</text>
+    <!-- Distance ring labels -->
+    <text x="875" y="109" text-anchor="middle" fill="#FDE68A" fill-opacity="0.7" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">5 KM</text>
+    <text x="875" y="66" text-anchor="middle" fill="#FED7AA" fill-opacity="0.65" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">10 KM</text>
+    <text x="875" y="24" text-anchor="middle" fill="#FED7AA" fill-opacity="0.55" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700">15 KM RADIUS</text>
 
-    <!-- Smooth curve area & stroke -->
-    <path d="M565 252 C655 245, 720 182, 790 128 C850 82, 910 80, 975 112 C1040 144, 1085 162, 1135 166 L1135 262 L565 262 Z" fill="url(#curveArea)"/>
-    <path d="M565 252 C655 245, 720 182, 790 128 C850 82, 910 80, 975 112 C1040 144, 1085 162, 1135 166" stroke="url(#curveLine)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Connection links from MSME Hub (875,155) to verified worker pins -->
+    <line x1="875" y1="155" x2="735" y2="96" stroke="#FBBF24" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="875" y1="155" x2="995" y2="86" stroke="#34D399" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="875" y1="155" x2="742" y2="230" stroke="#FDBA74" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="4 3"/>
 
-    <!-- Highlight data nodes -->
-    <circle cx="672" cy="214" r="4.5" fill="#FFFBEB"/>
-    <circle cx="758" cy="152" r="5" fill="#FFFBEB"/>
-    <circle cx="888" cy="92" r="11" fill="#F59E0B" fill-opacity="0.3"/>
-    <circle cx="888" cy="92" r="6" fill="#FBBF24" stroke="#FFFBEB" stroke-width="2.5"/>
-    <circle cx="1015" cy="130" r="4.5" fill="#FFFBEB"/>
+    <!-- Center MSME Hub Node -->
+    <circle cx="875" cy="155" r="20" fill="#EA580C" fill-opacity="0.45"/>
+    <circle cx="875" cy="155" r="11" fill="#FBBF24" stroke="#FFFBEB" stroke-width="2.5"/>
+    <rect x="831" y="174" width="88" height="21" rx="6" fill="#431407" fill-opacity="0.88" stroke="#FBBF24" stroke-opacity="0.6"/>
+    <text x="875" y="188" text-anchor="middle" fill="#FEF3C7" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5">MSME HUB</text>
+
+    <!-- Worker Node 1 (Top-Left) -->
+    <circle cx="735" cy="96" r="12" fill="#34D399" fill-opacity="0.25"/>
+    <circle cx="735" cy="96" r="6" fill="#34D399" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="652" y="54" width="128" height="28" rx="8" fill="#431407" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.6"/>
+    <text x="716" y="72" text-anchor="middle" fill="#ECFDF5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">2.0 km • 96% Match</text>
+
+    <!-- Worker Node 2 (Top-Right) -->
+    <circle cx="995" cy="86" r="12" fill="#FBBF24" fill-opacity="0.25"/>
+    <circle cx="995" cy="86" r="6" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="945" y="44" width="128" height="28" rx="8" fill="#431407" fill-opacity="0.88" stroke="#FBBF24" stroke-opacity="0.6"/>
+    <text x="1009" y="62" text-anchor="middle" fill="#FEF3C7" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">3.1 km • 92% Match</text>
+
+    <!-- Worker Node 3 (Bottom-Left) -->
+    <circle cx="742" cy="230" r="11" fill="#FDBA74" fill-opacity="0.22"/>
+    <circle cx="742" cy="230" r="5.5" fill="#FB923C" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="662" y="246" width="120" height="26" rx="8" fill="#431407" fill-opacity="0.88" stroke="#FDBA74" stroke-opacity="0.5"/>
+    <text x="722" y="263" text-anchor="middle" fill="#FFEDD5" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700">4.8 km • Calendar Free</text>
+
+    <!-- Mini Portable Skill Passport Card (Bottom-Right) -->
+    <rect x="976" y="206" width="184" height="72" rx="12" fill="#FFFDF9" fill-opacity="0.12" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.5"/>
+    <!-- Mini QR glyph -->
+    <rect x="990" y="220" width="42" height="42" rx="6" fill="#FFFDF9"/>
+    <rect x="996" y="226" width="11" height="11" rx="2" fill="#431407"/>
+    <rect x="1015" y="226" width="11" height="11" rx="2" fill="#431407"/>
+    <rect x="996" y="245" width="11" height="11" rx="2" fill="#431407"/>
+    <rect x="1015" y="245" width="5" height="5" fill="#EA580C"/>
+    <rect x="1021" y="251" width="5" height="5" fill="#431407"/>
+    <text x="1044" y="233" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.6">SKILL PASSPORT</text>
+    <text x="1044" y="249" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700">ITI / DIC Verified</text>
+    <text x="1044" y="263" fill="#A7F3D0" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="600">SHA-256 Sealed</text>
 
     <!-- Top-left cluster pill -->
     <rect x="44" y="28" width="286" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.1" stroke="#FDBA74" stroke-opacity="0.35"/>
