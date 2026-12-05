@@ -5,7 +5,9 @@ import { Footer } from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { PwaRegister } from "@/components/PwaRegister";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import { getServerLanguage, getServerSession } from "@/lib/server-auth";
+import { getThemeInitScript } from "@/lib/theme-storage";
 
 export const metadata: Metadata = {
   title: "Karmajeevi — Hyperlocal Workforce Platform for MSMEs & Skilled Workers",
@@ -45,16 +47,21 @@ export default async function RootLayout({
   ]);
 
   return (
-    <html lang={initialLang}>
-      <body className="min-h-screen flex flex-col bg-[#FFF9F2] text-stone-900">
+    <html lang={initialLang} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[#FFF9F2] text-stone-900 dark:bg-stone-950 dark:text-stone-100">
         <PwaRegister />
-        <AuthProvider initialSession={initialSession}>
-          <LanguageProvider initialLang={initialLang}>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </LanguageProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider initialSession={initialSession}>
+            <LanguageProvider initialLang={initialLang}>
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </LanguageProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

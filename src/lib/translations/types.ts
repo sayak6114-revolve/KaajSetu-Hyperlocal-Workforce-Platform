@@ -6,6 +6,10 @@ export interface TranslationDictionary {
     footerLeft: string;
     footerRight: string;
     languageLabel: string;
+    themeLabel: string;
+    themeLight: string;
+    themeDark: string;
+    themeSystem: string;
     dismiss: string;
     ok: string;
     cancel: string;
