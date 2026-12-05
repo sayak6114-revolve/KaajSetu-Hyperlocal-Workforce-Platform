@@ -53,5 +53,5 @@ export function buildDialectJobVoiceScript(params: {
     }
     return `नमस्ते! कर्मजीवी सूचना: ${msmeName} में ${title} का काम उपलब्ध है। दूरी ${distanceKm} किलोमीटर। अवधि ${durationDays} दिन, दैनिक मजदूरी ${dailyWageInr} रुपये। स्वीकार करने के लिए केसरिया बटन दबाएं।`;
   }
-  return `Hello! Karmajeevi local job alert: ${title} at ${msmeName}, ${distanceKm} kilometers away. ${durationDays} days at ${dailyWageInr} rupees per day. Tap accept to confirm.`;
+  return `Hello! KarmaJeevi local job alert: ${title} at ${msmeName}, ${distanceKm} kilometers away. ${durationDays} days at ${dailyWageInr} rupees per day. Tap accept to confirm.`;
 }

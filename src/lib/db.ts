@@ -335,7 +335,7 @@ function seedExtendedTablesIfEmpty(db: DatabaseSync): void {
   `).run(
     JSON.stringify([
       {
-        employer: "Local Cluster Workshop (Pre-Karmajeevi)",
+        employer: "Local Cluster Workshop (Pre-KarmaJeevi)",
         role: "Apprentice & Trade Technician",
         years: 2,
         location: "Cluster Industrial Belt",
@@ -1658,7 +1658,7 @@ export function createWorkAgreement(input: {
         ? `কর্মজীবী চুক্তি ${code}: ${job.msmeName ?? "MSME"}-এ ${job.durationDays} দিনের কাজ (₹${job.dailyWageInr}/দিন)।`
         : language === "hi"
         ? `कर्मजीवी अनुबंध ${code}: ${job.msmeName ?? "MSME"} में ${job.durationDays} दिन का कार्य (₹${job.dailyWageInr}/दिन)।`
-        : `Karmajeevi Work Order ${code}: ${job.durationDays} days at ${job.msmeName ?? "MSME"} (₹${job.dailyWageInr}/day).`,
+        : `KarmaJeevi Work Order ${code}: ${job.durationDays} days at ${job.msmeName ?? "MSME"} (₹${job.dailyWageInr}/day).`,
     deliveryMode: "sandbox_simulated",
     status: "sent",
   });

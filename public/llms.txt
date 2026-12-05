@@ -1,8 +1,8 @@
-# Karmajeevi — Hyperlocal Workforce Platform for MSMEs & Verified Skilled Workers
+# KarmaJeevi — Hyperlocal Workforce Platform for MSMEs & Verified Skilled Workers
 
 > Seva First Innovation Challenge 2026 • Eastern Region (West Bengal, Bihar & Jharkhand)
 
-Karmajeevi connects MSMEs with verified local skilled workers across Eastern India through 2–15 km proximity matching, real-time calendar availability, state-specific bilingual digital work agreements (Bengali & English in West Bengal; Hindi & English in Bihar & Jharkhand), assisted DIC/ITI Kiosk onboarding, ₹99–₹199 pay-per-hire facilitation billing, and tamper-evident QR Portable Skill Passports.
+KarmaJeevi connects MSMEs with verified local skilled workers across Eastern India through 2–15 km proximity matching, real-time calendar availability, state-specific bilingual digital work agreements (Bengali & English in West Bengal; Hindi & English in Bihar & Jharkhand), assisted DIC/ITI Kiosk onboarding, ₹99–₹199 pay-per-hire facilitation billing, and tamper-evident QR Portable Skill Passports.
 
 ## Live Platform Pages
 - `/` — Overview, Eastern India cluster stats, and trust/verification architecture
