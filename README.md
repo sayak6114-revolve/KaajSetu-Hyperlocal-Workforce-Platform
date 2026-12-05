@@ -20,6 +20,7 @@
 
 <p>
   <a href="https://karmajeevi.onrender.com/">🌐 Live Website</a> •
+  <a href="#-product-demo-video">🎬 Demo Video (85s)</a> •
   <a href="#-live-website-links">Quick Links</a> •
   <a href="#-how-it-works">How It Works</a> •
   <a href="#-problem--solution">Overview</a> •
@@ -52,6 +53,16 @@ Anyone can access the deployed application directly at **[https://karmajeevi.onr
 | 🪪 **Portable Skill Passport (Sample)** | https://karmajeevi.onrender.com/passport/KS-WB-2026-0101 |
 | 📊 **DIC Analytics & Verification** | https://karmajeevi.onrender.com/dic |
 | ✍️ **Worker & MSME Onboarding** | https://karmajeevi.onrender.com/onboard |
+
+---
+
+## 🎬 Product Demo Video
+
+> ***"See Trust in Motion — 85 Seconds from Skilled Hands to Verified Paychecks Across 2–15 km."***
+
+- ▶️ **Watch Demo Video (GitHub Player):** https://github.com/sayak6114-revolve/Karmajeevi-Hyperlocal-Workforce-Platform/blob/main/docs/karmajeevi-demo.mp4
+- ⬇️ **Direct MP4 Stream / Download:** https://github.com/sayak6114-revolve/Karmajeevi-Hyperlocal-Workforce-Platform/raw/main/docs/karmajeevi-demo.mp4
+- *Walkthrough highlights (`01:25`, HD 720p with upbeat instrumental soundtrack):* **Light/Dark Mode & `EN | বাংলা | हिन्दी` toggles** → **Worker Onboarding & QR Skill Passport** → **MSME Udyam Registration** → **MSME OTP Login, Hyperlocal Map & Bilingual Contract** → **Worker PWA Calendar** → **DIC Kiosk & Analytics**.
 
 ---
 
@@ -133,6 +144,8 @@ Karmajeevi-Hyperlocal-Workforce-Platform/
 ├── vercel.json                      # Vercel Next.js config
 ├── database/
 │   └── schema.sql                   # Production PostgreSQL / Supabase schema (10 tables)
+├── docs/
+│   └── karmajeevi-demo.mp4          # 85-second HD walkthrough video with instrumental audio
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
