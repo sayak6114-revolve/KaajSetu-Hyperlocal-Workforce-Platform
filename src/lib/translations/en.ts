@@ -2,10 +2,10 @@ import type { TranslationDictionary } from "./types";
 
 export const EN_TRANSLATIONS: TranslationDictionary = {
   common: {
-    appName: "KaajSetu",
+    appName: "Karmajeevi",
     appTagline: "Hyperlocal MSME Bridge",
     appBadge: "SFIC 2026",
-    footerLeft: "KaajSetu • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)",
+    footerLeft: "Karmajeevi • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)",
     footerRight:
       "Seva First Innovation Challenge 2026 • OpenStreetMap + Portable Skill Passport + Bilingual Digital Agreements",
     languageLabel: "Language",
@@ -48,7 +48,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   },
   auth: {
     modalTitle: "Mobile OTP Authentication",
-    loginPageTitle: "Sign in to KaajSetu",
+    loginPageTitle: "Sign in to Karmajeevi",
     loginPageSubtitle: "Select your role and verify your 10-digit mobile number with OTP.",
     newUserPrompt: "New worker or MSME employer?",
     getStartedRegister: "Get Started / Register",
@@ -79,7 +79,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   },
   home: {
     badge: "Seva First Innovation Challenge 2026 • Eastern Region (WB, Bihar & Jharkhand)",
-    heroTitle: "KaajSetu: Connecting MSMEs with Verified Local Skilled Workers",
+    heroTitle: "Karmajeevi: Connecting MSMEs with Verified Local Skilled Workers",
     heroSubtitle:
       "Hyperlocal 2–15 km radius job matching, real-time calendar availability, regional-language digital work agreements (English, Bengali, Hindi), and Portable Skill Passports.",
     ctaLogin: "Login / Get started",
@@ -172,7 +172,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     sandboxMode: "Sandbox",
   },
   worker: {
-    portalTitle: "KaajSetu Worker App",
+    portalTitle: "Karmajeevi Worker App",
     portalSubtitle: "Verified local MSME jobs within your daily commute",
     offlineBadge: "Offline-Tolerant PWA • WhatsApp & Kiosk Alerts",
     offlineOn: "Offline Demo ON",
@@ -316,7 +316,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
   },
   passport: {
     switchSampleLabel: "Demo Skill Passports:",
-    badge: "KAAJSETU PORTABLE SKILL PASSPORT",
+    badge: "KARMAJEEVI PORTABLE SKILL PASSPORT",
     verifiedBadge: "ITI / DIC Verified",
     pendingBadge: "Verification Pending",
     yearsExp: "years experience",
@@ -335,7 +335,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     uploadedScanLabel: "Uploaded Credential Scan",
     competencyTagsLabel: "Verified Competency Tags",
     priorExpHeading: "Documented Prior Experience",
-    workLogsHeading: "Verified KaajSetu Work Logs & Endorsements",
+    workLogsHeading: "Verified Karmajeevi Work Logs & Endorsements",
     hashLabel: "Hash:",
   },
   demo: {
@@ -376,7 +376,7 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     invoicesTitle: "No facilitation invoices yet. They generate once a hire is confirmed.",
     notificationsTitle: "No alerts dispatched yet.",
     passportLogsTitle:
-      "No completed KaajSetu contracts logged yet. Completed work agreements will appear here automatically.",
+      "No completed Karmajeevi contracts logged yet. Completed work agreements will appear here automatically.",
     kioskShiftsTitle: "No open shifts available in this cluster right now.",
   },
   verification: {

@@ -8,7 +8,7 @@ import { PwaRegister } from "@/components/PwaRegister";
 import { getServerLanguage, getServerSession } from "@/lib/server-auth";
 
 export const metadata: Metadata = {
-  title: "KaajSetu — Hyperlocal Workforce Platform for MSMEs & Skilled Workers",
+  title: "Karmajeevi — Hyperlocal Workforce Platform for MSMEs & Skilled Workers",
   description:
     "Location-based job matching, skill verification, real-time availability, bilingual digital work agreements, and portable Skill Passports across Eastern India MSME clusters.",
   manifest: "/manifest.json",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "KaajSetu — Hyperlocal Workforce Platform",
+    title: "Karmajeevi — Hyperlocal Workforce Platform",
     description:
       "Connecting MSMEs in Howrah (WB), Bhagalpur (Bihar), and Adityapur (Jharkhand) with verified skilled workers via 2–15 km matching, bilingual work orders, and QR Skill Passports.",
     type: "website",

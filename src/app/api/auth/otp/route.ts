@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
         recipientName: `${role.toUpperCase()} User`,
         language: "en",
         eventType: "otp_login",
-        messageBody: `Your KaajSetu login OTP is ${otpSession.otpCode} (demo shortcut 123456 also accepted).`,
+        messageBody: `Your Karmajeevi login OTP is ${otpSession.otpCode} (demo shortcut 123456 also accepted).`,
         deliveryMode: sentViaSupabase ? "live_api" : "sandbox_simulated",
         status: "sent",
       });

@@ -3,10 +3,10 @@ import type { TranslationDictionary } from "./types";
 
 export const BN_TRANSLATIONS: TranslationDictionary = {
   common: {
-    appName: "কাজসেতু",
+    appName: "কর্মজীবী",
     appTagline: "স্থানীয় এমএসএমই সেতু",
     appBadge: "SFIC ২০২৬",
-    footerLeft: "কাজসেতু • স্থানীয় কর্মসংস্থান প্ল্যাটফর্ম (হাওড়া • ভাগলপুর • আদিত্যপুর)",
+    footerLeft: "কর্মজীবী • স্থানীয় কর্মসংস্থান প্ল্যাটফর্ম (হাওড়া • ভাগলপুর • আদিত্যপুর)",
     footerRight:
       "সেবা ফার্স্ট ইনোভেশন চ্যালেঞ্জ ২০২৬ • ওপেনস্ট্রিটম্যাপ + স্কিল পাসপোর্ট + দ্বিভাষিক ডিজিটাল চুক্তি",
     languageLabel: "ভাষা",
@@ -49,7 +49,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
   },
   auth: {
     modalTitle: "মোবাইল ওটিপি যাচাইকরণ",
-    loginPageTitle: "কাজসেতু-তে লগইন করুন",
+    loginPageTitle: "কর্মজীবী-তে লগইন করুন",
     loginPageSubtitle: "আপনার ভূমিকা নির্বাচন করুন এবং ১০-সংখ্যার মোবাইল নম্বর ওটিপি দিয়ে যাচাই করুন।",
     newUserPrompt: "নতুন কর্মী বা এমএসএমই নিয়োগকর্তা?",
     getStartedRegister: "নতুন নিবন্ধন করুন",
@@ -80,7 +80,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
   },
   home: {
     badge: "সেবা ফার্স্ট ইনোভেশন চ্যালেঞ্জ ২০২৬ • পূর্ব ভারত (পশ্চিমবঙ্গ, বিহার ও ঝাড়খণ্ড)",
-    heroTitle: "কাজসেতু: এমএসএমই কারখানা ও যাচাইকৃত স্থানীয় দক্ষ কর্মীদের সংযোগ",
+    heroTitle: "কর্মজীবী: এমএসএমই কারখানা ও যাচাইকৃত স্থানীয় দক্ষ কর্মীদের সংযোগ",
     heroSubtitle:
       "২–১৫ কিমি ব্যাসার্ধে কাজ ম্যাচিং, রিয়েল-টাইম ক্যালেন্ডার, আঞ্চলিক ভাষায় ডিজিটাল কাজের চুক্তি (ইংরেজি, বাংলা, হিন্দি) এবং পোর্টেবল স্কিল পাসপোর্ট।",
     ctaLogin: "লগইন / শুরু করুন",
@@ -172,7 +172,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
     sandboxMode: "স্যান্ডবক্স",
   },
   worker: {
-    portalTitle: "কাজসেতু কর্মী অ্যাপ",
+    portalTitle: "কর্মজীবী কর্মী অ্যাপ",
     portalSubtitle: "আপনার এলাকার যাচাইকৃত এমএসএমই কারখানায় কাজের সুযোগ",
     offlineBadge: "অফলাইন-সহায়ক অ্যাপ • হোয়াটসঅ্যাপ ও কিয়স্ক সতর্কতা",
     offlineOn: "অফলাইন ডেমো চালু",
@@ -313,7 +313,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
   },
   passport: {
     switchSampleLabel: "ডেমো স্কিল পাসপোর্ট:",
-    badge: "কাজসেতু পোর্টেবল স্কিল পাসপোর্ট",
+    badge: "কর্মজীবী পোর্টেবল স্কিল পাসপোর্ট",
     verifiedBadge: "আইটিআই / ডিআইসি যাচাইকৃত",
     pendingBadge: "যাচাইকরণ অপেক্ষমাণ",
     yearsExp: "বছরের অভিজ্ঞতা",
@@ -332,7 +332,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
     uploadedScanLabel: "আপলোড করা সনদের ছবি",
     competencyTagsLabel: "যাচাইকৃত দক্ষতা সমূহ",
     priorExpHeading: "নথিভুক্ত পূর্ব অভিজ্ঞতা",
-    workLogsHeading: "যাচাইকৃত কাজসেতু কাজের লগ ও প্রশংসাপত্র",
+    workLogsHeading: "যাচাইকৃত কর্মজীবী কাজের লগ ও প্রশংসাপত্র",
     hashLabel: "হ্যাশ:",
   },
   demo: {
@@ -372,7 +372,7 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
     invoicesTitle: "এখনও কোনো বিল নেই। নিয়োগ নিশ্চিত হলে বিল তৈরি হবে।",
     notificationsTitle: "এখনও কোনো বার্তা পাঠানো হয়নি।",
     passportLogsTitle:
-      "এখনও কোনো সম্পূর্ণ কাজসেতু চুক্তি নথিভুক্ত হয়নি। কাজ সম্পন্ন হলে স্বয়ংক্রিয়ভাবে এখানে যুক্ত হবে।",
+      "এখনও কোনো সম্পূর্ণ কর্মজীবী চুক্তি নথিভুক্ত হয়নি। কাজ সম্পন্ন হলে স্বয়ংক্রিয়ভাবে এখানে যুক্ত হবে।",
     kioskShiftsTitle: "এই ক্লাস্টারে এখন কোনো খোলা শিফট নেই।",
   },
   verification: {

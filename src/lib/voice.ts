@@ -42,16 +42,16 @@ export function buildDialectJobVoiceScript(params: {
 }): string {
   const { lang, dialect, title, msmeName, dailyWageInr, durationDays, distanceKm } = params;
   if (lang === "bn") {
-    return `নমস্কার! কাজসেতু বার্তা। ${msmeName}-এ ${title} কাজের সুযোগ আছে। দূরত্ব ${distanceKm} কিলোমিটার। ${durationDays} দিনের কাজ, দৈনিক মজুরি ${dailyWageInr} টাকা। গ্রহণ করতে কমলা বোতাম চাপুন।`;
+    return `নমস্কার! কর্মজীবী বার্তা। ${msmeName}-এ ${title} কাজের সুযোগ আছে। দূরত্ব ${distanceKm} কিলোমিটার। ${durationDays} দিনের কাজ, দৈনিক মজুরি ${dailyWageInr} টাকা। গ্রহণ করতে কমলা বোতাম চাপুন।`;
   }
   if (lang === "hi") {
     if (dialect === "maithili_bhojpuri") {
       return `प्रणाम! रउआ/अहाँ खातिर ${msmeName} में ${title} के काम बा। दूरी ${distanceKm} किलोमीटर बा। ${durationDays} दिन के काम आ रोज ${dailyWageInr} रुपया मजदूरी मिलत। स्वीकार करे खातिर केसरिया बटन दबाईं।`;
     }
     if (dialect === "nagpuri_santali") {
-      return `जोहार! काजसेतु सूचना: ${msmeName} में ${title} कर काम आहि। दूरी ${distanceKm} किलोमीटर। ${durationDays} दिन कर काम, रोज ${dailyWageInr} रुपया मजदूरी। मंजूर करे ले बटन दबावा।`;
+      return `जोहार! कर्मजीवी सूचना: ${msmeName} में ${title} कर काम आहि। दूरी ${distanceKm} किलोमीटर। ${durationDays} दिन कर काम, रोज ${dailyWageInr} रुपया मजदूरी। मंजूर करे ले बटन दबावा।`;
     }
-    return `नमस्ते! काजसेतु सूचना: ${msmeName} में ${title} का काम उपलब्ध है। दूरी ${distanceKm} किलोमीटर। अवधि ${durationDays} दिन, दैनिक मजदूरी ${dailyWageInr} रुपये। स्वीकार करने के लिए केसरिया बटन दबाएं।`;
+    return `नमस्ते! कर्मजीवी सूचना: ${msmeName} में ${title} का काम उपलब्ध है। दूरी ${distanceKm} किलोमीटर। अवधि ${durationDays} दिन, दैनिक मजदूरी ${dailyWageInr} रुपये। स्वीकार करने के लिए केसरिया बटन दबाएं।`;
   }
-  return `Hello! KaajSetu local job alert: ${title} at ${msmeName}, ${distanceKm} kilometers away. ${durationDays} days at ${dailyWageInr} rupees per day. Tap accept to confirm.`;
+  return `Hello! Karmajeevi local job alert: ${title} at ${msmeName}, ${distanceKm} kilometers away. ${durationDays} days at ${dailyWageInr} rupees per day. Tap accept to confirm.`;
 }

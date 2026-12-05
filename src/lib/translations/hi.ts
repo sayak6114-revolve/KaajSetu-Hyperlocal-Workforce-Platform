@@ -3,10 +3,10 @@ import type { TranslationDictionary } from "./types";
 
 export const HI_TRANSLATIONS: TranslationDictionary = {
   common: {
-    appName: "काजसेतु",
+    appName: "कर्मजीवी",
     appTagline: "स्थानीय एमएसएमई सेतु",
     appBadge: "SFIC 2026",
-    footerLeft: "काजसेतु • स्थानीय कार्यबल मंच (हावड़ा • भागलपुर • आदित्यपुर)",
+    footerLeft: "कर्मजीवी • स्थानीय कार्यबल मंच (हावड़ा • भागलपुर • आदित्यपुर)",
     footerRight:
       "सेवा फर्स्ट इनोवेशन चैलेंज 2026 • ओपनस्ट्रीटमैप + स्किल पासपोर्ट + द्विभाषी डिजिटल अनुबंध",
     languageLabel: "भाषा",
@@ -49,7 +49,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
   },
   auth: {
     modalTitle: "मोबाइल ओटीपी सत्यापन",
-    loginPageTitle: "काजसेतु में लॉगिन करें",
+    loginPageTitle: "कर्मजीवी में लॉगिन करें",
     loginPageSubtitle: "अपनी भूमिका चुनें और 10 अंकों के मोबाइल नंबर को ओटीपी से सत्यापित करें।",
     newUserPrompt: "नए कामगार या एमएसएमई नियोक्ता हैं?",
     getStartedRegister: "शुरू करें / पंजीकरण करें",
@@ -80,7 +80,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
   },
   home: {
     badge: "सेवा फर्स्ट इनोवेशन चैलेंज 2026 • पूर्वी क्षेत्र (प. बंगाल, बिहार और झारखंड)",
-    heroTitle: "काजसेतु: एमएसएमई और सत्यापित स्थानीय कुशल कामगारों का सेतु",
+    heroTitle: "कर्मजीवी: एमएसएमई और सत्यापित स्थानीय कुशल कामगारों का सेतु",
     heroSubtitle:
       "2–15 किमी दायरे में स्थानीय काम मिलान, रीयल-टाइम कैलेंडर उपलब्धता, क्षेत्रीय भाषा में डिजिटल कार्य अनुबंध (अंग्रेजी, बांग्ला, हिन्दी) और पोर्टेबल स्किल पासपोर्ट।",
     ctaLogin: "लॉगिन / शुरू करें",
@@ -172,7 +172,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
     sandboxMode: "सैंडबॉक्स",
   },
   worker: {
-    portalTitle: "काजसेतु कामगार ऐप",
+    portalTitle: "कर्मजीवी कामगार ऐप",
     portalSubtitle: "आपके नजदीकी सत्यापित एमएसएमई कारखानों में स्थानीय काम",
     offlineBadge: "ऑफलाइन-सक्षम ऐप • व्हाट्सऐप और कियोस्क अलर्ट",
     offlineOn: "ऑफलाइन डेमो चालू",
@@ -314,7 +314,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
   },
   passport: {
     switchSampleLabel: "डेमो स्किल पासपोर्ट:",
-    badge: "काजसेतु पोर्टेबल स्किल पासपोर्ट",
+    badge: "कर्मजीवी पोर्टेबल स्किल पासपोर्ट",
     verifiedBadge: "आईटीआई / डीआईसी सत्यापित",
     pendingBadge: "सत्यापन लंबित",
     yearsExp: "वर्षों का अनुभव",
@@ -333,7 +333,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
     uploadedScanLabel: "अपलोड किया गया प्रमाणपत्र स्कैन",
     competencyTagsLabel: "सत्यापित दक्षता टैग",
     priorExpHeading: "दस्तावेजी पूर्व अनुभव",
-    workLogsHeading: "सत्यापित काजसेतु कार्य लॉग और अनुमोदन",
+    workLogsHeading: "सत्यापित कर्मजीवी कार्य लॉग और अनुमोदन",
     hashLabel: "हैश:",
   },
   demo: {
@@ -374,7 +374,7 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
     invoicesTitle: "अभी कोई सुविधा चालान नहीं है। नियुक्ति पक्की होने पर चालान बनते हैं।",
     notificationsTitle: "अभी तक कोई अलर्ट नहीं भेजा गया है।",
     passportLogsTitle:
-      "अभी कोई पूर्ण काजसेतु अनुबंध दर्ज नहीं है। काम पूरा होने पर अनुबंध अपने आप यहां जुड़ेंगे।",
+      "अभी कोई पूर्ण कर्मजीवी अनुबंध दर्ज नहीं है। काम पूरा होने पर अनुबंध अपने आप यहां जुड़ेंगे।",
     kioskShiftsTitle: "इस क्लस्टर में अभी कोई खुली शिफ्ट उपलब्ध नहीं है।",
   },
   verification: {

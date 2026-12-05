@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
     const phone = String(body.recipientPhone || "+91-98361-10101");
     const name = String(body.recipientName || "Worker");
     const language = (body.language || "bn") as LanguageCode;
-    const messageBody = String(body.messageBody || "KaajSetu Hyperlocal Job Alert");
+    const messageBody = String(body.messageBody || "Karmajeevi Hyperlocal Job Alert");
     const channel = (body.channel || "whatsapp") as "whatsapp" | "sms" | "kiosk";
 
     const dispatched = await dispatchWhatsAppOrSmsAlert({
