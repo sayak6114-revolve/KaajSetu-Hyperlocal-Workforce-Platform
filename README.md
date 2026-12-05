@@ -19,6 +19,8 @@
 # Karmajeevi (কর্মজীবী / कर्मजीवी)
 
 <p>
+  <a href="https://karmajeevi.onrender.com/">🌐 Live Website</a> •
+  <a href="#-live-website-links">Quick Links</a> •
   <a href="#-problem--solution">Overview</a> •
   <a href="#-clusters--language-policy">Clusters &amp; i18n</a> •
   <a href="#-platform-modules">Modules</a> •
@@ -34,6 +36,21 @@
 
 > [!NOTE]
 > **Karmajeevi** (formerly *KaajSetu*) connects MSMEs in **West Bengal, Bihar, and Jharkhand** with verified local tradespeople through **2–15 km hyperlocal matching**, **real-time availability calendars**, **state-specific bilingual digital work agreements**, **assisted DIC/ITI kiosks**, and tamper-evident **QR Portable Skill Passports**.
+
+## 🌐 Live Website Links
+
+Anyone can access the deployed application directly at **[https://karmajeevi.onrender.com/](https://karmajeevi.onrender.com/)**:
+
+| Portal | Live URL |
+| :--- | :--- |
+| 🏠 **Main Platform (Overview)** | https://karmajeevi.onrender.com/ |
+| 🔐 **OTP Login & Role Demo** | https://karmajeevi.onrender.com/login &bull; https://karmajeevi.onrender.com/demo |
+| 🏭 **MSME Employer Portal** | https://karmajeevi.onrender.com/msme |
+| 📱 **Worker Mobile PWA** | https://karmajeevi.onrender.com/worker |
+| 🖥️ **DIC / ITI Assisted Kiosk** | https://karmajeevi.onrender.com/kiosk |
+| 🪪 **Portable Skill Passport (Sample)** | https://karmajeevi.onrender.com/passport/KS-WB-2026-0101 |
+| 📊 **DIC Analytics & Verification** | https://karmajeevi.onrender.com/dic |
+| ✍️ **Worker & MSME Onboarding** | https://karmajeevi.onrender.com/onboard |
 
 ---
 
