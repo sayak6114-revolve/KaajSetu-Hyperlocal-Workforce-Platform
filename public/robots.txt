@@ -7,4 +7,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://kaajsetu-platform.onrender.com/sitemap.xml
+Sitemap: https://karmajeevi.onrender.com/sitemap.xml
