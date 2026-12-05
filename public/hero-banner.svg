@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#431407"/>
+      <stop offset="52%" stop-color="#7C2D12"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <radialGradient id="glowRight" cx="0.78" cy="0.48" r="0.38">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7C2D12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curveArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="curveLine" x1="560" y1="220" x2="1120" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="55%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FB923C"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect width="1200" height="310" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="310" rx="22" fill="url(#bgGrad)"/>
+    <rect width="1200" height="310" rx="22" fill="url(#glowRight)"/>
+
+    <!-- Subtle blueprint grid -->
+    <g stroke="#FED7AA" stroke-opacity="0.08" stroke-width="1">
+      <line x1="600" y1="0" x2="600" y2="310"/>
+      <line x1="720" y1="0" x2="720" y2="310"/>
+      <line x1="840" y1="0" x2="840" y2="310"/>
+      <line x1="960" y1="0" x2="960" y2="310"/>
+      <line x1="1080" y1="0" x2="1080" y2="310"/>
+      <line x1="540" y1="75" x2="1200" y2="75"/>
+      <line x1="540" y1="150" x2="1200" y2="150"/>
+      <line x1="540" y1="225" x2="1200" y2="225"/>
+    </g>
+
+    <!-- Right side cluster radar & match curve -->
+    <circle cx="905" cy="145" r="108" stroke="#FDBA74" stroke-opacity="0.16" stroke-dasharray="4 5" stroke-width="1.5"/>
+    <circle cx="905" cy="145" r="64" stroke="#FBBF24" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1.5"/>
+
+    <!-- Threshold line -->
+    <line x1="560" y1="92" x2="1145" y2="92" stroke="#FBBF24" stroke-opacity="0.55" stroke-dasharray="6 5" stroke-width="1.5"/>
+    <text x="885" y="83" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">2-15 KM VERIFIED MATCH THRESHOLD (SCORE 90%+)</text>
+    <text x="1038" y="170" fill="#FED7AA" fill-opacity="0.65" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.7">AVAILABILITY SYNC</text>
+
+    <!-- Smooth curve area & stroke -->
+    <path d="M565 252 C655 245, 720 182, 790 128 C850 82, 910 80, 975 112 C1040 144, 1085 162, 1135 166 L1135 262 L565 262 Z" fill="url(#curveArea)"/>
+    <path d="M565 252 C655 245, 720 182, 790 128 C850 82, 910 80, 975 112 C1040 144, 1085 162, 1135 166" stroke="url(#curveLine)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Highlight data nodes -->
+    <circle cx="672" cy="214" r="4.5" fill="#FFFBEB"/>
+    <circle cx="758" cy="152" r="5" fill="#FFFBEB"/>
+    <circle cx="888" cy="92" r="11" fill="#F59E0B" fill-opacity="0.3"/>
+    <circle cx="888" cy="92" r="6" fill="#FBBF24" stroke="#FFFBEB" stroke-width="2.5"/>
+    <circle cx="1015" cy="130" r="4.5" fill="#FFFBEB"/>
+
+    <!-- Top-left cluster pill -->
+    <rect x="44" y="28" width="286" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.1" stroke="#FDBA74" stroke-opacity="0.35"/>
+    <circle cx="62" cy="42" r="4.5" fill="#34D399"/>
+    <text x="74" y="46" fill="#FFEDD5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">EASTERN REGION • WB, BIHAR &amp; JHARKHAND</text>
+
+    <!-- App icon tile -->
+    <rect x="44" y="76" width="54" height="54" rx="14" fill="#FFF7ED" fill-opacity="0.14" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M55 108C55 98.0589 63.0589 90 73 90C82.9411 90 91 98.0589 91 108" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+    <path d="M53 113H93" stroke="#FFFBF5" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="63" cy="103" r="3" fill="#FFFBF5"/>
+    <circle cx="83" cy="103" r="3" fill="#FFFBF5"/>
+
+    <!-- Eyebrow & Title -->
+    <text x="114" y="92" fill="#FDE68A" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.1">PYTHON + TS MATCHER • QR SKILL PASSPORT</text>
+    <text x="114" y="125" fill="#FFFFFF" font-family="Segoe UI, Noto Sans Bengali, Noto Sans Devanagari, Arial, sans-serif" font-size="27" font-weight="800">Karmajeevi (কর্মজীবী / कर्मजीवी)</text>
+
+    <text x="44" y="168" fill="#FFFBEB" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800">Hyperlocal MSME Workforce Platform</text>
+    <text x="44" y="198" fill="#FED7AA" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" font-weight="500">2–15 km radius matching, live calendars, bilingual agreements &amp; DIC kiosks</text>
+
+    <!-- Bottom-left feature pills -->
+    <g font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">
+      <rect x="44" y="232" width="124" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FDBA74" stroke-opacity="0.28"/>
+      <text x="58" y="252" fill="#FFF7ED">3 CLUSTERS</text>
+
+      <rect x="178" y="232" width="134" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FDBA74" stroke-opacity="0.28"/>
+      <text x="193" y="252" fill="#FFF7ED">2-15 KM RADIUS</text>
+
+      <rect x="322" y="232" width="110" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.1" stroke="#FDBA74" stroke-opacity="0.28"/>
+      <text x="339" y="252" fill="#FFF7ED">BN | HI | EN</text>
+
+      <rect x="442" y="232" width="138" height="32" rx="8" fill="#EA580C" fill-opacity="0.45" stroke="#FBBF24" stroke-opacity="0.55"/>
+      <text x="457" y="252" fill="#FEF3C7">QR PASSPORT</text>
+    </g>
+  </g>
+</svg>

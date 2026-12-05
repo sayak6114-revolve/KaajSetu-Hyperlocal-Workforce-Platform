@@ -1,16 +1,22 @@
 <div align="center">
 
-<img src="./public/icon.svg" alt="Karmajeevi Logo" width="88" height="88" />
+<img src="./public/hero-banner.svg" alt="Karmajeevi — Hyperlocal MSME Workforce Platform" width="100%" />
 
-# Karmajeevi
+<br/><br/>
 
-**Hyperlocal Workforce Platform for MSMEs & Verified Skilled Workers across Eastern India**
+[![Live App](https://img.shields.io/badge/▲_LIVE_APP-KARMAJEEVI.ONRENDER.COM-1C1917?style=for-the-badge)](https://karmajeevi.onrender.com/)
+[![API Status](https://img.shields.io/badge/API_STATUS-LIVE_ON_RENDER-34D399?style=for-the-badge)](https://karmajeevi.onrender.com/api/health)
 
-[![Live App](https://img.shields.io/badge/Live_Demo-karmajeevi.onrender.com-EA580C?style=for-the-badge&logo=render&logoColor=white)](https://karmajeevi.onrender.com/)
-[![Next.js](https://img.shields.io/badge/Next.js-15-1C1917?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-C2410C?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Python](https://img.shields.io/badge/Matcher-Python_3_%2B_TS-9A3412?style=for-the-badge&logo=python&logoColor=white)](./matching-engine/matcher.py)
-[![PWA](https://img.shields.io/badge/Worker_App-Offline_PWA-F59E0B?style=for-the-badge&logo=pwa&logoColor=1C1917)](./public/manifest.json)
+[![Theme](https://img.shields.io/badge/THEME-EMPLOYMENT,_LIVELIHOOD_&_MSMES-9A3412?style=for-the-badge)](#)
+[![Match Radius](https://img.shields.io/badge/MATCH_RADIUS-2–15_KM_HYPERLOCAL-EA580C?style=for-the-badge)](#-matching-engine)
+
+[![Matching Engine](https://img.shields.io/badge/MATCHING-PYTHON_3_%2B_TS_PARITY-15803D?style=for-the-badge)](#-matching-engine)
+[![Database](https://img.shields.io/badge/STORAGE-SQLITE_/_POSTGRESQL_READY-16A34A?style=for-the-badge)](#-database--cloud-integrations)
+[![Languages](https://img.shields.io/badge/LANGUAGES-BN_|_HI_|_EN-C2410C?style=for-the-badge)](#-clusters--language-policy)
+
+[![Stack](https://img.shields.io/badge/STACK-NEXT.JS_15_•_REACT_19_•_PWA-D97706?style=for-the-badge)](#)
+
+# Karmajeevi (কর্মজীবী / कर्मजीवी)
 
 <p>
   <a href="#-problem--solution">Overview</a> •
@@ -98,6 +104,7 @@ Karmajeevi-Hyperlocal-Workforce-Platform/
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
+│   ├── hero-banner.svg              # Custom Karmajeevi banner graphic
 │   ├── icon.svg                     # Karmajeevi saffron SVG logo
 │   ├── llms.txt                     # Plain-text AI/crawler summary
 │   ├── manifest.json                # Web App Manifest for installable Worker PWA

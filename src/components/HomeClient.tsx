@@ -28,19 +28,92 @@ export function HomeClient({
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#9A3412] via-[#C2410C] to-[#EA580C] p-6 text-white shadow-lg sm:p-10">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#431407] via-[#7C2D12] to-[#C2410C] p-6 text-white shadow-xl sm:p-10">
+        {/* Decorative hyperlocal cluster radar & match curve SVG */}
+        <svg
+          viewBox="0 0 800 320"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 h-full w-full opacity-25 lg:w-3/4"
+          preserveAspectRatio="xMaxYMid slice"
+        >
+          <defs>
+            <linearGradient id="heroCurve" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FDBA74" />
+              <stop offset="55%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#FB923C" />
+            </linearGradient>
+          </defs>
+          <g stroke="#FED7AA" strokeOpacity="0.18" strokeWidth="1">
+            <line x1="200" y1="0" x2="200" y2="320" />
+            <line x1="360" y1="0" x2="360" y2="320" />
+            <line x1="520" y1="0" x2="520" y2="320" />
+            <line x1="680" y1="0" x2="680" y2="320" />
+            <line x1="120" y1="80" x2="800" y2="80" />
+            <line x1="120" y1="160" x2="800" y2="160" />
+            <line x1="120" y1="240" x2="800" y2="240" />
+          </g>
+          <circle cx="520" cy="145" r="115" stroke="#FDBA74" strokeOpacity="0.28" strokeDasharray="5 5" fill="none" />
+          <circle cx="520" cy="145" r="68" stroke="#FBBF24" strokeOpacity="0.35" strokeDasharray="3 4" fill="none" />
+          <line x1="180" y1="92" x2="780" y2="92" stroke="#FBBF24" strokeOpacity="0.45" strokeDasharray="6 5" />
+          <path
+            d="M160 270 C260 262, 340 190, 415 130 C475 84, 540 82, 605 118 C675 156, 725 170, 780 175"
+            stroke="url(#heroCurve)"
+            strokeWidth="4"
+            fill="none"
+          />
+          <circle cx="505" cy="92" r="7" fill="#FBBF24" />
+        </svg>
+
+        <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-amber-100 ring-1 ring-white/25">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
               {t("home.badge")}
             </div>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {t("home.heroTitle")}
-            </h1>
+
+            <div className="flex items-center gap-3.5">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-amber-200/40">
+                <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" aria-hidden="true">
+                  <path
+                    d="M5 20C5 13.9249 9.92487 9 16 9C22.0751 9 27 13.9249 27 20"
+                    stroke="#FBBF24"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <path d="M4 23H28" stroke="#FFFBF5" strokeWidth="2.5" strokeLinecap="round" />
+                  <circle cx="10" cy="17" r="2" fill="#FFFBF5" />
+                  <circle cx="22" cy="17" r="2" fill="#FFFBF5" />
+                </svg>
+              </span>
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
+                  Karmajeevi &bull; কর্মজীবী &bull; कर्मजीवी
+                </p>
+                <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+                  {t("home.heroTitle")}
+                </h1>
+              </div>
+            </div>
+
             <p className="max-w-2xl text-sm leading-relaxed text-orange-50 sm:text-base">
               {t("home.heroSubtitle")}
             </p>
+
+            <div className="flex flex-wrap gap-2 text-[11px] font-bold tracking-wide text-amber-100">
+              <span className="rounded-lg bg-white/10 px-3 py-1.5 ring-1 ring-white/20">
+                3 INDUSTRIAL CLUSTERS
+              </span>
+              <span className="rounded-lg bg-white/10 px-3 py-1.5 ring-1 ring-white/20">
+                2–15 KM RADIUS
+              </span>
+              <span className="rounded-lg bg-white/10 px-3 py-1.5 ring-1 ring-white/20">
+                BN | HI | EN
+              </span>
+              <span className="rounded-lg bg-amber-400/20 px-3 py-1.5 text-amber-200 ring-1 ring-amber-300/40">
+                QR SKILL PASSPORT
+              </span>
+            </div>
+
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 href="/login"
