@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useLanguage } from "@/components/LanguageProvider";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getNavItemsForRole, NavIconKey } from "@/lib/navigation";
 import { OtpAuthModal } from "./OtpAuthModal";
 
@@ -41,6 +43,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const { session, setSession } = useAuth();
+  const { t } = useLanguage();
 
   const navItems = getNavItemsForRole(session);
 
@@ -61,10 +64,20 @@ export function Navbar() {
   return (
     <>
       <header className="no-print sticky top-0 z-40 border-b border-orange-200 bg-[#FFFDF9]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+        {/* Top bar with visible Language Toggle on every page before page headings */}
+        <div className="border-b border-orange-100 bg-orange-50/50">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
+            <span className="text-[11px] font-medium text-stone-600">
+              {t("common.appName")} &bull; {t("common.appTagline")}
+            </span>
+            <LanguageSwitcher />
+          </div>
+        </div>
+
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-amber-600 text-white shadow-sm">
-              <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
+              <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
                 <path
                   d="M5 20C5 13.9249 9.92487 9 16 9C22.0751 9 27 13.9249 27 20"
                   stroke="#FDE68A"
@@ -78,13 +91,15 @@ export function Navbar() {
             </span>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-lg font-bold tracking-tight text-stone-900">KaajSetu</span>
+                <span className="text-lg font-bold tracking-tight text-stone-900">
+                  {t("common.appName")}
+                </span>
                 <span className="hidden rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200 xl:inline-block">
-                  SFIC 2026
+                  {t("common.appBadge")}
                 </span>
               </div>
               <p className="hidden text-[11px] text-stone-500 xl:block">
-                Hyperlocal MSME Bridge
+                {t("common.appTagline")}
               </p>
             </div>
           </Link>
@@ -97,14 +112,14 @@ export function Navbar() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
+                  className={`flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 ${
                     active
                       ? "bg-orange-600 text-white shadow-sm"
                       : "text-stone-700 hover:bg-orange-50 hover:text-orange-800"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
-                  {item.fallbackLabel}
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {t(item.labelKey)}
                 </Link>
               );
             })}
@@ -114,17 +129,17 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setAuthOpen(true)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3.5 py-2 text-xs font-bold text-orange-900 hover:bg-orange-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-orange-300 bg-orange-50 px-3.5 py-2 text-xs font-bold text-orange-900 hover:bg-orange-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
             >
-              <KeyRound className="h-3.5 w-3.5 text-orange-700" />
-              {session ? session.displayName.split(" ")[0] : "OTP Login"}
+              <KeyRound className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+              {session ? session.displayName.split(" ")[0] : t("nav.otpLogin")}
             </button>
 
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
               className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-orange-200 p-2 text-stone-700 lg:hidden"
-              aria-label="Toggle navigation"
+              aria-label={t("nav.toggleNavigation")}
               aria-expanded={open}
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -152,8 +167,8 @@ export function Navbar() {
                         : "bg-orange-50/70 text-stone-700 hover:bg-orange-100"
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
-                    {item.fallbackLabel}
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {t(item.labelKey)}
                   </Link>
                 );
               })}

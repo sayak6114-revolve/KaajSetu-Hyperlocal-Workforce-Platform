@@ -1,9 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Award, Building2, CheckCircle2, FileUp, Plus, Trash2, UserPlus } from "lucide-react";
-import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
+import {
+  getDefaultRegionalLanguage,
+  LANGUAGE_LABELS,
+  SUPPORTED_LANGUAGES,
+} from "@/lib/i18n";
 import {
   Cluster,
   ExperienceTier,
@@ -14,6 +19,7 @@ import {
 } from "@/lib/types";
 
 export default function OnboardingPage() {
+  const { lang, t } = useLanguage();
   const [clusters, setClusters] = useState<Cluster[]>([]);
   const [tab, setTab] = useState<"worker" | "msme">("worker");
 
@@ -21,7 +27,7 @@ export default function OnboardingPage() {
   const [wName, setWName] = useState("");
   const [wPhone, setWPhone] = useState("");
   const [wCluster, setWCluster] = useState("howrah-eng");
-  const [wLang, setWLang] = useState<LanguageCode>("bn");
+  const [wLang, setWLang] = useState<LanguageCode>(lang);
   const [wTrade, setWTrade] = useState("");
   const [wSkills, setWSkills] = useState("");
   const [wYears, setWYears] = useState("");
@@ -53,15 +59,9 @@ export default function OnboardingPage() {
       .then((d) => setClusters(d.clusters || []));
   }, []);
 
-  const allowedWorkerLangs = useMemo(
-    () => getAllowedLanguagesForCluster(wCluster),
-    [wCluster]
-  );
-
   function handleWorkerClusterChange(nextClusterId: string) {
     setWCluster(nextClusterId);
-    const allowed = getAllowedLanguagesForCluster(nextClusterId);
-    setWLang((prev) => (allowed.includes(prev) ? prev : allowed[0]));
+    setWLang((prev) => prev || getDefaultRegionalLanguage(nextClusterId));
   }
 
   function handleDocUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -79,7 +79,6 @@ export default function OnboardingPage() {
   async function submitWorker(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const safeLang = allowedWorkerLangs.includes(wLang) ? wLang : allowedWorkerLangs[0];
     const res = await fetch("/api/workers", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -87,7 +86,7 @@ export default function OnboardingPage() {
         name: wName,
         phone: wPhone,
         clusterId: wCluster,
-        preferredLanguage: safeLang,
+        preferredLanguage: wLang,
         primaryTrade: wTrade,
         skills: wSkills,
         experienceYears: Number(wYears || 0),
@@ -104,7 +103,7 @@ export default function OnboardingPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not onboard worker");
+      setError(data.error || "Failed");
       return;
     }
     setCreatedWorker(data.worker);
@@ -140,7 +139,7 @@ export default function OnboardingPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error || "Could not register MSME");
+      setError(data.error || "Failed");
       return;
     }
     setCreatedMsme(data.msme);
@@ -155,14 +154,8 @@ export default function OnboardingPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6">
       <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6">
-        <h1 className="text-2xl font-bold text-stone-900">
-          Assisted &amp; Self-Serve Onboarding Desk
-        </h1>
-        <p className="mt-1 text-sm text-stone-600">
-          Register skilled tradespeople with ID checks, document scans &amp; prior work experience
-          (Bengali/English for WB; Hindi/English for Bihar &amp; Jharkhand), or register Udyam
-          MSMEs.
-        </p>
+        <h1 className="text-2xl font-bold text-stone-900">{t("onboard.title")}</h1>
+        <p className="mt-1 text-sm text-stone-600">{t("onboard.subtitle")}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           <button
@@ -171,14 +164,14 @@ export default function OnboardingPage() {
               setTab("worker");
               setError(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
               tab === "worker"
                 ? "bg-orange-600 text-white"
                 : "bg-orange-50 text-stone-700 ring-1 ring-orange-200 hover:bg-orange-100"
             }`}
           >
-            <UserPlus className="h-4 w-4" />
-            Worker Registration &amp; Skill Passport
+            <UserPlus className="h-4 w-4" aria-hidden="true" />
+            {t("onboard.workerTab")}
           </button>
           <button
             type="button"
@@ -186,20 +179,23 @@ export default function OnboardingPage() {
               setTab("msme");
               setError(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold ${
               tab === "msme"
                 ? "bg-orange-600 text-white"
                 : "bg-orange-50 text-stone-700 ring-1 ring-orange-200 hover:bg-orange-100"
             }`}
           >
-            <Building2 className="h-4 w-4" />
-            MSME Udyam Registration
+            <Building2 className="h-4 w-4" aria-hidden="true" />
+            {t("onboard.msmeTab")}
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+        >
           {error}
         </div>
       )}
@@ -210,33 +206,42 @@ export default function OnboardingPage() {
           className="grid gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 sm:grid-cols-2"
         >
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Full Name</label>
+            <label htmlFor="onb-name" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.fullNameLabel")}
+            </label>
             <input
+              id="onb-name"
               type="text"
               required
-              placeholder="e.g., Suman Halder"
+              placeholder="Suman Halder"
               value={wName}
               onChange={(e) => setWName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Mobile Number</label>
+            <label htmlFor="onb-phone" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.phoneLabel")}
+            </label>
             <input
+              id="onb-phone"
               type="text"
               required
-              placeholder="e.g., +91-98300-00000"
+              placeholder="+91-98300-00000"
               value={wPhone}
               onChange={(e) => setWPhone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Industrial Cluster</label>
+            <label htmlFor="onb-cluster" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.clusterLabel")}
+            </label>
             <select
+              id="onb-cluster"
               value={wCluster}
               onChange={(e) => handleWorkerClusterChange(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               {clusters.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -246,76 +251,88 @@ export default function OnboardingPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              Preferred Regional Language
+            <label htmlFor="onb-lang" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.languageLabel")}
             </label>
             <select
-              value={allowedWorkerLangs.includes(wLang) ? wLang : allowedWorkerLangs[0]}
+              id="onb-lang"
+              value={wLang}
               onChange={(e) => setWLang(e.target.value as LanguageCode)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
-              {allowedWorkerLangs.map((code) => (
+              {SUPPORTED_LANGUAGES.map((code) => (
                 <option key={code} value={code}>
-                  {REGIONAL_PACKS[code].label} ({REGIONAL_PACKS[code].nativeLabel})
+                  {LANGUAGE_LABELS[code].nativeLabel} ({LANGUAGE_LABELS[code].label})
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Primary Trade</label>
+            <label htmlFor="onb-trade" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.primaryTradeLabel")}
+            </label>
             <input
+              id="onb-trade"
               type="text"
               required
-              placeholder="e.g., Machine Operator"
+              placeholder="Machine Operator"
               value={wTrade}
               onChange={(e) => setWTrade(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              Locality / Commute Hub
+            <label htmlFor="onb-locality" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.localityLabel")}
             </label>
             <input
+              id="onb-locality"
               type="text"
               required
-              placeholder="e.g., Baltikuri, Howrah"
+              placeholder="Baltikuri, Howrah"
               value={wLocality}
               onChange={(e) => setWLocality(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-stone-700">
-              Documented Skills (comma-separated)
+            <label htmlFor="onb-skills" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.skillsLabel")}
             </label>
             <input
+              id="onb-skills"
               type="text"
-              placeholder="e.g., Lathe Machine, Drilling & Boring, Vernier Caliper"
+              placeholder="Lathe Machine, Drilling & Boring, Vernier Caliper"
               value={wSkills}
               onChange={(e) => setWSkills(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Experience Yrs</label>
+              <label htmlFor="onb-years" className="block text-xs font-semibold text-stone-700">
+                {t("onboard.experienceYearsLabel")}
+              </label>
               <input
+                id="onb-years"
                 type="number"
                 min={0}
-                placeholder="e.g., 4"
+                placeholder="4"
                 value={wYears}
                 onChange={(e) => setWYears(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Tier</label>
+              <label htmlFor="onb-tier" className="block text-xs font-semibold text-stone-700">
+                {t("onboard.tierLabel")}
+              </label>
               <select
+                id="onb-tier"
                 value={wTier}
                 onChange={(e) => setWTier(e.target.value as ExperienceTier)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2 py-2 text-sm"
               >
                 <option value="Helper">Helper</option>
                 <option value="Skilled">Skilled</option>
@@ -324,41 +341,45 @@ export default function OnboardingPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Daily ₹</label>
+              <label htmlFor="onb-rate" className="block text-xs font-semibold text-stone-700">
+                {t("onboard.dailyRateLabel")}
+              </label>
               <input
+                id="onb-rate"
                 type="number"
                 min={300}
-                placeholder="e.g., 680"
+                placeholder="680"
                 value={wRate}
                 onChange={(e) => setWRate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              ITI / NSDC Certificate ID
+            <label htmlFor="onb-iti" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.itiCertLabel")}
             </label>
             <input
+              id="onb-iti"
               type="text"
-              placeholder="e.g., ITI-WB-HWH-2023-0001"
+              placeholder="ITI-WB-HWH-2023-0001"
               value={wIti}
               onChange={(e) => setWIti(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
-          {/* ID Check & Document Scan Upload */}
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              ID Proof Type &amp; Last 4 Digits
+            <label htmlFor="onb-id4" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.idProofLabel")}
             </label>
             <div className="mt-1 grid grid-cols-2 gap-2">
               <select
+                aria-label={t("onboard.idProofLabel")}
                 value={wIdType}
                 onChange={(e) => setWIdType(e.target.value)}
-                className="rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="min-h-[44px] rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               >
                 <option value="Aadhaar">Aadhaar</option>
                 <option value="e-Shram Card">e-Shram Card</option>
@@ -366,23 +387,24 @@ export default function OnboardingPage() {
                 <option value="PAN">PAN</option>
               </select>
               <input
+                id="onb-id4"
                 type="text"
                 maxLength={4}
-                placeholder="e.g., 4821"
+                placeholder="4821"
                 value={wIdLast4}
                 onChange={(e) => setWIdLast4(e.target.value)}
-                className="rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
+                className="min-h-[44px] rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              Upload ID / ITI Certificate Photo (Optional)
-            </label>
-            <label className="mt-1 flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-orange-300 bg-orange-50/40 px-3 py-2 text-xs font-semibold text-orange-900 hover:bg-orange-50">
-              <FileUp className="h-4 w-4 text-orange-700" />
-              {wDocPreview ? "Document Image Attached ✓" : "Choose Image Scan (PNG/JPG)"}
+            <span className="block text-xs font-semibold text-stone-700">
+              {t("onboard.uploadDocLabel")} {t("common.optional")}
+            </span>
+            <label className="mt-1 flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-dashed border-orange-300 bg-orange-50/40 px-3 py-2 text-xs font-semibold text-orange-900 hover:bg-orange-50">
+              <FileUp className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              {wDocPreview ? t("onboard.uploadDocAttached") : t("onboard.uploadDocChoose")}
               <input
                 type="file"
                 accept="image/*"
@@ -392,12 +414,11 @@ export default function OnboardingPage() {
             </label>
           </div>
 
-          {/* Prior Work Experience Repeater */}
           <div className="space-y-2 rounded-xl border border-orange-200 bg-orange-50/40 p-4 sm:col-span-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-stone-800">
-                Prior Work Experience (Pre-KaajSetu)
-              </label>
+              <span className="text-xs font-bold text-stone-800">
+                {t("onboard.priorExpHeading")}
+              </span>
               <button
                 type="button"
                 onClick={() =>
@@ -406,98 +427,97 @@ export default function OnboardingPage() {
                     { employer: "", role: "", years: 1, location: "" },
                   ])
                 }
-                className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-orange-800 ring-1 ring-orange-200"
+                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-orange-800 ring-1 ring-orange-200"
               >
-                <Plus className="h-3.5 w-3.5" />
-                Add Employer
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("onboard.addEmployer")}
               </button>
             </div>
             {priorExperiences.length === 0 ? (
-              <p className="text-xs text-stone-500">
-                No prior employers added yet. Click &ldquo;Add Employer&rdquo; to enter previous work history.
-              </p>
+              <p className="text-xs text-stone-500">{t("onboard.noPriorExp")}</p>
             ) : (
               priorExperiences.map((exp, idx) => (
-              <div key={idx} className="grid gap-2 sm:grid-cols-12">
-                <input
-                  type="text"
-                  placeholder="Previous Workshop / MSME"
-                  value={exp.employer}
-                  onChange={(e) => {
-                    const copy = [...priorExperiences];
-                    copy[idx] = { ...copy[idx], employer: e.target.value };
-                    setPriorExperiences(copy);
-                  }}
-                  className="rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-4"
-                />
-                <input
-                  type="text"
-                  placeholder="Role"
-                  value={exp.role}
-                  onChange={(e) => {
-                    const copy = [...priorExperiences];
-                    copy[idx] = { ...copy[idx], role: e.target.value };
-                    setPriorExperiences(copy);
-                  }}
-                  className="rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-3"
-                />
-                <input
-                  type="text"
-                  placeholder="Location"
-                  value={exp.location}
-                  onChange={(e) => {
-                    const copy = [...priorExperiences];
-                    copy[idx] = { ...copy[idx], location: e.target.value };
-                    setPriorExperiences(copy);
-                  }}
-                  className="rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-3"
-                />
-                <div className="flex gap-1 sm:col-span-2">
+                <div key={idx} className="grid gap-2 sm:grid-cols-12">
                   <input
-                    type="number"
-                    min={0}
-                    value={exp.years}
+                    type="text"
+                    placeholder={t("onboard.employerPlaceholder")}
+                    value={exp.employer}
                     onChange={(e) => {
                       const copy = [...priorExperiences];
-                      copy[idx] = { ...copy[idx], years: Number(e.target.value) };
+                      copy[idx] = { ...copy[idx], employer: e.target.value };
                       setPriorExperiences(copy);
                     }}
-                    className="w-full rounded-lg border border-orange-200 bg-white px-2 py-1.5 text-xs"
+                    className="min-h-[40px] rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-4"
                   />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setPriorExperiences((prev) => prev.filter((_, i) => i !== idx))
-                    }
-                    className="rounded-lg p-1.5 text-stone-400 hover:text-rose-600"
-                    aria-label="Remove experience"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
+                  <input
+                    type="text"
+                    placeholder={t("onboard.rolePlaceholder")}
+                    value={exp.role}
+                    onChange={(e) => {
+                      const copy = [...priorExperiences];
+                      copy[idx] = { ...copy[idx], role: e.target.value };
+                      setPriorExperiences(copy);
+                    }}
+                    className="min-h-[40px] rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-3"
+                  />
+                  <input
+                    type="text"
+                    placeholder={t("onboard.locationPlaceholder")}
+                    value={exp.location}
+                    onChange={(e) => {
+                      const copy = [...priorExperiences];
+                      copy[idx] = { ...copy[idx], location: e.target.value };
+                      setPriorExperiences(copy);
+                    }}
+                    className="min-h-[40px] rounded-lg border border-orange-200 bg-white px-2.5 py-1.5 text-xs sm:col-span-3"
+                  />
+                  <div className="flex gap-1 sm:col-span-2">
+                    <input
+                      type="number"
+                      min={0}
+                      value={exp.years}
+                      onChange={(e) => {
+                        const copy = [...priorExperiences];
+                        copy[idx] = { ...copy[idx], years: Number(e.target.value) };
+                        setPriorExperiences(copy);
+                      }}
+                      className="min-h-[40px] w-full rounded-lg border border-orange-200 bg-white px-2 py-1.5 text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPriorExperiences((prev) => prev.filter((_, i) => i !== idx))
+                      }
+                      className="rounded-lg p-1.5 text-stone-400 hover:text-rose-600"
+                      aria-label={t("common.cancel")}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))
+              ))
             )}
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-stone-700">
-              Assisted Verification Channel (leave blank for Self-Serve Mobile Queue)
+            <label htmlFor="onb-assisted" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.assistedByLabel")} {t("common.optional")}
             </label>
             <input
+              id="onb-assisted"
               type="text"
               value={wAssistedBy}
               onChange={(e) => setWAssistedBy(e.target.value)}
-              placeholder="e.g., Belur ITI Camp Helpdesk"
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              placeholder="Belur ITI Camp Helpdesk"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+              className="min-h-[44px] rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
-              Issue Portable Skill Passport
+              {t("onboard.submitWorkerBtn")}
             </button>
           </div>
         </form>
@@ -507,47 +527,55 @@ export default function OnboardingPage() {
           className="grid gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 sm:grid-cols-2"
         >
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-stone-700">
-              Enterprise / Workshop Name
+            <label htmlFor="msme-name" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.msmeNameLabel")}
             </label>
             <input
+              id="msme-name"
               type="text"
               required
-              placeholder="e.g., Bengal Casting & Turning Works"
+              placeholder="Bengal Casting & Turning Works"
               value={mName}
               onChange={(e) => setMName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">
-              Udyam Registration ID
+            <label htmlFor="msme-udyam" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.udyamLabel")}
             </label>
             <input
+              id="msme-udyam"
               type="text"
               required
               placeholder="UDYAM-WB-10-0012345"
               value={mUdyam}
               onChange={(e) => setMUdyam(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">GST Number</label>
+            <label htmlFor="msme-gst" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.gstLabel")}
+            </label>
             <input
+              id="msme-gst"
               type="text"
-              placeholder="e.g., 19AABCM0000A1Z5"
+              placeholder="19AABCM0000A1Z5"
               value={mGst}
               onChange={(e) => setMGst(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Cluster</label>
+            <label htmlFor="msme-cluster" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.clusterLabel")}
+            </label>
             <select
+              id="msme-cluster"
               value={mCluster}
               onChange={(e) => setMCluster(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               {clusters.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -557,43 +585,52 @@ export default function OnboardingPage() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Trade Sector</label>
+            <label htmlFor="msme-sector" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.tradeSectorLabel")}
+            </label>
             <input
+              id="msme-sector"
               type="text"
-              placeholder="e.g., Light Engineering & Fabrication"
+              placeholder="Light Engineering & Fabrication"
               value={mSector}
               onChange={(e) => setMSector(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Workshop Address</label>
+            <label htmlFor="msme-address" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.addressLabel")}
+            </label>
             <input
+              id="msme-address"
               type="text"
               required
-              placeholder="e.g., Plot 14, Baltikuri Industrial Estate"
+              placeholder="Plot 14, Baltikuri Industrial Estate"
               value={mAddress}
               onChange={(e) => setMAddress(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Contact Phone</label>
+            <label htmlFor="msme-phone" className="block text-xs font-semibold text-stone-700">
+              {t("onboard.contactPhoneLabel")}
+            </label>
             <input
+              id="msme-phone"
               type="text"
               required
-              placeholder="e.g., +91-98310-00000"
+              placeholder="+91-98310-00000"
               value={mPhone}
               onChange={(e) => setMPhone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+              className="min-h-[44px] rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
-              Verify &amp; Register MSME
+              {t("onboard.submitMsmeBtn")}
             </button>
           </div>
         </form>
@@ -603,21 +640,21 @@ export default function OnboardingPage() {
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center">
           <div>
             <p className="flex items-center gap-2 font-bold text-emerald-900">
-              <CheckCircle2 className="h-5 w-5" />
-              Worker Registered &amp; Skill Passport Generated!
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+              {t("onboard.workerSuccessTitle")}
             </p>
             <p className="mt-1 text-xs text-emerald-800">
-              {createdWorker.name} &bull; Passport Code:{" "}
-              <strong className="font-mono">{createdWorker.passportCode}</strong> &bull; Status:{" "}
+              {createdWorker.name} &bull;{" "}
+              <strong className="font-mono">{createdWorker.passportCode}</strong> &bull;{" "}
               {createdWorker.verificationStatus}
             </p>
           </div>
           <Link
             href={`/passport/${createdWorker.passportCode}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
           >
-            <Award className="h-4 w-4" />
-            Open Skill Passport
+            <Award className="h-4 w-4" aria-hidden="true" />
+            {t("onboard.openSkillPassport")}
           </Link>
         </div>
       )}
@@ -626,8 +663,9 @@ export default function OnboardingPage() {
         <div className="flex flex-col justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center">
           <div>
             <p className="flex items-center gap-2 font-bold text-emerald-900">
-              <CheckCircle2 className="h-5 w-5" />
-              MSME Registered ({createdMsme.verified ? "Auto-Verified" : "Queued for DIC"})
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+              {t("onboard.msmeSuccessTitle")} (
+              {createdMsme.verified ? t("common.verified") : t("common.pending")})
             </p>
             <p className="mt-1 text-xs text-emerald-800">
               {createdMsme.name} &bull; {createdMsme.udyamId}
@@ -635,9 +673,9 @@ export default function OnboardingPage() {
           </div>
           <Link
             href="/msme"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"
           >
-            Go to MSME Portal
+            {t("onboard.goToMsmePortal")}
           </Link>
         </div>
       )}

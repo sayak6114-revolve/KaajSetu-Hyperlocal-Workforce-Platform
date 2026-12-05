@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin, Radar } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 import { MatchedWorker } from "@/lib/types";
 
 interface ClusterMapProps {
@@ -19,6 +20,7 @@ export function ClusterMap({
   radiusKm,
   matches,
 }: ClusterMapProps) {
+  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tileError, setTileError] = useState(false);
 
@@ -100,18 +102,18 @@ export function ClusterMap({
     <div className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFFDF9]">
       <div className="flex items-center justify-between border-b border-orange-100 bg-orange-50/80 px-3.5 py-2.5 text-xs">
         <div className="flex items-center gap-1.5 font-semibold text-stone-800">
-          <MapPin className="h-4 w-4 text-orange-700" />
-          OpenStreetMap Hyperlocal Cluster View ({radiusKm} km radius)
+          <MapPin className="h-4 w-4 text-orange-700" aria-hidden="true" />
+          {t("map.title")} ({radiusKm} {t("common.km")})
         </div>
         <div className="flex items-center gap-3 text-[11px] text-stone-700">
           <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#9a3412]" /> MSME
+            <span className="h-2.5 w-2.5 rounded-full bg-[#9a3412]" /> {t("auth.roleMsme")}
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-orange-600" /> Free
+            <span className="h-2.5 w-2.5 rounded-full bg-orange-600" /> {t("worker.freeSlot")}
           </span>
           <span className="flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Conflict
+            <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> {t("worker.busySlot")}
           </span>
         </div>
       </div>
@@ -120,8 +122,8 @@ export function ClusterMap({
         <div ref={containerRef} className="h-full w-full z-0" />
         {tileError && (
           <div className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center gap-1.5 rounded-md bg-[#FFFDF9]/95 px-2.5 py-1 text-[11px] font-medium text-stone-700 shadow ring-1 ring-orange-200">
-            <Radar className="h-3.5 w-3.5 text-orange-700" />
-            Offline cluster overlay active (Haversine coords verified)
+            <Radar className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+            {t("map.tileFallback")}
           </div>
         )}
       </div>

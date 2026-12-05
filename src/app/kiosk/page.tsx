@@ -10,10 +10,11 @@ import {
   Send,
   UserPlus,
 } from "lucide-react";
-import { getDefaultRegionalLanguage } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
 import { Cluster, Job, Worker } from "@/lib/types";
 
 export default function DicKioskPage() {
+  const { lang, t } = useLanguage();
   const [clusters, setClusters] = useState<Cluster[]>([]);
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -56,7 +57,7 @@ export default function DicKioskPage() {
         name: quickName,
         phone: quickPhone,
         clusterId: selectedCluster,
-        preferredLanguage: getDefaultRegionalLanguage(selectedCluster),
+        preferredLanguage: lang,
         primaryTrade: quickTrade,
         skills: [quickTrade, "Safety Compliance", "Shop-Floor Ops"],
         experienceYears: 4,
@@ -77,9 +78,7 @@ export default function DicKioskPage() {
       setQuickIdLast4("");
       await loadAll();
       setSelectedWorkerId(data.worker.id);
-      setToast(
-        `Registered & Verified ${data.worker.name}! Passport ${data.worker.passportCode} ready to print.`
-      );
+      setToast(`${data.worker.name} (${data.worker.passportCode})`);
     }
   }
 
@@ -92,16 +91,14 @@ export default function DicKioskPage() {
       body: JSON.stringify({
         jobId: job.id,
         workerId: selectedWorkerId,
-        language: worker?.preferredLanguage || getDefaultRegionalLanguage(job.clusterId),
+        language: worker?.preferredLanguage || lang,
         autoSignWorker: true,
       }),
     });
     const data = await res.json();
     if (res.ok && data.agreement) {
       await loadAll();
-      setToast(
-        `Kiosk operator confirmed job for ${worker?.name}: Work Order ${data.agreement.agreementCode} is now ACTIVE.`
-      );
+      setToast(`${worker?.name}: ${data.agreement.agreementCode}`);
     }
   }
 
@@ -111,14 +108,17 @@ export default function DicKioskPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       {toast && (
-        <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">
+        <div
+          role="status"
+          className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900"
+        >
           <span>{toast}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="text-xs font-bold text-emerald-700 hover:underline"
+            className="min-h-[36px] px-2 text-xs font-bold text-emerald-700 hover:underline"
           >
-            Dismiss
+            {t("common.dismiss")}
           </button>
         </div>
       )}
@@ -127,21 +127,17 @@ export default function DicKioskPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
-              <MonitorCheck className="h-4 w-4" />
-              ASSISTED DISTRICT INDUSTRIES CENTRE (DIC) / ITI KIOSK DESK
+              <MonitorCheck className="h-4 w-4" aria-hidden="true" />
+              {t("kiosk.badge")}
             </div>
-            <h1 className="mt-1 text-2xl font-extrabold">
-              Walk-In Worker Assistance &amp; Instant Passport Kiosk
-            </h1>
-            <p className="text-xs text-orange-50 sm:text-sm">
-              For field volunteers &amp; ITI/DIC staff helping workers without smartphones: instant
-              ID-checked registration, printable QR Passport cards, and assisted job confirmation.
-            </p>
+            <h1 className="mt-1 text-2xl font-extrabold">{t("kiosk.title")}</h1>
+            <p className="text-xs text-orange-50 sm:text-sm">{t("kiosk.subtitle")}</p>
           </div>
           <select
+            aria-label={t("onboard.clusterLabel")}
             value={selectedCluster}
             onChange={(e) => setSelectedCluster(e.target.value)}
-            className="rounded-xl bg-[#FFFDF9] px-3.5 py-2 text-sm font-semibold text-stone-900"
+            className="min-h-[44px] rounded-xl bg-[#FFFDF9] px-3.5 py-2 text-sm font-semibold text-stone-900"
           >
             {clusters.map((c) => (
               <option key={c.id} value={c.id}>
@@ -159,77 +155,90 @@ export default function DicKioskPage() {
           className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-5"
         >
           <h2 className="flex items-center gap-2 font-bold text-stone-900">
-            <UserPlus className="h-5 w-5 text-orange-700" />
-            1-Minute Kiosk Worker Check-In
+            <UserPlus className="h-5 w-5 text-orange-700" aria-hidden="true" />
+            {t("kiosk.formTitle")}
           </h2>
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Worker Full Name</label>
+            <label htmlFor="kiosk-name" className="block text-xs font-semibold text-stone-700">
+              {t("kiosk.fullNameLabel")}
+            </label>
             <input
+              id="kiosk-name"
               type="text"
               required
-              placeholder="e.g., Dilip Karmakar"
+              placeholder="Dilip Karmakar"
               value={quickName}
               onChange={(e) => setQuickName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Mobile Phone</label>
+              <label htmlFor="kiosk-phone" className="block text-xs font-semibold text-stone-700">
+                {t("kiosk.mobileLabel")}
+              </label>
               <input
+                id="kiosk-phone"
                 type="text"
                 required
-                placeholder="e.g., +91-98360-00000"
+                placeholder="+91-98360-00000"
                 value={quickPhone}
                 onChange={(e) => setQuickPhone(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">
-                Aadhaar Last 4 Digits
+              <label htmlFor="kiosk-id4" className="block text-xs font-semibold text-stone-700">
+                {t("kiosk.aadhaarLast4Label")}
               </label>
               <input
+                id="kiosk-id4"
                 type="text"
                 required
                 maxLength={4}
-                placeholder="e.g., 4821"
+                placeholder="4821"
                 value={quickIdLast4}
                 onChange={(e) => setQuickIdLast4(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 font-mono text-sm"
               />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Trade Role</label>
+              <label htmlFor="kiosk-trade" className="block text-xs font-semibold text-stone-700">
+                {t("kiosk.tradeRoleLabel")}
+              </label>
               <input
+                id="kiosk-trade"
                 type="text"
                 required
-                placeholder="e.g., Machine Operator"
+                placeholder="Machine Operator"
                 value={quickTrade}
                 onChange={(e) => setQuickTrade(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Locality</label>
+              <label htmlFor="kiosk-locality" className="block text-xs font-semibold text-stone-700">
+                {t("kiosk.localityLabel")}
+              </label>
               <input
+                id="kiosk-locality"
                 type="text"
                 required
-                placeholder="e.g., Baltikuri, Howrah"
+                placeholder="Baltikuri, Howrah"
                 value={quickLocality}
                 onChange={(e) => setQuickLocality(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
               />
             </div>
           </div>
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 py-2.5 text-sm font-bold text-white hover:bg-orange-700"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-orange-600 py-2.5 text-sm font-bold text-white hover:bg-orange-700"
           >
-            <CheckCircle2 className="h-4 w-4" />
-            Verify ID &amp; Issue QR Skill Passport
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            {t("kiosk.submitBtn")}
           </button>
         </form>
 
@@ -237,17 +246,14 @@ export default function DicKioskPage() {
         <div className="space-y-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 lg:col-span-7">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="font-bold text-stone-900">
-                Assisted Job Matching &amp; QR Card Desk
-              </h2>
-              <p className="text-xs text-stone-500">
-                Select a walk-in worker to print their Skill Passport or confirm an open MSME shift.
-              </p>
+              <h2 className="font-bold text-stone-900">{t("kiosk.deskTitle")}</h2>
+              <p className="text-xs text-stone-500">{t("kiosk.deskSubtitle")}</p>
             </div>
             <select
+              aria-label={t("auth.roleWorker")}
               value={selectedWorkerId}
               onChange={(e) => setSelectedWorkerId(e.target.value)}
-              className="rounded-xl border border-orange-200 bg-orange-50/70 px-3 py-2 text-xs font-semibold text-stone-900"
+              className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/70 px-3 py-2 text-xs font-semibold text-stone-900"
             >
               {workers.map((w) => (
                 <option key={w.id} value={w.id}>
@@ -264,24 +270,24 @@ export default function DicKioskPage() {
                   {activeWorker.name} &bull; {activeWorker.primaryTrade}
                 </p>
                 <p className="text-stone-600">
-                  Passport: <strong className="font-mono">{activeWorker.passportCode}</strong> &bull;
-                  ID: {activeWorker.idProofType || "Aadhaar"} (XXXX-
+                  <strong className="font-mono">{activeWorker.passportCode}</strong> &bull;{" "}
+                  {activeWorker.idProofType || "Aadhaar"} (XXXX-
                   {activeWorker.idProofLast4 || "0000"})
                 </p>
               </div>
               <Link
                 href={`/passport/${activeWorker.passportCode}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-amber-200"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-amber-300 px-3.5 py-2 text-xs font-bold text-stone-950 hover:bg-amber-200"
               >
-                <Printer className="h-4 w-4" />
-                Open &amp; Print QR Card
+                <Printer className="h-4 w-4" aria-hidden="true" />
+                {t("kiosk.openPrintCard")}
               </Link>
             </div>
           )}
 
           <div className="space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-wide text-stone-500">
-              Open Local MSME Shifts ({openJobs.length})
+              {t("kiosk.openShiftsHeading")} ({openJobs.length})
             </p>
             {openJobs.map((job) => (
               <div
@@ -291,24 +297,26 @@ export default function DicKioskPage() {
                 <div>
                   <p className="text-sm font-bold text-stone-900">{job.title}</p>
                   <p className="text-xs text-stone-600">
-                    {job.msmeName} &bull; {job.durationDays} days &bull; ₹{job.dailyWageInr}/day
+                    {job.msmeName} &bull; {job.durationDays} {t("common.days")} &bull; ₹
+                    {job.dailyWageInr}
+                    {t("common.perDay")}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleAssistedAccept(job)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-700"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-700"
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  Confirm for Worker
+                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("kiosk.confirmForWorker")}
                 </button>
               </div>
             ))}
           </div>
 
           <div className="flex items-center gap-2 text-xs text-stone-500">
-            <Award className="h-4 w-4 text-orange-700" />
-            All kiosk-assisted placements trigger bilingual WhatsApp/SMS confirmation receipts.
+            <Award className="h-4 w-4 text-orange-700" aria-hidden="true" />
+            {t("kiosk.receiptNote")}
           </div>
         </div>
       </div>

@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   createWorker,
   listWorkers,
+  setWorkerLanguage,
   toggleWorkerAvailability,
   verifyWorker,
 } from "@/lib/db";
+import { isSupportedLanguage } from "@/lib/i18n";
 
 export async function GET(req: NextRequest) {
   const clusterId = req.nextUrl.searchParams.get("clusterId") ?? undefined;
@@ -78,6 +80,15 @@ export async function PATCH(req: NextRequest) {
         body.verificationStatus || "verified",
         body.verificationSource
       );
+      if (!worker) return NextResponse.json({ error: "Worker not found" }, { status: 404 });
+      return NextResponse.json({ worker });
+    }
+
+    if (body.action === "set_language") {
+      if (!isSupportedLanguage(body.preferredLanguage)) {
+        return NextResponse.json({ error: "Unsupported language" }, { status: 400 });
+      }
+      const worker = setWorkerLanguage(String(body.id), body.preferredLanguage);
       if (!worker) return NextResponse.json({ error: "Worker not found" }, { status: 404 });
       return NextResponse.json({ worker });
     }

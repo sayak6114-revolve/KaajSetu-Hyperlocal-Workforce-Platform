@@ -271,12 +271,12 @@ function getDb(): DatabaseSync {
   ensureWorkerMigrations(db);
   seedIfEmpty(db);
   seedExtendedTablesIfEmpty(db);
-  // Enforce state language rules on existing rows: WB -> bn/en, BR/JH -> hi/en
+  // Ensure every worker has a valid supported language (en, bn, or hi)
   db.exec(`
     UPDATE workers SET preferred_language = 'bn'
-    WHERE cluster_id = 'howrah-eng' AND preferred_language NOT IN ('bn', 'en');
+    WHERE cluster_id = 'howrah-eng' AND preferred_language NOT IN ('en', 'bn', 'hi');
     UPDATE workers SET preferred_language = 'hi'
-    WHERE cluster_id IN ('bhagalpur-silk', 'adityapur-auto') AND preferred_language NOT IN ('hi', 'en');
+    WHERE cluster_id IN ('bhagalpur-silk', 'adityapur-auto') AND preferred_language NOT IN ('en', 'bn', 'hi');
   `);
   dbInstance = db;
   return db;
@@ -1437,6 +1437,14 @@ export function toggleWorkerAvailability(workerId: string, dateIso: string, make
     JSON.stringify(Array.from(set).sort()),
     worker.id
   );
+  return getWorkerByIdOrCode(worker.id);
+}
+
+export function setWorkerLanguage(workerId: string, language: LanguageCode): Worker | null {
+  const db = getDb();
+  const worker = getWorkerByIdOrCode(workerId);
+  if (!worker) return null;
+  db.prepare("UPDATE workers SET preferred_language = ? WHERE id = ?").run(language, worker.id);
   return getWorkerByIdOrCode(worker.id);
 }
 

@@ -46,6 +46,8 @@ KaajSetu enforces state-appropriate bilingual support across MSME dashboards, wo
 | `bhagalpur-silk` | **Bhagalpur Silk & MSME Cluster** | Bihar (Bhagalpur) | **Hindi (`हिन्दी`) + English** *(with Maithili/Bhojpuri voice dialect)* | Powerloom Operator, Dyeing & Finishing Tech, Textile Designer, Industrial Electrician | DIC Bhagalpur & Weavers Service Centre |
 | `adityapur-auto` | **Adityapur Industrial Area** | Jharkhand (Seraikela-Kharsawan) | **Hindi (`हिन्दी`) + English** *(with Nagpuri/Santali voice greeting)* | Auto-Component Machinist, Machine Operator, Press & Tool Fitter, Welder | DIC Seraikela-Kharsawan & Adityapur ITI |
 
+> **i18n Review Note:** All UI strings live in `src/lib/translations/` (`en.ts`, `bn.ts`, `hi.ts`). The Hindi (`hi.ts`) and newly added Bengali (`bn.ts`) UI translations are marked for native-speaker review before production release.
+
 ---
 
 ## 3. System Architecture & Repository Structure

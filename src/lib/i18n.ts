@@ -1,9 +1,59 @@
-import { LanguageCode } from "./types";
+import type { LanguageCode } from "./types";
+import { BN_TRANSLATIONS } from "./translations/bn";
+import { EN_TRANSLATIONS } from "./translations/en";
+import { HI_TRANSLATIONS } from "./translations/hi";
+import type { TranslationDictionary } from "./translations/types";
+
+export type { TranslationDictionary };
+
+export const SUPPORTED_LANGUAGES: LanguageCode[] = ["en", "bn", "hi"];
+export const LANGUAGE_STORAGE_KEY = "kaajsetu_lang";
+export const LANGUAGE_COOKIE_NAME = "kaajsetu_lang";
+
+export const TRANSLATIONS: Record<LanguageCode, TranslationDictionary> = {
+  en: EN_TRANSLATIONS,
+  bn: BN_TRANSLATIONS,
+  hi: HI_TRANSLATIONS,
+};
+
+export const LANGUAGE_LABELS: Record<LanguageCode, { label: string; nativeLabel: string; speechLocale: string }> = {
+  en: { label: "English", nativeLabel: "English", speechLocale: "en-IN" },
+  bn: { label: "Bengali", nativeLabel: "বাংলা", speechLocale: "bn-IN" },
+  hi: { label: "Hindi", nativeLabel: "हिन्दी", speechLocale: "hi-IN" },
+};
+
+export function isSupportedLanguage(val: unknown): val is LanguageCode {
+  return val === "en" || val === "bn" || val === "hi";
+}
+
+export function translate(
+  lang: LanguageCode,
+  key: string,
+  vars?: Record<string, string | number>
+): string {
+  const dict = TRANSLATIONS[lang] ?? TRANSLATIONS.en;
+  const parts = key.split(".");
+  let current: unknown = dict;
+  for (const part of parts) {
+    if (current && typeof current === "object" && part in current) {
+      current = (current as Record<string, unknown>)[part];
+    } else {
+      current = undefined;
+      break;
+    }
+  }
+  let text = typeof current === "string" ? current : key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return text;
+}
 
 /**
- * Enforce regional language rules:
- * - Jharkhand & Bihar (Bhagalpur, Adityapur) -> Hindi + English
- * - West Bengal (Howrah) -> Bengali + English
+ * All 3 supported languages are available across every cluster and onboarding form.
+ * Regional default prioritizes Bengali for WB and Hindi for Bihar & Jharkhand.
  */
 export function getAllowedLanguagesForCluster(clusterIdOrCode?: string): LanguageCode[] {
   const val = (clusterIdOrCode || "").toLowerCase();
@@ -15,9 +65,9 @@ export function getAllowedLanguagesForCluster(clusterIdOrCode?: string): Languag
     val.includes("-br-") ||
     val.includes("-jh-")
   ) {
-    return ["hi", "en"];
+    return ["hi", "en", "bn"];
   }
-  return ["bn", "en"];
+  return ["bn", "hi", "en"];
 }
 
 export function getDefaultRegionalLanguage(clusterIdOrCode?: string): LanguageCode {
@@ -59,114 +109,49 @@ export interface RegionalPack {
   agreementGuarantee: string;
 }
 
+function buildPack(code: LanguageCode): RegionalPack {
+  const d = TRANSLATIONS[code];
+  const meta = LANGUAGE_LABELS[code];
+  return {
+    code,
+    label: meta.label,
+    nativeLabel: meta.nativeLabel,
+    speechLocale: meta.speechLocale,
+    workerPortalTitle: d.worker.portalTitle,
+    workerSubtitle: d.worker.portalSubtitle,
+    msmePortalTitle: d.msme.portalTitle,
+    msmePortalSubtitle: d.msme.portalSubtitle,
+    postRequirementBtn: d.msme.postRequirement,
+    matchedWorkersHeading: d.msme.matchedWorkersHeading,
+    issueWorkOrderBtn: d.msme.issueWorkOrder,
+    nearbyJobsHeading: d.worker.nearbyJobsHeading,
+    instantAlertBadge: d.worker.instantAlert,
+    oneTapAccept: d.worker.oneTapAccept,
+    acceptWithOtp: d.worker.acceptWithOtp,
+    listenPrompt: d.worker.listenGuide,
+    availabilityHeading: d.worker.availabilityHeading,
+    availabilityHint: d.worker.availabilityHint,
+    freeLabel: d.worker.freeSlot,
+    busyLabel: d.worker.busySlot,
+    agreementsHeading: d.worker.agreementsHeading,
+    signAgreementOtp: d.agreement.signBtn,
+    rateEmployer: d.worker.rateEmployer,
+    viewPassport: d.worker.openPassport,
+    dailyWageLabel: d.agreement.dailyWageLabel,
+    daysLabel: d.common.days,
+    kmAwayLabel: d.common.kmAway,
+    verifiedMsmeBadge: d.worker.verifiedMsme,
+    totalValueLabel: d.agreement.totalValueLabel,
+    whatsappAlertPreview: d.worker.offlineBadge,
+    agreementTermsTitle: d.agreement.modalTitle,
+    agreementGuarantee: d.agreement.guaranteeLabel,
+  };
+}
+
 export const REGIONAL_PACKS: Record<LanguageCode, RegionalPack> = {
-  en: {
-    code: "en",
-    label: "English",
-    nativeLabel: "English",
-    speechLocale: "en-IN",
-    workerPortalTitle: "KaajSetu Worker App",
-    workerSubtitle: "Verified local MSME jobs within your daily commute",
-    msmePortalTitle: "MSME Employer Dashboard",
-    msmePortalSubtitle: "Post requirements, match verified local workers & issue digital work orders",
-    postRequirementBtn: "Post Requirement (Free)",
-    matchedWorkersHeading: "Matched Verified Workers",
-    issueWorkOrderBtn: "Issue Work Order",
-    nearbyJobsHeading: "Nearby Verified Jobs",
-    instantAlertBadge: "Instant Hyperlocal Alert",
-    oneTapAccept: "One-Tap Accept",
-    acceptWithOtp: "Accept & Sign with OTP",
-    listenPrompt: "Listen (Voice Guide)",
-    availabilityHeading: "Real-Time Availability Calendar",
-    availabilityHint: "Tap any date to mark Free or Busy so MSMEs only see open slots",
-    freeLabel: "Free",
-    busyLabel: "Busy",
-    agreementsHeading: "Digital Work Agreements",
-    signAgreementOtp: "Confirm via OTP",
-    rateEmployer: "Rate MSME & Complete",
-    viewPassport: "Open Skill Passport",
-    dailyWageLabel: "Daily Wage",
-    daysLabel: "days",
-    kmAwayLabel: "km away",
-    verifiedMsmeBadge: "Udyam Verified MSME",
-    totalValueLabel: "Total Contract Value",
-    whatsappAlertPreview: "WhatsApp / Kiosk Alert",
-    agreementTermsTitle: "Bilingual Digital Work Order",
-    agreementGuarantee:
-      "Protected wage terms, documented duration, and Skill Passport credit upon sign-off.",
-  },
-  bn: {
-    code: "bn",
-    label: "Bengali",
-    nativeLabel: "বাংলা",
-    speechLocale: "bn-IN",
-    workerPortalTitle: "কাজসেতু কর্মী অ্যাপ",
-    workerSubtitle: "আপনার এলাকার যাচাইকৃত এমএসএমই কারখানায় কাজের সুযোগ",
-    msmePortalTitle: "এমএসএমই নিয়োগকর্তা ড্যাশবোর্ড",
-    msmePortalSubtitle:
-      "কাজের চাহিদা পোস্ট করুন, স্থানীয় দক্ষ কর্মী খুঁজুন ও ডিজিটাল চুক্তি তৈরি করুন",
-    postRequirementBtn: "নতুন কাজ পোস্ট করুন (বিনামূল্যে)",
-    matchedWorkersHeading: "ম্যাচ হওয়া যাচাইকৃত কর্মী",
-    issueWorkOrderBtn: "কাজের চুক্তি পাঠান",
-    nearbyJobsHeading: "কাছাকাছি যাচাইকৃত কাজ",
-    instantAlertBadge: "তাৎক্ষণিক কাজের বার্তা",
-    oneTapAccept: "এক ট্যাপে কাজ গ্রহণ করুন",
-    acceptWithOtp: "ওটিপি দিয়ে সম্মতি দিন",
-    listenPrompt: "শুনুন (ভয়েস গাইড)",
-    availabilityHeading: "রিয়েল-টাইম কাজের ক্যালেন্ডার",
-    availabilityHint: "কোন তারিখে আপনি কাজ করতে পারবেন তা ট্যাপ করে নির্বাচন করুন",
-    freeLabel: "উপলব্ধ",
-    busyLabel: "ব্যস্ত",
-    agreementsHeading: "ডিজিটাল কাজের চুক্তিপত্র",
-    signAgreementOtp: "ওটিপি দিয়ে স্বাক্ষর করুন",
-    rateEmployer: "মালিককে রেটিং দিন",
-    viewPassport: "স্কিল পাসপোর্ট দেখুন",
-    dailyWageLabel: "দৈনিক মজুরি",
-    daysLabel: "দিন",
-    kmAwayLabel: "কিমি দূরে",
-    verifiedMsmeBadge: "উদ্যম যাচাইকৃত কারখানা",
-    totalValueLabel: "মোট চুক্তির মূল্য",
-    whatsappAlertPreview: "হোয়াটসঅ্যাপ / কিয়স্ক সতর্কতা",
-    agreementTermsTitle: "দ্বিভাষিক ডিজিটাল কাজের চুক্তি",
-    agreementGuarantee:
-      "নিরাপদ দৈনিক মজুরি, নির্দিষ্ট সময়সীমা এবং কাজ শেষে স্কিল পাসপোর্ট আপডেট।",
-  },
-  hi: {
-    code: "hi",
-    label: "Hindi",
-    nativeLabel: "हिन्दी",
-    speechLocale: "hi-IN",
-    workerPortalTitle: "काजसेतु कामगार ऐप",
-    workerSubtitle: "आपके नजदीकी सत्यापित एमएसएमई कारखानों में स्थानीय काम",
-    msmePortalTitle: "एमएसएमई नियोक्ता डैशबोर्ड",
-    msmePortalSubtitle:
-      "काम की आवश्यकता पोस्ट करें, सत्यापित स्थानीय कारीगर चुनें और डिजिटल अनुबंध भेजें",
-    postRequirementBtn: "नई आवश्यकता पोस्ट करें (निःशुल्क)",
-    matchedWorkersHeading: "मिलान किए गए सत्यापित कामगार",
-    issueWorkOrderBtn: "कार्य आदेश जारी करें",
-    nearbyJobsHeading: "नजदीकी सत्यापित काम",
-    instantAlertBadge: "तुरंत स्थानीय अलर्ट",
-    oneTapAccept: "एक टैप में स्वीकार करें",
-    acceptWithOtp: "ओटीपी से सहमति दें",
-    listenPrompt: "सुनें (वॉइस गाइड)",
-    availabilityHeading: "रीयल-টাইम उपलब्धता कैलेंडर",
-    availabilityHint: "जिस तारीख को आप उपलब्ध हैं या व्यस्त हैं, उसे टैप करके चुनें",
-    freeLabel: "उपलब्ध",
-    busyLabel: "व्यस्त",
-    agreementsHeading: "डिजिटल कार्य अनुबंध",
-    signAgreementOtp: "ओटीपी से पुष्टि करें",
-    rateEmployer: "नियोक्ता को रेटिंग दें",
-    viewPassport: "स्किल पासपोर्ट खोलें",
-    dailyWageLabel: "दैनिक मजदूरी",
-    daysLabel: "दिन",
-    kmAwayLabel: "किमी दूर",
-    verifiedMsmeBadge: "उद्यम सत्यापित एमएसएमई",
-    totalValueLabel: "कुल अनुबंध राशि",
-    whatsappAlertPreview: "व्हाट्सऐप / कियोस्क अलर्ट",
-    agreementTermsTitle: "द्विभाषी डिजिटल कार्य आदेश",
-    agreementGuarantee:
-      "तय दैनिक मजदूरी, स्पष्ट कार्य अवधि और काम पूरा होने पर स्किल पासपोर्ट प्रमाण।",
-  },
+  en: buildPack("en"),
+  bn: buildPack("bn"),
+  hi: buildPack("hi"),
 };
 
 export function formatJobVoiceSummary(params: {

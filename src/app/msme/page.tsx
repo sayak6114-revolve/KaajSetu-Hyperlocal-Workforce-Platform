@@ -22,12 +22,12 @@ import {
 } from "lucide-react";
 import { AgreementModal } from "@/components/AgreementModal";
 import { ClusterMap } from "@/components/ClusterMap";
-import { REGIONAL_PACKS, getAllowedLanguagesForCluster } from "@/lib/i18n";
+import { useLanguage } from "@/components/LanguageProvider";
+import { getAllowedLanguagesForCluster } from "@/lib/i18n";
 import {
   BillingInvoice,
   ExperienceTier,
   Job,
-  LanguageCode,
   MSME,
   MatchedWorker,
   NotificationLog,
@@ -41,9 +41,9 @@ function addDays(offset: number): string {
 }
 
 export default function MsmePortalPage() {
+  const { lang, t } = useLanguage();
   const [msmes, setMsmes] = useState<MSME[]>([]);
   const [selectedMsmeId, setSelectedMsmeId] = useState<string>("");
-  const [lang, setLang] = useState<LanguageCode>("bn");
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<string>("");
   const [matches, setMatches] = useState<MatchedWorker[]>([]);
@@ -75,14 +75,6 @@ export default function MsmePortalPage() {
     () => msmes.find((m) => m.id === selectedMsmeId) ?? msmes[0],
     [msmes, selectedMsmeId]
   );
-
-  const allowedLangs = useMemo(
-    () => getAllowedLanguagesForCluster(selectedMsme?.clusterId),
-    [selectedMsme?.clusterId]
-  );
-
-  const activeLang: LanguageCode = allowedLangs.includes(lang) ? lang : allowedLangs[0];
-  const pack = REGIONAL_PACKS[activeLang];
 
   const msmeJobs = useMemo(
     () => (selectedMsme ? jobs.filter((j) => j.msmeId === selectedMsme.id) : []),
@@ -136,8 +128,6 @@ export default function MsmePortalPage() {
 
   useEffect(() => {
     if (selectedMsme) {
-      const allowed = getAllowedLanguagesForCluster(selectedMsme.clusterId);
-      setLang((prev) => (allowed.includes(prev) ? prev : allowed[0]));
       const firstJob = jobs.find((j) => j.msmeId === selectedMsme.id);
       if (firstJob && !msmeJobs.some((j) => j.id === selectedJobId)) {
         setSelectedJobId(firstJob.id);
@@ -198,15 +188,15 @@ export default function MsmePortalPage() {
       await loadData();
       setSelectedJobId(data.job.id);
       setRadiusFilter(data.job.radiusKm);
-      setToast(`Job posted! Matching Engine scanning verified workers within ${data.job.radiusKm} km.`);
+      setToast(`${t("msme.postRequirement")} ✓ (${data.job.radiusKm} ${t("common.km")})`);
     }
   }
 
   async function handleIssueAgreement(worker: MatchedWorker) {
     if (!selectedJob) return;
     const workerClusterAllowed = getAllowedLanguagesForCluster(selectedJob.clusterId);
-    const agreementLang = workerClusterAllowed.includes(activeLang)
-      ? activeLang
+    const agreementLang = workerClusterAllowed.includes(lang)
+      ? lang
       : workerClusterAllowed[0];
 
     const res = await fetch("/api/agreements", {
@@ -223,9 +213,7 @@ export default function MsmePortalPage() {
     if (res.ok && data.agreement) {
       await loadData();
       setActiveAgreement(data.agreement);
-      setToast(
-        `Bilingual Work Agreement ${data.agreement.agreementCode} dispatched to ${worker.name} via WhatsApp/PWA alert!`
-      );
+      setToast(`${data.agreement.agreementCode} -> ${worker.name}`);
     }
   }
 
@@ -238,9 +226,7 @@ export default function MsmePortalPage() {
     const data = await res.json();
     if (res.ok && data.invoice) {
       await loadData();
-      setToast(
-        `Facilitation invoice ${data.invoice.invoiceCode} paid (₹${data.invoice.amountInr}, Ref: ${data.invoice.transactionRef}).`
-      );
+      setToast(`${data.invoice.invoiceCode} — ₹${data.invoice.amountInr} (${data.invoice.transactionRef})`);
     }
   }
 
@@ -257,17 +243,20 @@ export default function MsmePortalPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
       {toast && (
-        <div className="flex items-center justify-between rounded-xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-950">
+        <div
+          role="status"
+          className="flex items-center justify-between rounded-xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-950"
+        >
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-orange-700" />
+            <MessageSquare className="h-4 w-4 text-orange-700" aria-hidden="true" />
             {toast}
           </div>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="text-xs font-bold text-orange-700 hover:underline"
+            className="min-h-[36px] px-2 text-xs font-bold text-orange-700 hover:underline"
           >
-            Dismiss
+            {t("common.dismiss")}
           </button>
         </div>
       )}
@@ -277,60 +266,43 @@ export default function MsmePortalPage() {
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800">
-              <Building2 className="h-5 w-5" />
+              <Building2 className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h1 className="text-xl font-bold text-stone-900">{pack.msmePortalTitle}</h1>
+            <h1 className="text-xl font-bold text-stone-900">{t("msme.portalTitle")}</h1>
             {selectedMsme?.verified ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                <BadgeCheck className="h-3.5 w-3.5" />
-                Udyam Verified: {selectedMsme.udyamId}
+                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("msme.udyamVerifiedLabel", { id: selectedMsme.udyamId })}
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
-                <ShieldAlert className="h-3.5 w-3.5" />
-                Verification Pending
+                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("msme.verificationPendingLabel")}
               </span>
             )}
           </div>
-          <p className="text-xs text-stone-600">{pack.msmePortalSubtitle}</p>
+          <p className="text-xs text-stone-600">{t("msme.portalSubtitle")}</p>
           {selectedMsme && (
             <p className="text-xs text-stone-500">
-              {selectedMsme.address} &bull; GST: {selectedMsme.gstNumber} &bull; Rating:{" "}
-              <strong>{selectedMsme.trustRating}/5</strong> ({selectedMsme.totalHires} verified hires)
+              {selectedMsme.address} &bull; {selectedMsme.gstNumber} &bull;{" "}
+              <strong>{selectedMsme.trustRating}/5</strong> ({selectedMsme.totalHires})
             </p>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          {/* State-restricted bilingual toggle for MSME owner */}
-          <div className="flex rounded-xl border border-orange-200 bg-orange-50/70 p-1">
-            {allowedLangs.map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-                  activeLang === code
-                    ? "bg-orange-600 text-white shadow-2xs"
-                    : "text-stone-700 hover:bg-orange-100"
-                }`}
-              >
-                {REGIONAL_PACKS[code].nativeLabel}
-              </button>
-            ))}
-          </div>
-
           <select
+            aria-label={t("auth.roleMsme")}
             value={selectedMsmeId}
             onChange={(e) => {
               setSelectedMsmeId(e.target.value);
               setSelectedJobId("");
             }}
-            className="rounded-xl border border-orange-200 bg-orange-50/50 px-3 py-2 text-sm font-medium text-stone-800"
+            className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/50 px-3 py-2 text-sm font-medium text-stone-800"
           >
             {msmes.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.name} ({m.verified ? "Verified" : "Pending"})
+                {m.name} ({m.verified ? t("common.verified") : t("common.pending")})
               </option>
             ))}
           </select>
@@ -338,10 +310,10 @@ export default function MsmePortalPage() {
           <button
             type="button"
             onClick={() => setShowPostForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-700"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-700"
           >
-            <Plus className="h-4 w-4" />
-            {pack.postRequirementBtn}
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            {t("msme.postRequirement")}
           </button>
         </div>
       </div>
@@ -355,37 +327,41 @@ export default function MsmePortalPage() {
         >
           <div className="md:col-span-3 flex items-center justify-between">
             <div>
-              <h2 className="font-bold text-stone-900">Post Short-Term Project / Shift Requirement</h2>
-              <p className="text-xs text-stone-500">
-                Free posting &bull; ₹99–₹199 facilitation fee only per confirmed hire
-              </p>
+              <h2 className="font-bold text-stone-900">{t("msme.postRequirement")}</h2>
+              <p className="text-xs text-stone-500">{t("msme.postFormSubtitle")}</p>
             </div>
             <button
               type="button"
               onClick={() => setShowPostForm(false)}
-              className="text-xs font-semibold text-stone-500 hover:text-stone-800"
+              className="min-h-[36px] px-2 text-xs font-semibold text-stone-500 hover:text-stone-800"
             >
-              Cancel
+              {t("msme.cancelPost")}
             </button>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-stone-700">Job Title</label>
+            <label htmlFor="msme-job-title" className="block text-xs font-semibold text-stone-700">
+              {t("msme.jobTitleLabel")}
+            </label>
             <input
+              id="msme-job-title"
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Trade Category</label>
+            <label htmlFor="msme-trade" className="block text-xs font-semibold text-stone-700">
+              {t("msme.tradeCategoryLabel")}
+            </label>
             <select
+              id="msme-trade"
               value={requiredTrade}
               onChange={(e) => setRequiredTrade(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               <option>Machine Operator</option>
               <option>Lathe &amp; CNC Operator</option>
@@ -398,23 +374,27 @@ export default function MsmePortalPage() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-stone-700">
-              Required Skills (comma-separated)
+            <label htmlFor="msme-skills" className="block text-xs font-semibold text-stone-700">
+              {t("msme.requiredSkillsLabel")}
             </label>
             <input
+              id="msme-skills"
               type="text"
               value={requiredSkills}
               onChange={(e) => setRequiredSkills(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Experience Tier</label>
+            <label htmlFor="msme-tier" className="block text-xs font-semibold text-stone-700">
+              {t("msme.experienceTierLabel")}
+            </label>
             <select
+              id="msme-tier"
               value={experienceTier}
               onChange={(e) => setExperienceTier(e.target.value as ExperienceTier)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             >
               <option value="Helper">Helper</option>
               <option value="Skilled">Skilled</option>
@@ -424,68 +404,84 @@ export default function MsmePortalPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">Start Date</label>
+            <label htmlFor="msme-start" className="block text-xs font-semibold text-stone-700">
+              {t("msme.startDateLabel")}
+            </label>
             <input
+              id="msme-start"
               type="date"
               required
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-stone-700">End Date</label>
+            <label htmlFor="msme-end" className="block text-xs font-semibold text-stone-700">
+              {t("msme.endDateLabel")}
+            </label>
             <input
+              id="msme-end"
               type="date"
               required
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Workers</label>
+              <label htmlFor="msme-workers-count" className="block text-xs font-semibold text-stone-700">
+                {t("msme.workersCountLabel")}
+              </label>
               <input
+                id="msme-workers-count"
                 type="number"
                 min={1}
                 max={20}
                 value={workersNeeded}
                 onChange={(e) => setWorkersNeeded(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Wage ₹/day</label>
+              <label htmlFor="msme-wage" className="block text-xs font-semibold text-stone-700">
+                {t("msme.wagePerDayLabel")}
+              </label>
               <input
+                id="msme-wage"
                 type="number"
                 min={300}
                 step={10}
                 value={dailyWageInr}
                 onChange={(e) => setDailyWageInr(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-stone-700">Radius km</label>
+              <label htmlFor="msme-radius" className="block text-xs font-semibold text-stone-700">
+                {t("msme.radiusKmLabel")}
+              </label>
               <input
+                id="msme-radius"
                 type="number"
                 min={2}
                 max={15}
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
               />
             </div>
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-stone-700">
-              Work Scope &amp; Safety Terms
+            <label htmlFor="msme-scope" className="block text-xs font-semibold text-stone-700">
+              {t("msme.workScopeLabel")}
             </label>
             <textarea
+              id="msme-scope"
               rows={2}
               value={scopeEn}
               onChange={(e) => setScopeEn(e.target.value)}
@@ -496,9 +492,9 @@ export default function MsmePortalPage() {
           <div className="md:col-span-3 flex justify-end">
             <button
               type="submit"
-              className="rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
+              className="min-h-[44px] rounded-xl bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700"
             >
-              Publish Job &amp; Run Hyperlocal Match
+              {t("msme.publishJobBtn")}
             </button>
           </div>
         </form>
@@ -510,14 +506,13 @@ export default function MsmePortalPage() {
         <div className="space-y-4 lg:col-span-4">
           <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
             <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <Users className="h-4 w-4 text-orange-700" />
-              Posted Requirements ({msmeJobs.length})
+              <Users className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              {t("msme.postedRequirementsHeading")} ({msmeJobs.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeJobs.length === 0 && (
                 <p className="rounded-xl bg-orange-50/70 p-4 text-xs text-stone-600">
-                  No requirements posted yet for this MSME. Click &ldquo;Post Requirement&rdquo; to
-                  create one.
+                  {t("empty.requirementsTitle")}
                 </p>
               )}
               {msmeJobs.map((job) => {
@@ -551,16 +546,20 @@ export default function MsmePortalPage() {
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-stone-600">
-                      {job.requiredTrade} &bull; {job.durationDays} {pack.daysLabel} &bull; ₹
-                      {job.dailyWageInr}/day
+                      {job.requiredTrade} &bull; {job.durationDays} {t("common.days")} &bull; ₹
+                      {job.dailyWageInr}
+                      {t("common.perDay")}
                     </p>
                     <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500">
                       <span>
-                        <Calendar className="mr-1 inline h-3 w-3" />
+                        <Calendar className="mr-1 inline h-3 w-3" aria-hidden="true" />
                         {job.startDate} &rarr; {job.endDate}
                       </span>
                       <span className="font-semibold text-orange-700">
-                        Hired {job.workersHired}/{job.workersNeeded}
+                        {t("msme.hiredProgress", {
+                          hired: job.workersHired,
+                          needed: job.workersNeeded,
+                        })}
                       </span>
                     </div>
                   </button>
@@ -572,8 +571,8 @@ export default function MsmePortalPage() {
           {/* Digital Work Agreements List */}
           <div id="agreements" className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
             <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <FileSignature className="h-4 w-4 text-orange-700" />
-              {pack.agreementsHeading} ({msmeAgreements.length})
+              <FileSignature className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              {t("msme.agreementsHeading")} ({msmeAgreements.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeAgreements.map((agr) => (
@@ -597,17 +596,17 @@ export default function MsmePortalPage() {
                   </div>
                   <p className="mt-1 font-semibold text-stone-900">{agr.workerName}</p>
                   <p className="text-stone-500">
-                    {agr.durationDays} {pack.daysLabel} &bull; ₹
-                    {agr.totalWageInr.toLocaleString("en-IN")} total
+                    {agr.durationDays} {t("common.days")} &bull; ₹
+                    {agr.totalWageInr.toLocaleString("en-IN")} {t("msme.totalLabel")}
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveAgreement(agr)}
-                    className="mt-2 w-full rounded-lg bg-orange-50 px-3 py-1.5 font-semibold text-orange-900 ring-1 ring-orange-200 hover:bg-orange-100"
+                    className="mt-2 min-h-[40px] w-full rounded-lg bg-orange-50 px-3 py-1.5 font-semibold text-orange-900 ring-1 ring-orange-200 hover:bg-orange-100"
                   >
                     {agr.status === "active"
-                      ? "Sign Off Completion & Endorse"
-                      : "Open Bilingual Contract"}
+                      ? t("msme.signOffCompletion")
+                      : t("msme.openContract")}
                   </button>
                 </div>
               ))}
@@ -617,16 +616,14 @@ export default function MsmePortalPage() {
           {/* Pay-Per-Successful-Hire Billing Ledger (₹99-₹199) */}
           <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
             <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <Receipt className="h-4 w-4 text-orange-700" />
-              Facilitation Billing (₹99–₹199/Hire)
+              <Receipt className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              {t("msme.billingHeading")}
             </h2>
-            <p className="mt-0.5 text-[11px] text-stone-500">
-              ₹0 job posting fee &bull; Charged only after confirmed placement
-            </p>
+            <p className="mt-0.5 text-[11px] text-stone-500">{t("msme.billingSubheading")}</p>
             <div className="mt-3 space-y-2.5">
               {msmeInvoices.length === 0 ? (
                 <p className="rounded-xl bg-orange-50/50 p-3 text-xs text-stone-500">
-                  No facilitation invoices yet.
+                  {t("empty.invoicesTitle")}
                 </p>
               ) : (
                 msmeInvoices.map((inv) => (
@@ -643,7 +640,7 @@ export default function MsmePortalPage() {
                             : "bg-amber-100 text-amber-900"
                         }`}
                       >
-                        {inv.status}
+                        {inv.status === "paid" ? t("common.paid") : t("common.pending")}
                       </span>
                     </div>
                     <p className="mt-1 font-semibold text-stone-900">
@@ -654,14 +651,14 @@ export default function MsmePortalPage() {
                       <button
                         type="button"
                         onClick={() => handlePayInvoice(inv)}
-                        className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3 py-1.5 font-semibold text-white hover:bg-orange-700"
+                        className="mt-2 inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3 py-1.5 font-semibold text-white hover:bg-orange-700"
                       >
-                        <CreditCard className="h-3.5 w-3.5" />
-                        Pay ₹{inv.amountInr} via UPI / Razorpay
+                        <CreditCard className="h-3.5 w-3.5" aria-hidden="true" />
+                        {t("msme.payViaUpi", { amount: inv.amountInr })}
                       </button>
                     ) : (
                       <p className="mt-1.5 font-mono text-[10px] text-emerald-700">
-                        Paid &bull; {inv.transactionRef}
+                        {t("msme.paidRef", { ref: inv.transactionRef ?? "" })}
                       </p>
                     )}
                   </div>
@@ -677,27 +674,32 @@ export default function MsmePortalPage() {
             <>
               <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="flex items-center gap-2">
-                    <Search className="h-4 w-4 text-orange-700" />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Search className="h-4 w-4 text-orange-700" aria-hidden="true" />
                     <h2 className="font-bold text-stone-900">
-                      {pack.matchedWorkersHeading} ({matches.length})
+                      {t("msme.matchedWorkersHeading")} ({matches.length})
                     </h2>
                     <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-mono text-orange-800 ring-1 ring-orange-200">
-                      <Cpu className="h-3 w-3" />
+                      <Cpu className="h-3 w-3" aria-hidden="true" />
                       {matchEngineName}
                     </span>
                   </div>
                   <p className="mt-0.5 text-xs text-stone-500">
-                    Filtered by trade competency ({selectedJob.requiredTrade}), calendar slots (
-                    {selectedJob.startDate} to {selectedJob.endDate}), and {radiusFilter} km radius
+                    {t("msme.filterSummary", {
+                      trade: selectedJob.requiredTrade,
+                      start: selectedJob.startDate,
+                      end: selectedJob.endDate,
+                      radius: radiusFilter,
+                    })}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-semibold text-stone-700">
-                    Radius: {radiusFilter} km
+                  <label htmlFor="radius-slider" className="text-xs font-semibold text-stone-700">
+                    {t("msme.radiusLabel", { radius: radiusFilter })}
                   </label>
                   <input
+                    id="radius-slider"
                     type="range"
                     min={2}
                     max={15}
@@ -718,12 +720,11 @@ export default function MsmePortalPage() {
 
               {loadingMatches ? (
                 <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
-                  Running hyperlocal multi-factor matching...
+                  {t("msme.runningMatcher")}
                 </div>
               ) : matches.length === 0 ? (
                 <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
-                  No verified workers matched within {radiusFilter} km. Try expanding the commute
-                  radius up to 15 km.
+                  {t("msme.noMatchesInRadius", { radius: radiusFilter })}
                 </div>
               ) : (
                 <div className="space-y-3">
@@ -737,18 +738,21 @@ export default function MsmePortalPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-base font-bold text-stone-900">{m.name}</h3>
                             <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 ring-1 ring-orange-200">
-                              <CheckCircle2 className="h-3 w-3" />
+                              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                               {m.experienceTier} ({m.experienceYears} yrs)
                             </span>
                             <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200">
-                              <Star className="h-3 w-3 fill-amber-400 text-amber-500" />
-                              {m.trustRating} ({m.completedJobsCount} jobs)
+                              <Star className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
+                              {m.trustRating} ({m.completedJobsCount})
                             </span>
                           </div>
 
                           <p className="text-xs text-stone-600">
-                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-orange-700" />
-                            <strong>{m.distanceKm} km</strong> away &bull; {m.locality} &bull;{" "}
+                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+                            <strong>
+                              {m.distanceKm} {t("common.km")}
+                            </strong>{" "}
+                            &bull; {m.locality} &bull;{" "}
                             <span className="text-stone-500">{m.verificationSource}</span>
                           </p>
 
@@ -769,8 +773,13 @@ export default function MsmePortalPage() {
                               }`}
                             >
                               {m.availability.fullyAvailable
-                                ? `100% Free (${m.availability.availableDays}/${m.availability.totalDays} days)`
-                                : `Conflict on ${m.availability.conflicts.join(", ")}`}
+                                ? t("msme.fullyFreeLabel", {
+                                    available: m.availability.availableDays,
+                                    total: m.availability.totalDays,
+                                  })
+                                : t("msme.conflictOnLabel", {
+                                    dates: m.availability.conflicts.join(", "),
+                                  })}
                             </span>
                           </div>
                         </div>
@@ -781,35 +790,44 @@ export default function MsmePortalPage() {
                               {m.matchScore}%
                             </span>
                             <p className="text-[11px] text-stone-500">
-                              Match Score &bull; ₹{m.dailyRateInr}/day
+                              {t("msme.matchScoreLabel")} &bull; ₹{m.dailyRateInr}
+                              {t("common.perDay")}
                             </p>
                           </div>
 
                           <div className="flex flex-wrap gap-2">
                             <Link
                               href={`/passport/${m.passportCode}`}
-                              className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-orange-50"
+                              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-orange-50"
                             >
-                              <Award className="h-3.5 w-3.5 text-amber-600" />
-                              Skill Passport
+                              <Award className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                              {t("msme.skillPassportBtn")}
                             </Link>
                             <button
                               type="button"
                               onClick={() => handleIssueAgreement(m)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
+                              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-orange-700"
                             >
-                              <FileSignature className="h-3.5 w-3.5" />
-                              {pack.issueWorkOrderBtn}
+                              <FileSignature className="h-3.5 w-3.5" aria-hidden="true" />
+                              {t("msme.issueWorkOrder")}
                             </button>
                           </div>
                         </div>
                       </div>
 
                       <div className="mt-3 grid grid-cols-4 gap-2 border-t border-orange-100 pt-2.5 text-center text-[11px] text-stone-600">
-                        <div>Skill: {m.breakdown.skillScore}/40</div>
-                        <div>Proximity: {m.breakdown.proximityScore}/25</div>
-                        <div>Calendar: {m.breakdown.availabilityScore}/25</div>
-                        <div>Trust: {m.breakdown.trustScore}/10</div>
+                        <div>
+                          {t("msme.skillMetric")}: {m.breakdown.skillScore}/40
+                        </div>
+                        <div>
+                          {t("msme.proximityMetric")}: {m.breakdown.proximityScore}/25
+                        </div>
+                        <div>
+                          {t("msme.calendarMetric")}: {m.breakdown.availabilityScore}/25
+                        </div>
+                        <div>
+                          {t("msme.trustMetric")}: {m.breakdown.trustScore}/10
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -819,8 +837,8 @@ export default function MsmePortalPage() {
               {/* Recent WhatsApp / SMS Alert Outbox */}
               <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
                 <h3 className="flex items-center gap-2 text-sm font-bold text-stone-900">
-                  <MessageSquare className="h-4 w-4 text-orange-700" />
-                  WhatsApp / SMS Alert Dispatch Outbox
+                  <MessageSquare className="h-4 w-4 text-orange-700" aria-hidden="true" />
+                  {t("msme.alertsHeading")}
                 </h3>
                 <div className="mt-3 space-y-2">
                   {notifications.slice(0, 4).map((n) => (
@@ -835,7 +853,9 @@ export default function MsmePortalPage() {
                       </div>
                       <span className="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200">
                         {n.channel.toUpperCase()} &bull;{" "}
-                        {n.deliveryMode === "live_api" ? "Live" : "Sandbox"}
+                        {n.deliveryMode === "live_api"
+                          ? t("msme.liveMode")
+                          : t("msme.sandboxMode")}
                       </span>
                     </div>
                   ))}
@@ -844,7 +864,7 @@ export default function MsmePortalPage() {
             </>
           ) : (
             <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-10 text-center text-sm text-stone-500">
-              Select or post a job requirement on the left to run the hyperlocal matching engine.
+              {t("msme.selectJobHint")}
             </div>
           )}
         </div>

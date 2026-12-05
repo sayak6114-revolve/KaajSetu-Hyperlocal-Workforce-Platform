@@ -7,6 +7,7 @@ import {
 } from "@/lib/auth";
 import {
   createOtpSession,
+  getWorkerByIdOrCode,
   listMsmes,
   listWorkers,
   logNotification,
@@ -17,7 +18,11 @@ import { UserRole } from "@/lib/types";
 export async function GET(req: NextRequest) {
   const token = req.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = verifySessionToken(token);
-  return NextResponse.json({ session });
+  const preferredLanguage =
+    session?.role === "worker"
+      ? getWorkerByIdOrCode(session.entityId)?.preferredLanguage ?? null
+      : null;
+  return NextResponse.json({ session, preferredLanguage });
 }
 
 export async function POST(req: NextRequest) {

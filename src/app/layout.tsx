@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
+import { Footer } from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { PwaRegister } from "@/components/PwaRegister";
-import { getServerSession } from "@/lib/server-auth";
+import { getServerLanguage, getServerSession } from "@/lib/server-auth";
 
 export const metadata: Metadata = {
   title: "KaajSetu — Hyperlocal Workforce Platform for MSMEs & Skilled Workers",
@@ -37,24 +39,21 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialSession = await getServerSession();
+  const [initialSession, initialLang] = await Promise.all([
+    getServerSession(),
+    getServerLanguage(),
+  ]);
+
   return (
-    <html lang="en">
+    <html lang={initialLang}>
       <body className="min-h-screen flex flex-col bg-[#FFF9F2] text-stone-900">
         <PwaRegister />
         <AuthProvider initialSession={initialSession}>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <footer className="no-print border-t border-orange-200 bg-[#FFFDF9] py-5 text-xs text-stone-600">
-            <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <p className="font-semibold text-orange-900">
-                KaajSetu • Hyperlocal Workforce Platform (Howrah • Bhagalpur • Adityapur)
-              </p>
-              <p>
-                Seva First Innovation Challenge 2026 • OpenStreetMap + Portable Skill Passport + Bilingual Digital Agreements
-              </p>
-            </div>
-          </footer>
+          <LanguageProvider initialLang={initialLang}>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </LanguageProvider>
         </AuthProvider>
       </body>
     </html>
