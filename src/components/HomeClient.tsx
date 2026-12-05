@@ -104,14 +104,14 @@ export function HomeClient({
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-stone-900">{t("home.clustersTitle")}</h2>
-            <p className="text-sm text-stone-600">{t("home.clustersSubtitle")}</p>
+            <h2 className="text-xl font-bold text-stone-900 dark:text-stone-100">{t("home.clustersTitle")}</h2>
+            <p className="text-sm text-stone-600 dark:text-stone-400">{t("home.clustersSubtitle")}</p>
           </div>
           <Link
             href="/demo"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-orange-200 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-orange-50"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-orange-200 bg-[#FFFDF9] px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-orange-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
           >
-            <BarChart3 className="h-4 w-4 text-orange-700" aria-hidden="true" />
+            <BarChart3 className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
             {t("home.ctaPassport")}
           </Link>
         </div>
@@ -122,18 +122,18 @@ export function HomeClient({
             return (
               <div
                 key={cluster.id}
-                className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs"
+                className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs dark:border-stone-800 dark:bg-stone-900"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
                         <MapPin className="h-3 w-3" aria-hidden="true" />
                         {cluster.state}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-bold text-stone-900">{cluster.name}</h3>
-                    <p className="text-xs text-stone-500">{cluster.dicOfficeName}</p>
+                    <h3 className="mt-2 font-bold text-stone-900 dark:text-stone-100">{cluster.name}</h3>
+                    <p className="text-xs text-stone-500 dark:text-stone-400">{cluster.dicOfficeName}</p>
                   </div>
                 </div>
 
@@ -141,25 +141,25 @@ export function HomeClient({
                   {cluster.dominantTrades.slice(0, 4).map((trade) => (
                     <span
                       key={trade}
-                      className="rounded-md bg-orange-50 px-2 py-1 text-[11px] font-medium text-stone-700 ring-1 ring-orange-100"
+                      className="rounded-md bg-orange-50 px-2 py-1 text-[11px] font-medium text-stone-700 ring-1 ring-orange-100 dark:bg-stone-800 dark:text-stone-300 dark:ring-stone-700"
                     >
                       {trade}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-orange-100 pt-3 text-center text-xs">
+                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-orange-100 pt-3 text-center text-xs dark:border-stone-800">
                   <div>
-                    <p className="text-stone-500">{t("home.clusterWorkers")}</p>
-                    <p className="font-bold text-stone-900">{stats?.verifiedWorkers ?? 0}</p>
+                    <p className="text-stone-500 dark:text-stone-400">{t("home.clusterWorkers")}</p>
+                    <p className="font-bold text-stone-900 dark:text-stone-100">{stats?.verifiedWorkers ?? 0}</p>
                   </div>
                   <div>
-                    <p className="text-stone-500">{t("home.clusterMsmes")}</p>
-                    <p className="font-bold text-stone-900">{stats?.msmes ?? 0}</p>
+                    <p className="text-stone-500 dark:text-stone-400">{t("home.clusterMsmes")}</p>
+                    <p className="font-bold text-stone-900 dark:text-stone-100">{stats?.msmes ?? 0}</p>
                   </div>
                   <div>
-                    <p className="text-stone-500">{t("home.clusterJobs")}</p>
-                    <p className="font-bold text-stone-900">{stats?.jobsPosted ?? 0}</p>
+                    <p className="text-stone-500 dark:text-stone-400">{t("home.clusterJobs")}</p>
+                    <p className="font-bold text-stone-900 dark:text-stone-100">{stats?.jobsPosted ?? 0}</p>
                   </div>
                 </div>
               </div>
@@ -169,27 +169,27 @@ export function HomeClient({
       </section>
 
       {/* Architecture & Sustainability */}
-      <section className="grid gap-6 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 lg:grid-cols-2">
+      <section className="grid gap-6 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 lg:grid-cols-2 dark:border-stone-800 dark:bg-stone-900">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-orange-700">
+          <div className="flex items-center gap-2 text-orange-700 dark:text-orange-400">
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            <h3 className="font-bold text-stone-900">{t("home.trustTitle")}</h3>
+            <h3 className="font-bold text-stone-900 dark:text-stone-100">{t("home.trustTitle")}</h3>
           </div>
-          <ul className="space-y-2 text-sm text-stone-600">
+          <ul className="space-y-2 text-sm text-stone-600 dark:text-stone-300">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
               <span>
                 <strong>{t("home.trustMsmeTitle")}</strong> {t("home.trustMsmeBody")}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
               <span>
                 <strong>{t("home.trustWorkerTitle")}</strong> {t("home.trustWorkerBody")}
               </span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" aria-hidden="true" />
               <span>
                 <strong>{t("home.trustDisputeTitle")}</strong> {t("home.trustDisputeBody")}
               </span>
@@ -197,24 +197,24 @@ export function HomeClient({
           </ul>
         </div>
 
-        <div className="space-y-3 rounded-xl border border-orange-100 bg-orange-50/70 p-5">
-          <div className="flex items-center gap-2 text-amber-800">
+        <div className="space-y-3 rounded-xl border border-orange-100 bg-orange-50/70 p-5 dark:border-stone-800 dark:bg-stone-800/60">
+          <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
             <FileCheck2 className="h-5 w-5" aria-hidden="true" />
-            <h3 className="font-bold text-stone-900">{t("home.modelTitle")}</h3>
+            <h3 className="font-bold text-stone-900 dark:text-stone-100">{t("home.modelTitle")}</h3>
           </div>
-          <p className="text-sm text-stone-700">{t("home.modelBody")}</p>
+          <p className="text-sm text-stone-700 dark:text-stone-300">{t("home.modelBody")}</p>
           <div className="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
-            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200">
-              <p className="text-stone-500">{t("home.jobPostingLabel")}</p>
-              <p className="font-bold text-orange-700">{t("common.free")}</p>
+            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200 dark:bg-stone-900 dark:ring-stone-700">
+              <p className="text-stone-500 dark:text-stone-400">{t("home.jobPostingLabel")}</p>
+              <p className="font-bold text-orange-700 dark:text-orange-400">{t("common.free")}</p>
             </div>
-            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200">
-              <p className="text-stone-500">{t("home.perHireFeeLabel")}</p>
-              <p className="font-bold text-stone-900">₹99–₹199</p>
+            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200 dark:bg-stone-900 dark:ring-stone-700">
+              <p className="text-stone-500 dark:text-stone-400">{t("home.perHireFeeLabel")}</p>
+              <p className="font-bold text-stone-900 dark:text-stone-100">₹99–₹199</p>
             </div>
-            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200">
-              <p className="text-stone-500">{t("home.workerAccessLabel")}</p>
-              <p className="font-bold text-orange-700">{t("common.free")}</p>
+            <div className="rounded-lg bg-[#FFFDF9] p-2.5 ring-1 ring-orange-200 dark:bg-stone-900 dark:ring-stone-700">
+              <p className="text-stone-500 dark:text-stone-400">{t("home.workerAccessLabel")}</p>
+              <p className="font-bold text-orange-700 dark:text-orange-400">{t("common.free")}</p>
             </div>
           </div>
         </div>

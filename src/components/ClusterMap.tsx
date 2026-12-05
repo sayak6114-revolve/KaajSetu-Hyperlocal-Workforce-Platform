@@ -99,13 +99,13 @@ export function ClusterMap({
   }, [centerLat, centerLng, msmeName, radiusKm, matches]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFFDF9]">
-      <div className="flex items-center justify-between border-b border-orange-100 bg-orange-50/80 px-3.5 py-2.5 text-xs">
-        <div className="flex items-center gap-1.5 font-semibold text-stone-800">
-          <MapPin className="h-4 w-4 text-orange-700" aria-hidden="true" />
+    <div className="overflow-hidden rounded-xl border border-orange-200 bg-[#FFFDF9] dark:border-stone-800 dark:bg-stone-900">
+      <div className="flex items-center justify-between border-b border-orange-100 bg-orange-50/80 px-3.5 py-2.5 text-xs dark:border-stone-800 dark:bg-stone-800/80">
+        <div className="flex items-center gap-1.5 font-semibold text-stone-800 dark:text-stone-100">
+          <MapPin className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
           {t("map.title")} ({radiusKm} {t("common.km")})
         </div>
-        <div className="flex items-center gap-3 text-[11px] text-stone-700">
+        <div className="flex items-center gap-3 text-[11px] text-stone-700 dark:text-stone-300">
           <span className="flex items-center gap-1">
             <span className="h-2.5 w-2.5 rounded-full bg-[#9a3412]" /> {t("auth.roleMsme")}
           </span>
@@ -118,11 +118,11 @@ export function ClusterMap({
         </div>
       </div>
 
-      <div className="relative h-64 w-full bg-orange-50/40">
-        <div ref={containerRef} className="h-full w-full z-0" />
+      <div className="relative h-64 w-full bg-orange-50/40 dark:bg-stone-950/60">
+        <div ref={containerRef} className="z-0 h-full w-full dark:brightness-90 dark:contrast-105" />
         {tileError && (
-          <div className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center gap-1.5 rounded-md bg-[#FFFDF9]/95 px-2.5 py-1 text-[11px] font-medium text-stone-700 shadow ring-1 ring-orange-200">
-            <Radar className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+          <div className="pointer-events-none absolute bottom-2 right-2 z-10 flex items-center gap-1.5 rounded-md bg-[#FFFDF9]/95 px-2.5 py-1 text-[11px] font-medium text-stone-700 shadow ring-1 ring-orange-200 dark:bg-stone-900/95 dark:text-stone-200 dark:ring-stone-700">
+            <Radar className="h-3.5 w-3.5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
             {t("map.tileFallback")}
           </div>
         )}

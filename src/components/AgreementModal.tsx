@@ -87,23 +87,23 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 p-4 backdrop-blur-xs dark:bg-black/70">
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t("agreement.modalTitle")}
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-orange-200 bg-[#FFFDF9] shadow-xl"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-orange-200 bg-[#FFFDF9] shadow-xl dark:border-stone-800 dark:bg-stone-900"
       >
-        <div className="flex items-center justify-between border-b border-orange-200 bg-orange-50/70 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-orange-200 bg-orange-50/70 px-6 py-4 dark:border-stone-800 dark:bg-stone-800/70">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-400">
               <FileText className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-bold text-stone-900">{t("agreement.modalTitle")}</h3>
-              <p className="text-xs text-stone-600">
+              <h3 className="font-bold text-stone-900 dark:text-stone-100">{t("agreement.modalTitle")}</h3>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 {agreement.agreementCode} &bull;{" "}
-                <span className="font-semibold uppercase text-orange-700">
+                <span className="font-semibold uppercase text-orange-700 dark:text-orange-400">
                   {agreement.status.replaceAll("_", " ")}
                 </span>
               </p>
@@ -113,7 +113,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
             type="button"
             onClick={onClose}
             aria-label={t("common.dismiss")}
-            className="min-h-[40px] min-w-[40px] rounded-lg p-1.5 text-stone-500 hover:bg-orange-100"
+            className="min-h-[40px] min-w-[40px] rounded-lg p-1.5 text-stone-500 hover:bg-orange-100 dark:text-stone-400 dark:hover:bg-stone-700"
           >
             <X className="h-5 w-5" />
           </button>
@@ -124,80 +124,80 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
             <button
               type="button"
               onClick={speakTerms}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 hover:bg-amber-100 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-900/50"
             >
               <Volume2 className="h-4 w-4" aria-hidden="true" />
               {t("agreement.voiceSummaryBtn")}
             </button>
           </div>
 
-          <div className="grid gap-3 rounded-xl border border-orange-200 bg-orange-50/50 p-4 sm:grid-cols-2">
+          <div className="grid gap-3 rounded-xl border border-orange-200 bg-orange-50/50 p-4 sm:grid-cols-2 dark:border-stone-800 dark:bg-stone-800/60">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
                 {t("agreement.employerLabel")}
               </p>
-              <p className="font-semibold text-stone-900">{agreement.msmeName}</p>
-              <p className="text-xs font-medium text-orange-700">{agreement.msmeUdyamId}</p>
+              <p className="font-semibold text-stone-900 dark:text-stone-100">{agreement.msmeName}</p>
+              <p className="text-xs font-medium text-orange-700 dark:text-orange-400">{agreement.msmeUdyamId}</p>
             </div>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-400">
                 {t("agreement.workerLabel")}
               </p>
-              <p className="font-semibold text-stone-900">{agreement.workerName}</p>
-              <p className="text-xs text-stone-600">
+              <p className="font-semibold text-stone-900 dark:text-stone-100">{agreement.workerName}</p>
+              <p className="text-xs text-stone-600 dark:text-stone-400">
                 {agreement.workerPassportCode} &bull; {agreement.workerTrade}
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-xl border border-orange-200 bg-white p-3">
-              <p className="text-xs text-stone-500">{t("agreement.durationLabel")}</p>
-              <p className="text-lg font-bold text-stone-900">
+            <div className="rounded-xl border border-orange-200 bg-white p-3 dark:border-stone-800 dark:bg-stone-800/80">
+              <p className="text-xs text-stone-500 dark:text-stone-400">{t("agreement.durationLabel")}</p>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-100">
                 {agreement.durationDays} {t("common.days")}
               </p>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-[11px] text-stone-500 dark:text-stone-400">
                 {agreement.startDate} &rarr; {agreement.endDate}
               </p>
             </div>
-            <div className="rounded-xl border border-orange-200 bg-white p-3">
-              <p className="text-xs text-stone-500">{t("agreement.dailyWageLabel")}</p>
-              <p className="text-lg font-bold text-stone-900">₹{agreement.dailyWageInr}</p>
+            <div className="rounded-xl border border-orange-200 bg-white p-3 dark:border-stone-800 dark:bg-stone-800/80">
+              <p className="text-xs text-stone-500 dark:text-stone-400">{t("agreement.dailyWageLabel")}</p>
+              <p className="text-lg font-bold text-stone-900 dark:text-stone-100">₹{agreement.dailyWageInr}</p>
             </div>
-            <div className="rounded-xl border border-orange-300 bg-orange-50 p-3">
-              <p className="text-xs font-medium text-orange-800">
+            <div className="rounded-xl border border-orange-300 bg-orange-50 p-3 dark:border-orange-800/60 dark:bg-orange-950/40">
+              <p className="text-xs font-medium text-orange-800 dark:text-orange-300">
                 {t("agreement.totalValueLabel")}
               </p>
-              <p className="text-lg font-bold text-orange-900">
+              <p className="text-lg font-bold text-orange-900 dark:text-orange-200">
                 ₹{agreement.totalWageInr.toLocaleString("en-IN")}
               </p>
             </div>
           </div>
 
-          <div className="space-y-3 rounded-xl border border-orange-200 bg-white p-4">
+          <div className="space-y-3 rounded-xl border border-orange-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-800/80">
             <div>
-              <p className="text-xs font-semibold uppercase text-stone-500">
+              <p className="text-xs font-semibold uppercase text-stone-500 dark:text-stone-400">
                 {lang === "en" ? t("agreement.englishScopeLabel") : t("agreement.localScopeLabel")}
               </p>
-              <p className="mt-1 text-sm font-medium text-stone-900">
+              <p className="mt-1 text-sm font-medium text-stone-900 dark:text-stone-100">
                 {lang === "en" ? agreement.scopeEn : agreement.scopeLocal}
               </p>
             </div>
-            <p className="flex items-center gap-1.5 text-xs text-stone-500">
-              <ShieldCheck className="h-4 w-4 text-orange-700" aria-hidden="true" />
+            <p className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+              <ShieldCheck className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
               {t("agreement.guaranteeLabel")}
             </p>
           </div>
 
           {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:bg-red-950/40 dark:text-red-300">
               {error}
             </p>
           )}
 
           {agreement.status === "pending_worker_otp" && (
-            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4">
-              <p className="text-sm font-semibold text-amber-950">
+            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-800/60 dark:bg-amber-950/40">
+              <p className="text-sm font-semibold text-amber-950 dark:text-amber-200">
                 {t("agreement.otpPromptLabel")}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -207,7 +207,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                   onChange={(e) => setOtp(e.target.value)}
                   maxLength={6}
                   inputMode="numeric"
-                  className="min-h-[44px] w-36 rounded-lg border border-amber-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-stone-900"
+                  className="min-h-[44px] w-36 rounded-lg border border-amber-300 bg-white px-3 py-2 font-mono text-sm font-semibold text-stone-900 dark:border-amber-800 dark:bg-stone-900 dark:text-stone-100"
                   placeholder="123456"
                 />
                 <button
@@ -223,9 +223,9 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
           )}
 
           {agreement.status === "active" && (
-            <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50/70 p-4">
+            <div className="space-y-3 rounded-xl border border-orange-200 bg-orange-50/70 p-4 dark:border-stone-800 dark:bg-stone-800/60">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-medium text-stone-700">
+                <span className="text-xs font-medium text-stone-700 dark:text-stone-300">
                   {t("agreement.ratingLabel")}:
                 </span>
                 {[1, 2, 3, 4, 5].map((star) => (
@@ -238,7 +238,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                   >
                     <Star
                       className={`h-5 w-5 ${
-                        star <= rating ? "fill-amber-400 text-amber-500" : "text-stone-300"
+                        star <= rating ? "fill-amber-400 text-amber-500" : "text-stone-300 dark:text-stone-600"
                       }`}
                     />
                   </button>
@@ -248,7 +248,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                 <div>
                   <label
                     htmlFor="agreement-endorsement"
-                    className="block text-xs font-medium text-stone-700"
+                    className="block text-xs font-medium text-stone-700 dark:text-stone-300"
                   >
                     {t("agreement.endorsementLabel")}
                   </label>
@@ -257,7 +257,7 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
                     rows={2}
                     value={endorsement}
                     onChange={(e) => setEndorsement(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900"
+                    className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100"
                   />
                 </div>
               )}
@@ -274,12 +274,12 @@ export function AgreementModal({ agreement, mode, onClose, onUpdated }: Agreemen
           )}
 
           {agreement.status === "completed" && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
               <p className="font-semibold">
                 {agreement.agreementCode} &bull; {agreement.endorsementOtpCode}
               </p>
               {agreement.employerEndorsement && (
-                <p className="mt-1 text-xs italic text-emerald-800">
+                <p className="mt-1 text-xs italic text-emerald-800 dark:text-emerald-300">
                   &ldquo;{agreement.employerEndorsement}&rdquo;
                 </p>
               )}

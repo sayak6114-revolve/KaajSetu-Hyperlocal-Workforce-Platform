@@ -9,6 +9,10 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     footerRight:
       "Seva First Innovation Challenge 2026 • OpenStreetMap + Portable Skill Passport + Bilingual Digital Agreements",
     languageLabel: "Language",
+    themeLabel: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "System",
     dismiss: "Dismiss",
     ok: "OK",
     cancel: "Cancel",

@@ -10,6 +10,10 @@ export const HI_TRANSLATIONS: TranslationDictionary = {
     footerRight:
       "सेवा फर्स्ट इनोवेशन चैलेंज 2026 • ओपनस्ट्रीटमैप + स्किल पासपोर्ट + द्विभाषी डिजिटल अनुबंध",
     languageLabel: "भाषा",
+    themeLabel: "थीम",
+    themeLight: "लाइट",
+    themeDark: "डार्क",
+    themeSystem: "सिस्टम",
     dismiss: "बंद करें",
     ok: "ठीक है",
     cancel: "रद्द करें",

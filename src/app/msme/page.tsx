@@ -245,16 +245,16 @@ export default function MsmePortalPage() {
       {toast && (
         <div
           role="status"
-          className="flex items-center justify-between rounded-xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-950"
+          className="flex items-center justify-between rounded-xl border border-orange-300 bg-orange-50 px-4 py-3 text-sm font-medium text-orange-950 dark:border-orange-800/60 dark:bg-orange-950/40 dark:text-orange-200"
         >
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-orange-700" aria-hidden="true" />
+            <MessageSquare className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
             {toast}
           </div>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="min-h-[36px] px-2 text-xs font-bold text-orange-700 hover:underline"
+            className="min-h-[36px] px-2 text-xs font-bold text-orange-700 hover:underline dark:text-orange-300"
           >
             {t("common.dismiss")}
           </button>
@@ -262,28 +262,28 @@ export default function MsmePortalPage() {
       )}
 
       {/* Top MSME Header & Switcher */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs lg:flex-row lg:items-center lg:justify-between dark:border-stone-800 dark:bg-stone-900">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-400">
               <Building2 className="h-5 w-5" aria-hidden="true" />
             </span>
-            <h1 className="text-xl font-bold text-stone-900">{t("msme.portalTitle")}</h1>
+            <h1 className="text-xl font-bold text-stone-900 dark:text-stone-100">{t("msme.portalTitle")}</h1>
             {selectedMsme?.verified ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800/60">
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("msme.udyamVerifiedLabel", { id: selectedMsme.udyamId })}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-800/60">
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 {t("msme.verificationPendingLabel")}
               </span>
             )}
           </div>
-          <p className="text-xs text-stone-600">{t("msme.portalSubtitle")}</p>
+          <p className="text-xs text-stone-600 dark:text-stone-400">{t("msme.portalSubtitle")}</p>
           {selectedMsme && (
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-500 dark:text-stone-400">
               {selectedMsme.address} &bull; {selectedMsme.gstNumber} &bull;{" "}
               <strong>{selectedMsme.trustRating}/5</strong> ({selectedMsme.totalHires})
             </p>
@@ -298,7 +298,7 @@ export default function MsmePortalPage() {
               setSelectedMsmeId(e.target.value);
               setSelectedJobId("");
             }}
-            className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/50 px-3 py-2 text-sm font-medium text-stone-800"
+            className="min-h-[44px] rounded-xl border border-orange-200 bg-orange-50/50 px-3 py-2 text-sm font-medium text-stone-800 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
           >
             {msmes.map((m) => (
               <option key={m.id} value={m.id}>
@@ -323,24 +323,24 @@ export default function MsmePortalPage() {
         <form
           id="post"
           onSubmit={handlePostJob}
-          className="grid gap-4 rounded-2xl border border-orange-300 bg-[#FFFDF9] p-6 shadow-sm md:grid-cols-3"
+          className="grid gap-4 rounded-2xl border border-orange-300 bg-[#FFFDF9] p-6 shadow-sm md:grid-cols-3 dark:border-stone-800 dark:bg-stone-900"
         >
           <div className="md:col-span-3 flex items-center justify-between">
             <div>
-              <h2 className="font-bold text-stone-900">{t("msme.postRequirement")}</h2>
-              <p className="text-xs text-stone-500">{t("msme.postFormSubtitle")}</p>
+              <h2 className="font-bold text-stone-900 dark:text-stone-100">{t("msme.postRequirement")}</h2>
+              <p className="text-xs text-stone-500 dark:text-stone-400">{t("msme.postFormSubtitle")}</p>
             </div>
             <button
               type="button"
               onClick={() => setShowPostForm(false)}
-              className="min-h-[36px] px-2 text-xs font-semibold text-stone-500 hover:text-stone-800"
+              className="min-h-[36px] px-2 text-xs font-semibold text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"
             >
               {t("msme.cancelPost")}
             </button>
           </div>
 
           <div className="md:col-span-2">
-            <label htmlFor="msme-job-title" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-job-title" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.jobTitleLabel")}
             </label>
             <input
@@ -349,19 +349,19 @@ export default function MsmePortalPage() {
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
 
           <div>
-            <label htmlFor="msme-trade" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-trade" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.tradeCategoryLabel")}
             </label>
             <select
               id="msme-trade"
               value={requiredTrade}
               onChange={(e) => setRequiredTrade(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             >
               <option>Machine Operator</option>
               <option>Lathe &amp; CNC Operator</option>
@@ -374,7 +374,7 @@ export default function MsmePortalPage() {
           </div>
 
           <div className="md:col-span-2">
-            <label htmlFor="msme-skills" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-skills" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.requiredSkillsLabel")}
             </label>
             <input
@@ -382,19 +382,19 @@ export default function MsmePortalPage() {
               type="text"
               value={requiredSkills}
               onChange={(e) => setRequiredSkills(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
 
           <div>
-            <label htmlFor="msme-tier" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-tier" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.experienceTierLabel")}
             </label>
             <select
               id="msme-tier"
               value={experienceTier}
               onChange={(e) => setExperienceTier(e.target.value as ExperienceTier)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             >
               <option value="Helper">Helper</option>
               <option value="Skilled">Skilled</option>
@@ -404,7 +404,7 @@ export default function MsmePortalPage() {
           </div>
 
           <div>
-            <label htmlFor="msme-start" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-start" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.startDateLabel")}
             </label>
             <input
@@ -413,12 +413,12 @@ export default function MsmePortalPage() {
               required
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
 
           <div>
-            <label htmlFor="msme-end" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-end" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.endDateLabel")}
             </label>
             <input
@@ -427,13 +427,13 @@ export default function MsmePortalPage() {
               required
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label htmlFor="msme-workers-count" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="msme-workers-count" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("msme.workersCountLabel")}
               </label>
               <input
@@ -443,11 +443,11 @@ export default function MsmePortalPage() {
                 max={20}
                 value={workersNeeded}
                 onChange={(e) => setWorkersNeeded(Number(e.target.value))}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
             <div>
-              <label htmlFor="msme-wage" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="msme-wage" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("msme.wagePerDayLabel")}
               </label>
               <input
@@ -457,11 +457,11 @@ export default function MsmePortalPage() {
                 step={10}
                 value={dailyWageInr}
                 onChange={(e) => setDailyWageInr(Number(e.target.value))}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
             <div>
-              <label htmlFor="msme-radius" className="block text-xs font-semibold text-stone-700">
+              <label htmlFor="msme-radius" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
                 {t("msme.radiusKmLabel")}
               </label>
               <input
@@ -471,13 +471,13 @@ export default function MsmePortalPage() {
                 max={15}
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm"
+                className="mt-1 min-h-[44px] w-full rounded-lg border border-orange-200 bg-white px-2.5 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
           </div>
 
           <div className="md:col-span-3">
-            <label htmlFor="msme-scope" className="block text-xs font-semibold text-stone-700">
+            <label htmlFor="msme-scope" className="block text-xs font-semibold text-stone-700 dark:text-stone-300">
               {t("msme.workScopeLabel")}
             </label>
             <textarea
@@ -485,7 +485,7 @@ export default function MsmePortalPage() {
               rows={2}
               value={scopeEn}
               onChange={(e) => setScopeEn(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-orange-200 bg-white px-3 py-2 text-sm text-stone-900 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
             />
           </div>
 
@@ -504,14 +504,14 @@ export default function MsmePortalPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Column */}
         <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
-            <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <Users className="h-4 w-4 text-orange-700" aria-hidden="true" />
+          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 dark:border-stone-800 dark:bg-stone-900">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+              <Users className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
               {t("msme.postedRequirementsHeading")} ({msmeJobs.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeJobs.length === 0 && (
-                <p className="rounded-xl bg-orange-50/70 p-4 text-xs text-stone-600">
+                <p className="rounded-xl bg-orange-50/70 p-4 text-xs text-stone-600 dark:bg-stone-800/70 dark:text-stone-400">
                   {t("empty.requirementsTitle")}
                 </p>
               )}
@@ -527,35 +527,35 @@ export default function MsmePortalPage() {
                     }}
                     className={`w-full rounded-xl border p-3.5 text-left transition ${
                       active
-                        ? "border-orange-600 bg-orange-50 ring-1 ring-orange-600"
-                        : "border-orange-200/80 bg-white hover:border-orange-400"
+                        ? "border-orange-600 bg-orange-50 ring-1 ring-orange-600 dark:border-orange-500 dark:bg-orange-950/40 dark:ring-orange-500"
+                        : "border-orange-200/80 bg-white hover:border-orange-400 dark:border-stone-800 dark:bg-stone-800/70 dark:hover:border-orange-600"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-bold text-stone-900">{job.title}</p>
+                      <p className="text-sm font-bold text-stone-900 dark:text-stone-100">{job.title}</p>
                       <span
                         className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                           job.status === "completed"
-                            ? "bg-emerald-100 text-emerald-800"
+                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
                             : job.status === "in_progress"
-                            ? "bg-amber-100 text-amber-900"
-                            : "bg-orange-100 text-orange-800"
+                            ? "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300"
+                            : "bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300"
                         }`}
                       >
                         {job.status.replace("_", " ")}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-stone-600">
+                    <p className="mt-1 text-xs text-stone-600 dark:text-stone-400">
                       {job.requiredTrade} &bull; {job.durationDays} {t("common.days")} &bull; ₹
                       {job.dailyWageInr}
                       {t("common.perDay")}
                     </p>
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500">
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
                       <span>
                         <Calendar className="mr-1 inline h-3 w-3" aria-hidden="true" />
                         {job.startDate} &rarr; {job.endDate}
                       </span>
-                      <span className="font-semibold text-orange-700">
+                      <span className="font-semibold text-orange-700 dark:text-orange-400">
                         {t("msme.hiredProgress", {
                           hired: job.workersHired,
                           needed: job.workersNeeded,
@@ -569,40 +569,40 @@ export default function MsmePortalPage() {
           </div>
 
           {/* Digital Work Agreements List */}
-          <div id="agreements" className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
-            <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <FileSignature className="h-4 w-4 text-orange-700" aria-hidden="true" />
+          <div id="agreements" className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 dark:border-stone-800 dark:bg-stone-900">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+              <FileSignature className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
               {t("msme.agreementsHeading")} ({msmeAgreements.length})
             </h2>
             <div className="mt-3 space-y-2.5">
               {msmeAgreements.map((agr) => (
                 <div
                   key={agr.id}
-                  className="rounded-xl border border-orange-200 bg-white p-3 text-xs"
+                  className="rounded-xl border border-orange-200 bg-white p-3 text-xs dark:border-stone-800 dark:bg-stone-800/70"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-stone-800">{agr.agreementCode}</span>
+                    <span className="font-mono font-bold text-stone-800 dark:text-stone-200">{agr.agreementCode}</span>
                     <span
                       className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${
                         agr.status === "completed"
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
                           : agr.status === "active"
-                          ? "bg-orange-100 text-orange-800"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-orange-100 text-orange-800 dark:bg-orange-950/50 dark:text-orange-300"
+                          : "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
                       }`}
                     >
                       {agr.status.replaceAll("_", " ")}
                     </span>
                   </div>
-                  <p className="mt-1 font-semibold text-stone-900">{agr.workerName}</p>
-                  <p className="text-stone-500">
+                  <p className="mt-1 font-semibold text-stone-900 dark:text-stone-100">{agr.workerName}</p>
+                  <p className="text-stone-500 dark:text-stone-400">
                     {agr.durationDays} {t("common.days")} &bull; ₹
                     {agr.totalWageInr.toLocaleString("en-IN")} {t("msme.totalLabel")}
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveAgreement(agr)}
-                    className="mt-2 min-h-[40px] w-full rounded-lg bg-orange-50 px-3 py-1.5 font-semibold text-orange-900 ring-1 ring-orange-200 hover:bg-orange-100"
+                    className="mt-2 min-h-[40px] w-full rounded-lg bg-orange-50 px-3 py-1.5 font-semibold text-orange-900 ring-1 ring-orange-200 hover:bg-orange-100 dark:bg-orange-950/50 dark:text-orange-200 dark:ring-orange-800/60 dark:hover:bg-orange-900/60"
                   >
                     {agr.status === "active"
                       ? t("msme.signOffCompletion")
@@ -614,39 +614,39 @@ export default function MsmePortalPage() {
           </div>
 
           {/* Pay-Per-Successful-Hire Billing Ledger (₹99-₹199) */}
-          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
-            <h2 className="flex items-center gap-2 font-bold text-stone-900">
-              <Receipt className="h-4 w-4 text-orange-700" aria-hidden="true" />
+          <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 dark:border-stone-800 dark:bg-stone-900">
+            <h2 className="flex items-center gap-2 font-bold text-stone-900 dark:text-stone-100">
+              <Receipt className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
               {t("msme.billingHeading")}
             </h2>
-            <p className="mt-0.5 text-[11px] text-stone-500">{t("msme.billingSubheading")}</p>
+            <p className="mt-0.5 text-[11px] text-stone-500 dark:text-stone-400">{t("msme.billingSubheading")}</p>
             <div className="mt-3 space-y-2.5">
               {msmeInvoices.length === 0 ? (
-                <p className="rounded-xl bg-orange-50/50 p-3 text-xs text-stone-500">
+                <p className="rounded-xl bg-orange-50/50 p-3 text-xs text-stone-500 dark:bg-stone-800/50 dark:text-stone-400">
                   {t("empty.invoicesTitle")}
                 </p>
               ) : (
                 msmeInvoices.map((inv) => (
                   <div
                     key={inv.id}
-                    className="rounded-xl border border-orange-200 bg-white p-3 text-xs"
+                    className="rounded-xl border border-orange-200 bg-white p-3 text-xs dark:border-stone-800 dark:bg-stone-800/70"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono font-bold text-stone-800">{inv.invoiceCode}</span>
+                      <span className="font-mono font-bold text-stone-800 dark:text-stone-200">{inv.invoiceCode}</span>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                           inv.status === "paid"
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-amber-100 text-amber-900"
+                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
+                            : "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300"
                         }`}
                       >
                         {inv.status === "paid" ? t("common.paid") : t("common.pending")}
                       </span>
                     </div>
-                    <p className="mt-1 font-semibold text-stone-900">
+                    <p className="mt-1 font-semibold text-stone-900 dark:text-stone-100">
                       ₹{inv.amountInr} &bull; {inv.workerName}
                     </p>
-                    <p className="text-[11px] text-stone-500">{inv.feeTierLabel}</p>
+                    <p className="text-[11px] text-stone-500 dark:text-stone-400">{inv.feeTierLabel}</p>
                     {inv.status === "pending" ? (
                       <button
                         type="button"
@@ -657,7 +657,7 @@ export default function MsmePortalPage() {
                         {t("msme.payViaUpi", { amount: inv.amountInr })}
                       </button>
                     ) : (
-                      <p className="mt-1.5 font-mono text-[10px] text-emerald-700">
+                      <p className="mt-1.5 font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
                         {t("msme.paidRef", { ref: inv.transactionRef ?? "" })}
                       </p>
                     )}
@@ -672,19 +672,19 @@ export default function MsmePortalPage() {
         <div id="matches" className="space-y-4 lg:col-span-8">
           {selectedJob && selectedMsme ? (
             <>
-              <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 sm:flex-row sm:items-center sm:justify-between dark:border-stone-800 dark:bg-stone-900">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Search className="h-4 w-4 text-orange-700" aria-hidden="true" />
-                    <h2 className="font-bold text-stone-900">
+                    <Search className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
+                    <h2 className="font-bold text-stone-900 dark:text-stone-100">
                       {t("msme.matchedWorkersHeading")} ({matches.length})
                     </h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-mono text-orange-800 ring-1 ring-orange-200">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-mono text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:ring-orange-800/60">
                       <Cpu className="h-3 w-3" aria-hidden="true" />
                       {matchEngineName}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-stone-500">
+                  <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                     {t("msme.filterSummary", {
                       trade: selectedJob.requiredTrade,
                       start: selectedJob.startDate,
@@ -695,7 +695,7 @@ export default function MsmePortalPage() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label htmlFor="radius-slider" className="text-xs font-semibold text-stone-700">
+                  <label htmlFor="radius-slider" className="text-xs font-semibold text-stone-700 dark:text-stone-300">
                     {t("msme.radiusLabel", { radius: radiusFilter })}
                   </label>
                   <input
@@ -719,11 +719,11 @@ export default function MsmePortalPage() {
               />
 
               {loadingMatches ? (
-                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
+                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-400">
                   {t("msme.runningMatcher")}
                 </div>
               ) : matches.length === 0 ? (
-                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500">
+                <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-8 text-center text-sm text-stone-500 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-400">
                   {t("msme.noMatchesInRadius", { radius: radiusFilter })}
                 </div>
               ) : (
@@ -731,36 +731,36 @@ export default function MsmePortalPage() {
                   {matches.map((m) => (
                     <div
                       key={m.workerId}
-                      className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs"
+                      className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-5 shadow-2xs dark:border-stone-800 dark:bg-stone-900"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-base font-bold text-stone-900">{m.name}</h3>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 ring-1 ring-orange-200">
+                            <h3 className="text-base font-bold text-stone-900 dark:text-stone-100">{m.name}</h3>
+                            <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:ring-orange-800/60">
                               <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                               {m.experienceTier} ({m.experienceYears} yrs)
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-800/60">
                               <Star className="h-3 w-3 fill-amber-400 text-amber-500" aria-hidden="true" />
                               {m.trustRating} ({m.completedJobsCount})
                             </span>
                           </div>
 
-                          <p className="text-xs text-stone-600">
-                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+                          <p className="text-xs text-stone-600 dark:text-stone-400">
+                            <MapPin className="mr-1 inline h-3.5 w-3.5 text-orange-700 dark:text-orange-400" aria-hidden="true" />
                             <strong>
                               {m.distanceKm} {t("common.km")}
                             </strong>{" "}
                             &bull; {m.locality} &bull;{" "}
-                            <span className="text-stone-500">{m.verificationSource}</span>
+                            <span className="text-stone-500 dark:text-stone-400">{m.verificationSource}</span>
                           </p>
 
                           <div className="flex flex-wrap gap-1.5 pt-1">
                             {m.matchedSkills.map((sk) => (
                               <span
                                 key={sk}
-                                className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800 ring-1 ring-emerald-200"
+                                className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800/60"
                               >
                                 {sk}
                               </span>
@@ -768,8 +768,8 @@ export default function MsmePortalPage() {
                             <span
                               className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                                 m.availability.fullyAvailable
-                                  ? "bg-orange-50 text-orange-800 ring-1 ring-orange-200"
-                                  : "bg-amber-100 text-amber-900"
+                                  ? "bg-orange-50 text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:ring-orange-800/60"
+                                  : "bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-300"
                               }`}
                             >
                               {m.availability.fullyAvailable
@@ -786,10 +786,10 @@ export default function MsmePortalPage() {
 
                         <div className="flex shrink-0 flex-col items-end gap-2">
                           <div className="text-right">
-                            <span className="text-2xl font-extrabold text-orange-700">
+                            <span className="text-2xl font-extrabold text-orange-700 dark:text-orange-400">
                               {m.matchScore}%
                             </span>
-                            <p className="text-[11px] text-stone-500">
+                            <p className="text-[11px] text-stone-500 dark:text-stone-400">
                               {t("msme.matchScoreLabel")} &bull; ₹{m.dailyRateInr}
                               {t("common.perDay")}
                             </p>
@@ -798,9 +798,9 @@ export default function MsmePortalPage() {
                           <div className="flex flex-wrap gap-2">
                             <Link
                               href={`/passport/${m.passportCode}`}
-                              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-orange-50"
+                              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-orange-50 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"
                             >
-                              <Award className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+                              <Award className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
                               {t("msme.skillPassportBtn")}
                             </Link>
                             <button
@@ -815,7 +815,7 @@ export default function MsmePortalPage() {
                         </div>
                       </div>
 
-                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-orange-100 pt-2.5 text-center text-[11px] text-stone-600">
+                      <div className="mt-3 grid grid-cols-4 gap-2 border-t border-orange-100 pt-2.5 text-center text-[11px] text-stone-600 dark:border-stone-800 dark:text-stone-400">
                         <div>
                           {t("msme.skillMetric")}: {m.breakdown.skillScore}/40
                         </div>
@@ -835,23 +835,23 @@ export default function MsmePortalPage() {
               )}
 
               {/* Recent WhatsApp / SMS Alert Outbox */}
-              <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4">
-                <h3 className="flex items-center gap-2 text-sm font-bold text-stone-900">
-                  <MessageSquare className="h-4 w-4 text-orange-700" aria-hidden="true" />
+              <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-4 dark:border-stone-800 dark:bg-stone-900">
+                <h3 className="flex items-center gap-2 text-sm font-bold text-stone-900 dark:text-stone-100">
+                  <MessageSquare className="h-4 w-4 text-orange-700 dark:text-orange-400" aria-hidden="true" />
                   {t("msme.alertsHeading")}
                 </h3>
                 <div className="mt-3 space-y-2">
                   {notifications.slice(0, 4).map((n) => (
                     <div
                       key={n.id}
-                      className="flex flex-col justify-between gap-1 rounded-xl border border-orange-100 bg-white px-3 py-2 text-xs sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-1 rounded-xl border border-orange-100 bg-white px-3 py-2 text-xs sm:flex-row sm:items-center dark:border-stone-800 dark:bg-stone-800/70"
                     >
                       <div>
-                        <span className="font-bold text-stone-800">{n.recipientName}</span>{" "}
-                        <span className="text-stone-500">({n.recipientPhone})</span>
-                        <p className="text-stone-600">{n.messageBody}</p>
+                        <span className="font-bold text-stone-800 dark:text-stone-200">{n.recipientName}</span>{" "}
+                        <span className="text-stone-500 dark:text-stone-400">({n.recipientPhone})</span>
+                        <p className="text-stone-600 dark:text-stone-400">{n.messageBody}</p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200">
+                      <span className="shrink-0 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:ring-orange-800/60">
                         {n.channel.toUpperCase()} &bull;{" "}
                         {n.deliveryMode === "live_api"
                           ? t("msme.liveMode")
@@ -863,7 +863,7 @@ export default function MsmePortalPage() {
               </div>
             </>
           ) : (
-            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-10 text-center text-sm text-stone-500">
+            <div className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-10 text-center text-sm text-stone-500 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-400">
               {t("msme.selectJobHint")}
             </div>
           )}

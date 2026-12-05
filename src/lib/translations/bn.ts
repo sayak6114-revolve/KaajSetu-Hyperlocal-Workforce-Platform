@@ -10,6 +10,10 @@ export const BN_TRANSLATIONS: TranslationDictionary = {
     footerRight:
       "সেবা ফার্স্ট ইনোভেশন চ্যালেঞ্জ ২০২৬ • ওপেনস্ট্রিটম্যাপ + স্কিল পাসপোর্ট + দ্বিভাষিক ডিজিটাল চুক্তি",
     languageLabel: "ভাষা",
+    themeLabel: "থিম",
+    themeLight: "লাইট",
+    themeDark: "ডার্ক",
+    themeSystem: "সিস্টেম",
     dismiss: "বন্ধ করুন",
     ok: "ঠিক আছে",
     cancel: "বাতিল",
