@@ -107,6 +107,24 @@ export interface TranslationDictionary {
     trustWorkerBody: string;
     trustDisputeTitle: string;
     trustDisputeBody: string;
+    howItWorksTitle: string;
+    howItWorksSubtitle: string;
+    howWorkersHeading: string;
+    howWorkersBadge: string;
+    howWorkerStep1Title: string;
+    howWorkerStep1Body: string;
+    howWorkerStep2Title: string;
+    howWorkerStep2Body: string;
+    howWorkerStep3Title: string;
+    howWorkerStep3Body: string;
+    howMsmesHeading: string;
+    howMsmesBadge: string;
+    howMsmeStep1Title: string;
+    howMsmeStep1Body: string;
+    howMsmeStep2Title: string;
+    howMsmeStep2Body: string;
+    howMsmeStep3Title: string;
+    howMsmeStep3Body: string;
   };
   msme: {
     portalTitle: string;

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/hero-banner.svg" alt="KarmaJeevi — Hyperlocal MSME Workforce Platform" width="100%" />
+<img src="./public/hero-banner.jpg" alt="KarmaJeevi — Hyperlocal MSME Workforce Platform" width="100%" />
 
 <br/><br/>
 
@@ -21,6 +21,7 @@
 <p>
   <a href="https://karmajeevi.onrender.com/">🌐 Live Website</a> •
   <a href="#-live-website-links">Quick Links</a> •
+  <a href="#-how-it-works">How It Works</a> •
   <a href="#-problem--solution">Overview</a> •
   <a href="#-clusters--language-policy">Clusters &amp; i18n</a> •
   <a href="#-platform-modules">Modules</a> •
@@ -51,6 +52,20 @@ Anyone can access the deployed application directly at **[https://karmajeevi.onr
 | 🪪 **Portable Skill Passport (Sample)** | https://karmajeevi.onrender.com/passport/KS-WB-2026-0101 |
 | 📊 **DIC Analytics & Verification** | https://karmajeevi.onrender.com/dic |
 | ✍️ **Worker & MSME Onboarding** | https://karmajeevi.onrender.com/onboard |
+
+---
+
+## ⚙️ How It Works
+
+### 👷 For Skilled Workers *(₹0 Free • Mobile PWA & DIC Kiosk)*
+1. **Register & Get Your QR Skill Passport:** Sign up via mobile OTP or walk into a DIC/ITI Assisted Kiosk with ID proof, certificate scan, and prior work history to get a SHA-256 verified QR Skill Passport.
+2. **Set Your Calendar & Receive Voice Alerts:** Mark Free/Busy dates on your 14-day live calendar and get nearby job alerts in Bengali, Hindi, or English with regional dialect voice guides.
+3. **Accept Work Orders & Earn Endorsements:** Confirm shifts in one tap with bilingual OTP work agreements and build a portable, employer-rated work history.
+
+### 🏭 For MSMEs *(₹0 Posting • Pay Only on Hire)*
+1. **Verify Udyam & Post a Requirement:** Register with your Udyam Registration ID & GSTIN and publish short-term (`5–15` day) skilled batch jobs at `₹0` upfront cost.
+2. **Match Verified Local Workers (`2–15 km`):** Filter nearby verified tradespeople on the interactive OpenStreetMap cluster view ranked by skills, distance, availability, and trust rating.
+3. **Issue Digital Work Order & Settle Fee:** Send a state-specific bilingual agreement for OTP sign-off and pay the nominal `₹99–₹199` facilitation fee only after confirmed placement.
 
 ---
 
@@ -121,6 +136,7 @@ Karmajeevi-Hyperlocal-Workforce-Platform/
 ├── matching-engine/
 │   └── matcher.py                   # Python multi-factor matching engine (CLI + HTTP mode)
 ├── public/
+│   ├── hero-banner.jpg              # High-res KarmaJeevi banner image
 │   ├── hero-banner.svg              # Custom KarmaJeevi banner graphic
 │   ├── icon.svg                     # KarmaJeevi saffron SVG logo
 │   ├── llms.txt                     # Plain-text AI/crawler summary

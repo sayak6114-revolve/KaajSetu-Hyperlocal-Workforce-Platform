@@ -115,6 +115,31 @@ export const EN_TRANSLATIONS: TranslationDictionary = {
     trustDisputeTitle: "Dispute Prevention:",
     trustDisputeBody:
       "Bilingual digital work agreements with OTP sign-off and two-way post-completion trust ratings.",
+    howItWorksTitle: "How It Works",
+    howItWorksSubtitle:
+      "Three clear steps for skilled workers and MSME employers to connect within 2–15 km.",
+    howWorkersHeading: "For Skilled Workers",
+    howWorkersBadge: "₹0 Free • Mobile PWA & Kiosk",
+    howWorkerStep1Title: "Register & Get QR Skill Passport",
+    howWorkerStep1Body:
+      "Onboard via mobile OTP or a DIC/ITI Kiosk with ID proof and prior work history to get a SHA-256 verified QR passport.",
+    howWorkerStep2Title: "Set Calendar & Get Voice Alerts",
+    howWorkerStep2Body:
+      "Mark Free/Busy dates on the 14-day calendar and receive nearby shift alerts with Bengali, Hindi, or English voice guides.",
+    howWorkerStep3Title: "Accept Shift & Earn Endorsements",
+    howWorkerStep3Body:
+      "Confirm work orders in one tap with bilingual OTP agreements and build a portable, employer-rated work log.",
+    howMsmesHeading: "For MSME Employers",
+    howMsmesBadge: "Free Posting • Pay on Placement",
+    howMsmeStep1Title: "Verify Udyam & Post Requirement",
+    howMsmeStep1Body:
+      "Sign in with Udyam ID & GST verification and publish 5–15 day batch roles at ₹0 upfront posting cost.",
+    howMsmeStep2Title: "Match Verified Nearby Workers",
+    howMsmeStep2Body:
+      "Adjust the 2–15 km radius on the interactive map to rank workers by skill fit, distance, availability, and rating.",
+    howMsmeStep3Title: "Issue Work Order & Settle Fee",
+    howMsmeStep3Body:
+      "Send a state-specific bilingual agreement for OTP sign-off and pay the ₹99–₹199 fee only upon confirmed hire.",
   },
   msme: {
     portalTitle: "MSME Employer Dashboard",

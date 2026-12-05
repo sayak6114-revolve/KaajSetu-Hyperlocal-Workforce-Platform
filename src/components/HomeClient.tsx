@@ -4,7 +4,9 @@ import Link from "next/link";
 import {
   Award,
   BarChart3,
+  Building2,
   CheckCircle2,
+  HardHat,
   KeyRound,
   MapPin,
   ShieldCheck,
@@ -22,6 +24,37 @@ export function HomeClient({
 }) {
   const { t } = useLanguage();
   const totalMsmes = analytics.byCluster.reduce((sum, c) => sum + c.msmes, 0);
+
+  const howItWorksTracks = [
+    {
+      id: "workers",
+      Icon: HardHat,
+      heading: t("home.howWorkersHeading"),
+      badge: t("home.howWorkersBadge"),
+      badgeClass:
+        "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:ring-emerald-800/60",
+      stepBgClass: "bg-emerald-600 text-white dark:bg-emerald-500",
+      steps: [
+        { title: t("home.howWorkerStep1Title"), body: t("home.howWorkerStep1Body") },
+        { title: t("home.howWorkerStep2Title"), body: t("home.howWorkerStep2Body") },
+        { title: t("home.howWorkerStep3Title"), body: t("home.howWorkerStep3Body") },
+      ],
+    },
+    {
+      id: "msmes",
+      Icon: Building2,
+      heading: t("home.howMsmesHeading"),
+      badge: t("home.howMsmesBadge"),
+      badgeClass:
+        "bg-orange-100 text-orange-800 ring-1 ring-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:ring-orange-800/60",
+      stepBgClass: "bg-orange-600 text-white dark:bg-orange-500",
+      steps: [
+        { title: t("home.howMsmeStep1Title"), body: t("home.howMsmeStep1Body") },
+        { title: t("home.howMsmeStep2Title"), body: t("home.howMsmeStep2Body") },
+        { title: t("home.howMsmeStep3Title"), body: t("home.howMsmeStep3Body") },
+      ],
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
@@ -221,6 +254,66 @@ export function HomeClient({
                     <p className="font-bold text-stone-900 dark:text-stone-100">{stats?.jobsPosted ?? 0}</p>
                   </div>
                 </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xl font-bold text-stone-900 dark:text-stone-100">
+            {t("home.howItWorksTitle")}
+          </h2>
+          <p className="text-sm text-stone-600 dark:text-stone-400">
+            {t("home.howItWorksSubtitle")}
+          </p>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          {howItWorksTracks.map((track) => {
+            const TrackIcon = track.Icon;
+            return (
+              <div
+                key={track.id}
+                className="rounded-2xl border border-orange-200 bg-[#FFFDF9] p-6 shadow-2xs dark:border-stone-800 dark:bg-stone-900"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-100 pb-4 dark:border-stone-800">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-400">
+                      <TrackIcon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base font-bold text-stone-900 dark:text-stone-100">
+                      {track.heading}
+                    </h3>
+                  </div>
+                  <span
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${track.badgeClass}`}
+                  >
+                    {track.badge}
+                  </span>
+                </div>
+
+                <ol className="mt-4 space-y-4">
+                  {track.steps.map((step, index) => (
+                    <li key={step.title} className="flex items-start gap-3">
+                      <span
+                        className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${track.stepBgClass}`}
+                      >
+                        {index + 1}
+                      </span>
+                      <div>
+                        <p className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                          {step.title}
+                        </p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                          {step.body}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
               </div>
             );
           })}
